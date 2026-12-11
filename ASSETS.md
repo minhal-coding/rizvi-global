@@ -17,6 +17,12 @@ The sample images are WebP encodings of the existing public PNGs; the drawings a
 
 Company-specific ratings, accuracy statistics and client logos were not needed for the selected design. No authorization is implied for unrelated uses of third-party marks or source drawings.
 
+## Public professional profiles
+
+Minhal Rizvi’s professional bio draws on his owner-provided [portfolio](https://minhal-coding.github.io/my-portfolio/index.html#top). Only relevant professional experience is summarized; personal contact details, work authorization and other private founder information are excluded. Leadership names and titles follow the owner’s direct confirmation: Minhal Rizvi, Founder & CEO; Dr. Mahin Tahir, Director of Healthcare Management; Maaz Khujla, Chief Operating Officer.
+
+Mahin’s bio retains the professional background supplied in the original brief pending her résumé. Her background-reference profile is not published on the website or in this repository.
+
 ## Generated conceptual architecture
 
 `public/images/architecture.webp` and its social crop `public/images/share.webp` were generated with the built-in Image Gen tool for this project and optimized locally. The image is conceptual architecture, not a named building or evidence of a delivered project. Prompt: “Standalone production website image, portrait 4:5 crop, refined editorial architectural photograph of anonymous abstract modern white concrete building facade with vertical fins and a sweeping curved corner, glass portions reflecting a clean blue sky. Bottom looking upward, crisp daylight, calm restrained navy slate teal white tones in natural light. Structure fills frame, interesting diagonal geometry, sophisticated architectural magazine photography, no people, no signs, no logo, no writing, no text, no recognizable landmark, no color overlay, no gradient. This is conceptual architecture for a consulting website, not a client project.”

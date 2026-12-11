@@ -208,7 +208,7 @@ export const pages: Record<string, PageContent> = {
   leadership: {
     title: 'Different disciplines. Shared direction.',
     description:
-      'Meet Minhal Rizvi, Dr. Mahin Tahir and Maz, the founding team behind Rizvi Global.',
+      'Meet Minhal Rizvi, Founder & CEO; Dr. Mahin Tahir, Director of Healthcare Management; and Maaz Khujla, Chief Operating Officer.',
     label: 'Our leadership',
     kind: 'leadership',
     intro:

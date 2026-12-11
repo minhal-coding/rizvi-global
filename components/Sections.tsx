@@ -76,6 +76,20 @@ export function Team({ detailed = false }: { detailed?: boolean }) {
               <>
                 <p>{person.bio}</p>
                 <p className="focus-line">{person.focus}</p>
+                {person.profile && (
+                  <a
+                    className="text-link profile-link"
+                    href={person.profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      {person.profile.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </span>
+                    <Arrow />
+                  </a>
+                )}
               </>
             )}
           </div>
