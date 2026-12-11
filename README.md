@@ -44,25 +44,29 @@ Windows checks use the standard installed Edge executable when available. `PLAYW
 
 ## Site structure and content editing
 
-| File                    | Public content or responsibility                                                            |
-| ----------------------- | ------------------------------------------------------------------------------------------- |
-| `content/site.ts`       | Brand, verified contacts, public approval flags, base path and indexing gates               |
-| `content/pages.ts`      | About, service descriptions, industries, approach, insights and legal drafts                |
-| `content/services.ts`   | Construction scope, trades, pricing guidance, FAQs, samples and approved healthcare catalog |
-| `content/leadership.ts` | Public professional biographies and initials                                                |
-| `lib/validation.ts`     | Shared form schema and allowed selections                                                   |
-| `components/`           | Shared navigation, page layouts, sections and form UI                                       |
-| `app/`                  | Static routes, metadata, sitemap, robots and branded 404                                    |
-| `server/inquiry.ts`     | Shared server-side validation and email delivery                                            |
-| `server/rate-limit.ts`  | Atomic shared limiter or explicit single-instance memory limiter                            |
-| `api/inquiry.ts`        | Commercial Vercel Function adapter                                                          |
-| `server/index.ts`       | Portable static host plus the same inquiry handler                                          |
+| File                    | Public content or responsibility                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `content/site.ts`       | Brand, verified contacts, public approval flags, base path and indexing gates            |
+| `content/pages.ts`      | About, service descriptions, industries, approach, insights and legal drafts             |
+| `content/services.ts`   | Construction scope, trades, pricing guidance, FAQs and samples                           |
+| `content/healthcare.ts` | Planned clinic management, care program operations and healthcare technology scope       |
+| `content/technology.ts` | Digital marketing, software, e-commerce, data, managed IT and enterprise service catalog |
+| `content/leadership.ts` | Public professional biographies and initials                                             |
+| `lib/validation.ts`     | Shared form schema and allowed selections                                                |
+| `components/`           | Shared navigation, page layouts, sections and form UI                                    |
+| `app/`                  | Static routes, metadata, sitemap, robots and branded 404                                 |
+| `server/inquiry.ts`     | Shared server-side validation and email delivery                                         |
+| `server/rate-limit.ts`  | Atomic shared limiter or explicit single-instance memory limiter                         |
+| `api/inquiry.ts`        | Commercial Vercel Function adapter                                                       |
+| `server/index.ts`       | Portable static host plus the same inquiry handler                                       |
 
 Routes: `/`, `/about/`, `/services/`, `/services/construction/`, `/services/healthcare/`, `/services/technology/`, `/industries/`, `/approach/`, `/leadership/`, `/insights/`, `/contact/`, `/request-quote/`, `/privacy/`, `/terms/`.
 
 The construction content, pricing guidance and six public sample images reuse the existing company website with the owner’s explicit authorization. See [ASSETS.md](ASSETS.md). Sample titles describe the visible takeoff rather than infer project outcomes. Contact details stay hidden while unset. No client results, testimonials, accuracy percentage or rating claims are introduced.
 
-`site.legalName` is independent from the working brand and remains unset. Healthcare’s approved service catalog is empty; editing it also requires enabling the healthcare launch flag. Private healthcare planning, founder records and business documents belong outside the repository; there is no public admin panel or serialized internal draft. Legal-name, metrics, photographs and other unverified flags remain off. Sample deliverables are on following the owner’s reuse authorization.
+`site.legalName` is independent from the working brand and remains unset. The owner-confirmed healthcare direction is public as a **planned** clinic management catalog under Dr. Mahin Tahir; the division remains in development. It includes virtual support, documentation, scheduling, verification, billing coordination, care program operations and practice technology. The business website does not deliver care, book clinical appointments or accept patient records. A healthcare launch requires updating its public status and completing operational preparation; changing a flag alone does not launch services. Private healthcare planning, founder records and business documents belong outside the repository. Legal-name, metrics, photographs and other unverified flags remain off. Sample deliverables are on following the owner’s reuse authorization.
+
+Technology & IT reproduces the scope of the owner’s YammTech service catalog: digital marketing/SEO, software and web development, e-commerce/Shopify, data/BI and managed IT, plus enterprise support and a website audit inquiry. The source and reuse authorization are recorded in [ASSETS.md](ASSETS.md). Advertising, analytics and e-commerce integrations described as services are not installed on this business website. Technology inquiry links preselect the matching form category; delivery remains disabled until the inbox is configured.
 
 ## GitHub Actions and Pages
 

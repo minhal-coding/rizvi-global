@@ -16,11 +16,15 @@ const panels = {
         href: '/services/construction',
         detail: 'Takeoffs, cost estimation and bid support',
       },
-      { label: 'Healthcare consulting', href: '/services/healthcare', detail: 'In development' },
       {
-        label: 'Technology & AI',
+        label: 'Healthcare consulting',
+        href: '/services/healthcare',
+        detail: 'Clinic management · In development',
+      },
+      {
+        label: 'Technology & IT',
         href: '/services/technology',
-        detail: 'Workflows, software and human oversight',
+        detail: 'Software, digital growth, data and managed IT',
       },
       {
         label: 'Industries',
@@ -234,7 +238,7 @@ export function Header() {
                 Healthcare · In development
               </Link>
               <Link href="/services/technology" onClick={close}>
-                Technology & AI
+                Technology & IT
               </Link>
             </div>
           </nav>

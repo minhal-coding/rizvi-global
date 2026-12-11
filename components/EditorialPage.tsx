@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { PageContent } from '@/content/pages';
 import {
-  approvedHealthcareServices,
   approvedSamples,
   constructionFAQs,
   constructionServices,
@@ -42,14 +41,13 @@ export function EditorialPage({ page }: { page: PageContent }) {
           <div className="service-overview">
             <Expertise />
             <div className="technology-summary">
-              <h2>Technology as an enabling layer.</h2>
+              <h2>Technology &amp; IT for the work ahead.</h2>
               <div>
                 <p>
-                  Software, automation and AI-assisted workflows support coordination and review
-                  across the consulting model. Capabilities and safeguards are scoped to the
-                  project.
+                  Software and web development, digital marketing, e-commerce, data and managed IT
+                  services connect your digital operations under one delivery model.
                 </p>
-                <TextLink href="/services/technology">Explore technology &amp; AI</TextLink>
+                <TextLink href="/services/technology">Explore technology &amp; IT</TextLink>
               </div>
             </div>
           </div>
@@ -153,21 +151,6 @@ export function EditorialPage({ page }: { page: PageContent }) {
             </div>
           </section>
         ))}
-        {page.kind === 'healthcare' &&
-          approvals.healthcareLaunch &&
-          approvedHealthcareServices.length > 0 && (
-            <section className="editorial-section">
-              <h2>Approved healthcare services</h2>
-              <ul className="content-list">
-                {approvedHealthcareServices.map((service) => (
-                  <li key={service.title}>
-                    <h3>{service.title}</h3>
-                    <p>{service.body}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
         {page.kind === 'construction' && (
           <>
             <section className="section">

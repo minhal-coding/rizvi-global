@@ -33,7 +33,10 @@ export function Expertise() {
         <span className="index">02</span>
         <h3>Healthcare consulting</h3>
         <span className="development-label">In development</span>
-        <p>Bringing clinical insight, operational thinking and technology strategy together.</p>
+        <p>
+          Clinic management, virtual support and coordinated practice operations, led by Dr. Mahin
+          Tahir.
+        </p>
         <TextLink href="/services/healthcare">Explore healthcare</TextLink>
       </article>
     </div>

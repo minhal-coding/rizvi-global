@@ -1,3 +1,10 @@
+import {
+  plannedClinicServices,
+  plannedCarePrograms,
+  healthcareTechnologyAreas,
+} from './healthcare';
+import { technologySections } from './technology';
+
 export type EditorialSection = {
   label?: string;
   title: string;
@@ -25,7 +32,7 @@ export const pages: Record<string, PageContent> = {
       {
         label: 'Our purpose',
         title: 'Make complex work clearer.',
-        body: 'Our mission is to help organizations access specialist consulting expertise through accountable project delivery and practical technology. Construction consulting is our initial focus, with healthcare consulting in development.',
+        body: 'Our mission is to help organizations access specialist expertise through accountable delivery. Our services connect construction consulting with software, digital growth, data and managed IT. Clinic management and healthcare operations are in development under Dr. Mahin Tahir.',
       },
       {
         title: 'Connected expertise, wherever the work happens.',
@@ -59,7 +66,7 @@ export const pages: Record<string, PageContent> = {
   services: {
     title: 'Specialist knowledge. A connected perspective.',
     description:
-      'Explore construction consulting, the developing healthcare division, and enabling technology at Rizvi Global.',
+      'Explore construction consulting, technology and IT services, and clinic management in development at Rizvi Global.',
     label: 'Our services',
     kind: 'services',
     intro:
@@ -87,71 +94,59 @@ export const pages: Record<string, PageContent> = {
     ],
   },
   'services/healthcare': {
-    title: 'Connecting healthcare operations with technology.',
+    title: 'Clinic management. Connected from front desk to follow-up.',
     description:
-      'Rizvi Global’s healthcare consulting division is in development, led by Dr. Mahin Tahir.',
+      'Clinic management, virtual staff, billing support and care program operations in development at Rizvi Global, led by Dr. Mahin Tahir.',
     label: 'Healthcare consulting · In development',
     kind: 'healthcare',
     intro:
-      'Our healthcare consulting division is being developed to bring clinical insight, operational experience and technology strategy together.',
+      'Led by Dr. Mahin Tahir, our developing healthcare division brings clinic administration, virtual support and care coordination into one operational plan.',
     sections: [
       {
-        label: 'A division taking shape',
-        title: 'Clinical perspective. Practical possibilities.',
-        body: 'Led by Dr. Mahin Tahir, the division is exploring practical solutions for healthcare organizations and their workflows. Its service scope and launch plans are still being developed; no clinical or patient-facing services are available through this website.',
-      },
-      {
-        title: 'Experience that informs the conversation.',
-        body: 'Mahin’s individual professional background includes care coordination, clinical product strategy, EHR/EMR workflows and AI-enabled documentation. These experience areas inform the developing division; they are not a catalog of services currently offered by Rizvi Global.',
+        label: 'Leadership & direction',
+        title: 'Clinical insight. Operational leadership.',
+        body: 'As Director of Healthcare Management, Dr. Mahin Tahir will lead clinic management and healthcare operations, coordinating practice workflows, virtual staff, documentation, revenue operations and care program support. The division remains in development; services will be scoped with each practice before launch.',
         link: { label: 'Meet Dr. Mahin Tahir', href: '/leadership' },
       },
       {
+        label: 'Planned service areas',
+        title: 'Clinic operations, coordinated.',
+        body: 'Planned support spans the front office, documentation, revenue cycle and ongoing practice coordination.',
+        items: plannedClinicServices,
+      },
+      {
+        label: 'Care program operations',
+        title: 'Support between visits.',
+        body: 'Planned administrative and coordination support for enrollment, outreach, scheduling, task queues and program reporting. Clinical assessment, care-plan approval and treatment remain with the practice’s licensed clinical team.',
+        items: plannedCarePrograms,
+      },
+      {
+        label: 'Healthcare technology',
+        title: 'Systems that support the practice.',
+        body: 'Mahin will coordinate clinical workflow requirements with Rizvi Global’s technology and IT team.',
+        items: healthcareTechnologyAreas,
+        link: { label: 'Explore technology & IT', href: '/services/technology' },
+      },
+      {
         title: 'Start with a planning inquiry.',
-        body: 'We welcome conversations about organizational operations and healthcare technology needs. Please share business context only. Do not send health records, patient information or insurance identifiers. This website does not offer medical advice, diagnosis, treatment or appointment booking.',
-        link: { label: 'Discuss healthcare solutions', href: '/contact?interest=healthcare' },
+        body: 'Tell us about your practice, systems and operational priorities using business information only. Staffing, responsibilities, system access, data handling and reporting will be agreed for the engagement. Do not submit patient information or health records through this website; it does not provide medical advice, treatment or clinical appointment booking.',
+        link: { label: 'Discuss clinic management', href: '/contact?interest=healthcare' },
       },
     ],
   },
   'services/technology': {
-    title: 'Technology that supports the expertise.',
+    title: 'Build. Connect. Grow. Keep moving.',
     description:
-      'Software, workflow automation and responsible AI as enabling capabilities for specialist consulting.',
-    label: 'Technology & AI',
+      'Digital marketing and SEO, software and web development, e-commerce, data and business intelligence, and managed IT services from Rizvi Global.',
+    label: 'Technology & IT',
     intro:
-      'Technology is a shared capability across our consulting model: a way to coordinate work, structure information and support careful review.',
-    sections: [
-      {
-        label: 'Practical applications',
-        title: 'Start with a workflow. Define what helps.',
-        items: [
-          {
-            title: 'Software & integration',
-            body: 'Define requirements and explore how software and existing systems can support the agreed project.',
-          },
-          {
-            title: 'Workflow automation',
-            body: 'Identify repeatable steps, clear handoffs and opportunities to reduce administrative friction.',
-          },
-          {
-            title: 'Reporting & review',
-            body: 'Organize information and review criteria so specialists can assess their work consistently.',
-          },
-          {
-            title: 'AI-assisted processes',
-            body: 'Evaluate appropriate internal uses with human oversight and validation. Confidential drawings and health information are not submitted to AI services through this website.',
-          },
-        ],
-      },
-      {
-        title: 'Human judgment stays at the center.',
-        body: 'Capabilities, data handling and any software work are scoped individually. We do not present a proprietary platform or operational client portal. The appropriate tools should follow the needs, safeguards and responsibilities of the engagement.',
-      },
-    ],
+      'Software, digital marketing, e-commerce, data and managed IT under one coordinated delivery model. Start with the service you need, then connect the work around it.',
+    sections: technologySections,
   },
   industries: {
     title: 'Built around the work you do.',
     description:
-      'Consulting perspectives for general contractors, builders, specialty contractors and prospective healthcare organizations.',
+      'Construction, digital businesses, enterprise teams and healthcare practices: specialist support around the work you do.',
     label: 'Who we serve',
     intro:
       'Different organizations face different decisions. We begin with your context and define the specialist support around it.',
@@ -176,9 +171,14 @@ export const pages: Record<string, PageContent> = {
       },
       {
         label: 'In development',
-        title: 'Healthcare organizations & technology teams',
-        body: 'We are exploring the operational and technology needs of healthcare organizations, practice leaders and clinical product teams. Target segments and service offerings will be defined as the division develops.',
+        title: 'Clinics, healthcare groups & care organizations',
+        body: 'Planned clinic management support for physician practices, multi-location groups and healthcare organizations: virtual staff, patient access, documentation, billing coordination and care program operations under Dr. Mahin Tahir.',
         link: { label: 'Explore healthcare consulting', href: '/services/healthcare' },
+      },
+      {
+        title: 'Digital businesses, retailers & enterprise teams',
+        body: 'Web and mobile applications, digital marketing, Shopify and e-commerce, analytics, cloud infrastructure and managed IT for organizations building and running their digital operations.',
+        link: { label: 'Explore technology & IT', href: '/services/technology' },
       },
     ],
   },

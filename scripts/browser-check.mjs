@@ -98,6 +98,18 @@ try {
           path: `${output}/${route || 'home'}-${width}.png`,
           fullPage: route === 'contact',
         });
+      if (
+        ['services/healthcare', 'services/technology'].includes(route) &&
+        [1440, 375].includes(width)
+      ) {
+        const name = route.split('/')[1];
+        await page.screenshot({ path: `${output}/${name}-${width}.png`, fullPage: width === 1440 });
+        if (width === 1440)
+          await page
+            .locator('.editorial-section')
+            .nth(1)
+            .screenshot({ path: `${output}/${name}-services.png` });
+      }
       if (route === '' && width === 1440) {
         for (const image of await page.locator('.expertise-photo img').all()) {
           await image.scrollIntoViewIfNeeded();
@@ -187,7 +199,13 @@ try {
     await page.getByText('No. Estimates support project decisions', { exact: false }).isVisible(),
     true,
   );
-  await page.goto(`${base}/contact/?interest=healthcare`);
+  await page.goto(`${base}/services/technology/`);
+  await page.getByRole('link', { name: 'Request a website audit', exact: true }).click();
+  await page.waitForURL('**/contact/?interest=technology');
+  assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
+  await page.goto(`${base}/services/healthcare/`);
+  await page.getByRole('link', { name: 'Discuss clinic management', exact: true }).click();
+  await page.waitForURL('**/contact/?interest=healthcare');
   assert.equal(await page.locator('#interest').inputValue(), 'Healthcare planning inquiry');
   await page.getByRole('button', { name: 'Send inquiry', exact: true }).click();
   assert.equal(
@@ -300,7 +318,7 @@ try {
   await motionPage.waitForFunction(
     () =>
       document.querySelector('.scramble-text [aria-hidden="true"]').textContent ===
-      'Technology & AI',
+      'Technology & IT',
   );
   await motionPage.waitForFunction(() =>
     ['true', 'fallback'].includes(document.querySelector('.ambient-hills').dataset.rendered),

@@ -1,7 +1,7 @@
 export const interestOptions = [
   'Construction consulting',
   'Healthcare planning inquiry',
-  'Technology & AI',
+  'Technology & IT',
   'General business inquiry',
 ] as const;
 export const serviceOptions = [

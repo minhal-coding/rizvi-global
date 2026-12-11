@@ -14,9 +14,9 @@ export const leadership = [
     name: 'Dr. Mahin Tahir',
     initials: 'MT',
     role: 'Director of Healthcare Management',
-    bio: 'Dr. Mahin Tahir is Director of Healthcare Management at Rizvi Global. An MBBS physician and healthcare technology professional, her background spans clinical medicine, care coordination and clinical product strategy. She leads the development of the healthcare consulting division, connecting clinical insight with operational and technical perspectives.',
+    bio: 'Dr. Mahin Tahir is Director of Healthcare Management at Rizvi Global. An MBBS physician and healthcare technology professional, her background spans clinical medicine, care coordination and clinical product strategy. She will lead the developing clinic management and healthcare operations division, covering virtual staff coordination, patient access, clinical documentation, billing support and care program operations. She will work with the technology team on practice systems, automation and reporting.',
     focus:
-      'Healthcare division development, workflow exploration and clinical technology strategy.',
+      'Clinic management, practice operations, virtual support teams and care program coordination.',
     profile: null,
   },
   {

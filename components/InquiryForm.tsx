@@ -243,7 +243,13 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
             full
             required
             options={interestOptions}
-            defaultValue={params.get('interest') === 'healthcare' ? interestOptions[1] : ''}
+            defaultValue={
+              params.get('interest') === 'healthcare'
+                ? interestOptions[1]
+                : params.get('interest') === 'technology'
+                  ? interestOptions[2]
+                  : ''
+            }
             error={errors.interest}
           />
         ) : (

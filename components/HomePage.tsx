@@ -13,21 +13,24 @@ const expertise = [
     alt: 'Conceptual white architectural facade',
     body: 'Quantity takeoffs, cost estimation and bid support for contractors and builders.',
     href: '/services/construction',
+    linkLabel: 'Explore construction',
   },
   {
     title: 'Healthcare consulting',
     image: 'healthcare.webp',
     alt: 'Conceptual healthcare facility interior with no patients or records',
-    body: 'Bringing clinical insight, operational thinking and technology strategy together.',
+    body: 'Clinic management, virtual support and coordinated practice operations, led by Dr. Mahin Tahir.',
     href: '/services/healthcare',
+    linkLabel: 'Explore healthcare',
     development: true,
   },
   {
-    title: 'Technology & AI',
+    title: 'Technology & IT',
     image: 'technology.webp',
     alt: 'Conceptual engineered metal fins and glass in cool blue light',
-    body: 'Practical software and AI-assisted workflows that connect people, processes and information.',
+    body: 'Software, digital marketing, e-commerce, data and managed IT services under one coordinated delivery model.',
     href: '/services/technology',
+    linkLabel: 'Explore technology & IT',
   },
 ];
 export function HomePage() {
@@ -82,9 +85,7 @@ export function HomePage() {
               <h3>{item.title}</h3>
               {item.development && <span className="development-label">In development</span>}
               <p>{item.body}</p>
-              <TextLink
-                href={item.href}
-              >{`Explore ${item.title === 'Technology & AI' ? 'technology & AI' : item.title.startsWith('Construction') ? 'construction' : 'healthcare'}`}</TextLink>
+              <TextLink href={item.href}>{item.linkLabel}</TextLink>
             </article>
           ))}
         </div>
@@ -93,7 +94,7 @@ export function HomePage() {
         <AmbientHills />
         <div className="container technology-content">
           <p className="eyebrow">
-            <TextScramble text="Technology & AI" />
+            <TextScramble text="Technology & IT" />
           </p>
           <h2>
             Intelligence in the workflow.
@@ -101,23 +102,23 @@ export function HomePage() {
             People at the center.
           </h2>
           <p className="technology-description">
-            Software, automation and AI-assisted processes support coordination, review and
-            practical decision-making.
+            Software, digital growth, data and IT services connect the systems you build with the
+            way your business runs.
           </p>
-          <TextLink href="/services/technology">Explore technology &amp; AI</TextLink>
+          <TextLink href="/services/technology">Explore technology &amp; IT</TextLink>
           <div className="capability-rail">
             {[
               [
-                'Define the requirements',
-                'Turn project and operational needs into clear, actionable requirements.',
+                'Build & connect',
+                'Websites, applications and commerce platforms built around your requirements.',
               ],
               [
-                'Connect the workflow',
-                'Bring people, information and processes together for consistent execution.',
+                'Reach & measure',
+                'SEO, campaigns and analytics that connect visibility with informed decisions.',
               ],
               [
-                'Review with judgment',
-                'Use human oversight and specialist knowledge to validate the work.',
+                'Operate & support',
+                'Cloud, workplace platforms and managed IT with clear support responsibilities.',
               ],
             ].map(([title, body]) => (
               <GlowFrame className="capability" key={title}>
@@ -135,7 +136,8 @@ export function HomePage() {
             ['General contractors', 'Scope clarity before the bid.'],
             ['Builders & developers', 'Structured project information.'],
             ['Specialty contractors', 'Quantities aligned to your trade.'],
-            ['Healthcare organizations', 'Exploring operations and technology needs.'],
+            ['Digital & enterprise teams', 'Software, growth, data and IT operations.'],
+            ['Healthcare organizations', 'Clinic management and care operations in development.'],
           ].map(([title, body]) => (
             <div key={title}>
               <h3>{title}</h3>

@@ -73,8 +73,6 @@ export const approvedSamples = [
   { title: 'Interior finish takeoff', href: '/images/samples/project-5.webp' },
   { title: 'Exterior paint takeoff', href: '/images/samples/project-6.webp' },
 ];
-// Only populate after the division lead approves each scope and launch readiness.
-export const approvedHealthcareServices: { title: string; body: string }[] = [];
 export const processSteps = [
   {
     title: 'Discover',

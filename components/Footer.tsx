@@ -6,7 +6,7 @@ const columns = [
     links: [
       ['Construction consulting', '/services/construction'],
       ['Healthcare consulting', '/services/healthcare'],
-      ['Technology & AI', '/services/technology'],
+      ['Technology & IT', '/services/technology'],
       ['Industries', '/industries'],
     ],
   },
