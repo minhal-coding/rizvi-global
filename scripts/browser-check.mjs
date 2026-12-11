@@ -83,6 +83,9 @@ try {
         );
         audits++;
       }
+      if (route === '') {
+        await page.locator('.hero-image img').evaluate((image) => image.decode());
+      }
       if (route === '' || (route === 'contact' && [1440, 375].includes(width)))
         await page.screenshot({
           path: `${output}/${route || 'home'}-${width}.png`,
@@ -100,6 +103,12 @@ try {
           await page.locator(`.${section}`).screenshot({ path: `${output}/${section}.png` });
       }
       if (route === 'services/construction' && width === 1440) {
+        for (const image of await page.locator('.sample-grid img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((element) => element.decode());
+          assert.ok(await image.evaluate((element) => element.naturalWidth > 0));
+        }
+        await page.getByRole('heading', { level: 1 }).click();
         await page
           .locator('.construction-pricing')
           .screenshot({ path: `${output}/construction-pricing.png` });
@@ -216,6 +225,7 @@ try {
   assert.deepEqual(errors, [], 'Browser runtime errors');
   await page.setViewportSize({ width: 1003, height: 1568 });
   await page.goto(`${base}/`);
+  await page.locator('.hero-image img').evaluate((image) => image.decode());
   await page.screenshot({ path: `${output}/home-concept-native.png` });
   console.log(
     `Verified ${routes.length} routes at 375/768/1024/1440px, ${audits} accessibility audits, navigation focus, FAQ, forms, honest delivery states and 404. Screenshots: ${output}`,
