@@ -1,0 +1,61 @@
+name: Build, test and deploy Pages preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [pages, commercial]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Build repository-path preview
+        if: matrix.target == 'pages'
+        run: npm run build:pages
+      - name: Build commercial hosting target
+        if: matrix.target == 'commercial'
+        run: npm run build
+        env:
+          NEXT_PUBLIC_INQUIRY_ENDPOINT: /api/inquiry
+      - run: npm run test:site
+      - name: Install browser for end-to-end checks
+        run: npx playwright install --with-deps chromium
+      - name: Verify routes, forms, accessibility and responsive layout
+        run: npm run test:browser
+      - uses: actions/upload-pages-artifact@v4
+        if: matrix.target == 'pages' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: out
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy development preview
+        id: deployment
+        uses: actions/deploy-pages@v5

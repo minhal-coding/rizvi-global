@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+
+const root = resolve('out');
+const { basePath } = JSON.parse(readFileSync(join(root, 'build-config.json'), 'utf8'));
+const routes = [
+  '',
+  'about',
+  'services',
+  'services/construction',
+  'services/healthcare',
+  'services/technology',
+  'industries',
+  'approach',
+  'leadership',
+  'insights',
+  'contact',
+  'request-quote',
+  'privacy',
+  'terms',
+];
+const titles = new Set();
+let links = 0;
+for (const route of routes) {
+  const path = join(root, route, 'index.html');
+  assert.ok(existsSync(path), `Missing route: /${route}`);
+  const html = readFileSync(path, 'utf8');
+  const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+  assert.ok(title, `Missing title: ${route}`);
+  assert.ok(!titles.has(title), `Duplicate title: ${title}`);
+  titles.add(title);
+  assert.ok(html.includes('name="description"'), `Missing description: ${route}`);
+  assert.ok(html.includes('noindex'), `Preview should be noindexed: ${route}`);
+  for (const match of html.matchAll(
+    /<(?:a|link|script|img)\b[^>]*?(?:href|src)="([^"#]+)"[^>]*>/g,
+  )) {
+    if (match[0].includes('rel="preconnect"')) continue;
+    const raw = match[1].replaceAll('&amp;', '&').split(/[?#]/)[0];
+    if (!raw.startsWith('/') || raw.startsWith('//')) continue;
+    assert.ok(
+      !basePath || raw === basePath || raw.startsWith(basePath + '/'),
+      `Base path missing on ${raw} in ${route}`,
+    );
+    const local = raw.slice(basePath.length).replace(/^\//, '');
+    assert.ok(
+      existsSync(join(root, local)) || existsSync(join(root, local, 'index.html')),
+      `Broken local reference: ${raw} in ${route}`,
+    );
+    links++;
+  }
+}
+assert.ok(existsSync(join(root, '404.html')));
+assert.ok(existsSync(join(root, '.nojekyll')));
+assert.ok(readFileSync(join(root, 'robots.txt'), 'utf8').includes('Disallow: /'));
+const files = readdirSync(root, { recursive: true }).map(String);
+assert.ok(
+  !files.some((file) => /\.(pdf|docx|env)$/i.test(file)),
+  'Private source documents must not enter the export.',
+);
+console.log(
+  `Verified ${routes.length} routes, unique metadata, noindex, 404 and ${links} base-aware local references at ${basePath || '/'}.`,
+);

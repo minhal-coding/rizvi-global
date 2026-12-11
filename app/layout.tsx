@@ -1,0 +1,34 @@
+import type { Metadata } from 'next';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { asset, shareImages, site } from '@/content/site';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: {
+    default: 'Construction Consulting & Estimating | Rizvi Global',
+    template: '%s | Rizvi Global',
+  },
+  description:
+    'Construction consulting, a developing healthcare division and technology-enabled project delivery. Explore Rizvi Global.',
+  robots: { index: site.indexable, follow: site.indexable },
+  icons: { icon: asset('/favicon.svg') },
+  openGraph: { type: 'website', siteName: site.name, images: shareImages },
+  twitter: { card: 'summary_large_image' },
+};
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
