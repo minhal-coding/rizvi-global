@@ -1,11 +1,39 @@
 import Link from 'next/link';
-import { nav, site } from '@/content/site';
-
+import { site } from '@/content/site';
+const columns = [
+  {
+    title: 'Expertise',
+    links: [
+      ['Construction consulting', '/services/construction'],
+      ['Healthcare consulting', '/services/healthcare'],
+      ['Technology & AI', '/services/technology'],
+      ['Industries', '/industries'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['About', '/about'],
+      ['Leadership', '/leadership'],
+      ['Our approach', '/approach'],
+      ['Insights', '/insights'],
+    ],
+  },
+  {
+    title: 'Get in touch',
+    links: [
+      ['Contact', '/contact'],
+      ['Request an estimate', '/request-quote'],
+      ['Privacy', '/privacy'],
+      ['Terms', '/terms'],
+    ],
+  },
+];
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer enterprise-footer">
       <div className="container footer-main">
-        <div>
+        <div className="footer-brand">
           <Link href="/" className="wordmark">
             {site.name}
           </Link>
@@ -13,27 +41,20 @@ export function Footer() {
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
         </div>
-        <div className="footer-links">
-          <nav aria-label="Footer navigation">
-            {nav.map((item) => (
-              <Link href={item.href} key={item.href}>
-                {item.label}
+        {columns.map((column) => (
+          <nav key={column.title} aria-label={`${column.title} footer navigation`}>
+            <h2>{column.title}</h2>
+            {column.links.map(([label, href]) => (
+              <Link href={href} key={href}>
+                {label}
               </Link>
             ))}
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
           </nav>
-          <nav aria-label="Consulting divisions">
-            <Link href="/services/construction">Construction consulting</Link>
-            <Link href="/services/healthcare">Healthcare consulting</Link>
-            <Link href="/services/technology">Technology & AI</Link>
-            <Link href="/request-quote">Request an estimate</Link>
-          </nav>
-        </div>
+        ))}
       </div>
       <div className="container footer-bottom">
         <span>
-          © {new Date().getUTCFullYear()} {site.name}
+          © {new Date().getUTCFullYear()} {site.name}. All rights reserved.
         </span>
         <span>Development preview · Public launch pending</span>
       </div>

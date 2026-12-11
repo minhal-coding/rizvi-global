@@ -38,10 +38,17 @@ const browser = await chromium
     server.kill();
     throw error;
   });
-const context = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+const context = await browser.newContext({
+  viewport: { width: 1440, height: 960 },
+  reducedMotion: 'reduce',
+});
 const page = await context.newPage();
 const errors = [];
+const externalRequests = new Set();
 page.on('pageerror', (error) => errors.push(error.message));
+page.on('request', (request) => {
+  if (new URL(request.url()).origin !== origin) externalRequests.add(request.url());
+});
 const routes = [
   '',
   'about',
@@ -92,6 +99,11 @@ try {
           fullPage: route === 'contact',
         });
       if (route === '' && width === 1440) {
+        for (const image of await page.locator('.expertise-photo img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((element) => element.decode());
+        }
+        await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${output}/home-full.png`, fullPage: true });
         for (const section of [
           'technology-band',
@@ -138,6 +150,36 @@ try {
   assert.ok(page.url().endsWith('/contact/'));
   assert.equal(await page.getByRole('dialog').isVisible(), false);
   await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto(`${base}/`);
+  const expertiseMenu = page.getByRole('button', { name: 'What we do', exact: true });
+  await expertiseMenu.click();
+  assert.equal(await expertiseMenu.getAttribute('aria-expanded'), 'true');
+  const megaAudit = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  assert.deepEqual(
+    megaAudit.violations.map((v) => v.id),
+    [],
+    'Open mega menu accessibility',
+  );
+  audits++;
+  await page.screenshot({ path: `${output}/mega-menu.png` });
+  await page.keyboard.press('Escape');
+  assert.equal(await expertiseMenu.getAttribute('aria-expanded'), 'false');
+  assert.ok(await expertiseMenu.evaluate((element) => element === document.activeElement));
+  await expertiseMenu.click();
+  await page
+    .getByRole('navigation', { name: 'Expertise navigation', exact: true })
+    .getByRole('link', { name: /^Construction consulting/ })
+    .click();
+  await page.waitForURL('**/services/construction/');
+  await page.getByRole('button', { name: 'Who we are', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Company navigation', exact: true })
+    .getByRole('link', { name: /^Leadership/ })
+    .click();
+  await page.waitForURL('**/leadership/');
+  assert.equal(await page.getByRole('link', { name: /LinkedIn/i }).count(), 0);
   await page.goto(`${base}/services/construction/`);
   const faq = page.getByText('Is an estimate a guaranteed construction cost?', { exact: true });
   await faq.click();
@@ -223,12 +265,62 @@ try {
   assert.equal((await page.goto(`${base}/missing-page/`)).status(), 404);
   await page.getByRole('heading', { name: 'Let’s get you back on track.' }).waitFor();
   assert.deepEqual(errors, [], 'Browser runtime errors');
-  await page.setViewportSize({ width: 1003, height: 1568 });
+  assert.deepEqual([...externalRequests], [], 'Runtime assets and requests stay on this origin');
+  await page.evaluate(() => {
+    const script = document.createElement('script');
+    script.textContent = 'window.__unexpectedInlineExecution = true';
+    document.head.append(script);
+  });
+  assert.equal(
+    await page.evaluate(() => window.__unexpectedInlineExecution),
+    undefined,
+    'CSP blocks unknown inline scripts',
+  );
+  const motionContext = await browser.newContext({
+    viewport: { width: 1440, height: 960 },
+    reducedMotion: 'no-preference',
+  });
+  const motionPage = await motionContext.newPage();
+  const motionErrors = [];
+  motionPage.on('pageerror', (error) => motionErrors.push(error.message));
+  await motionPage.goto(`${base}/`);
+  const photo = motionPage.locator('.expertise-photo').first();
+  await photo.scrollIntoViewIfNeeded();
+  await photo.hover();
+  await motionPage.waitForFunction(() =>
+    document.querySelector('.expertise-photo').style.getPropertyValue('--pointer-x').endsWith('px'),
+  );
+  await motionPage.locator('.technology-band').scrollIntoViewIfNeeded();
+  const pause = motionPage.getByRole('button', { name: 'Pause background animation', exact: true });
+  await pause.click();
+  assert.equal(await motionPage.locator('.ambient-hills').getAttribute('data-paused'), 'true');
+  await motionPage.getByRole('button', { name: 'Play background animation', exact: true }).click();
+  assert.equal(await motionPage.locator('.ambient-hills').getAttribute('data-paused'), 'false');
+  await motionPage.locator('.scramble-text').hover();
+  await motionPage.waitForFunction(
+    () =>
+      document.querySelector('.scramble-text [aria-hidden="true"]').textContent ===
+      'Technology & AI',
+  );
+  await motionPage.waitForFunction(() =>
+    ['true', 'fallback'].includes(document.querySelector('.ambient-hills').dataset.rendered),
+  );
+  await motionPage.screenshot({ path: `${output}/motion-enabled.png` });
+  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(
+    await motionPage
+      .getByRole('button', { name: 'Pause background animation', exact: true })
+      .isVisible(),
+    false,
+  );
+  assert.deepEqual(motionErrors, [], 'Animation runtime errors');
+  await motionContext.close();
+  await page.setViewportSize({ width: 1036, height: 1518 });
   await page.goto(`${base}/`);
   await page.locator('.hero-image img').evaluate((image) => image.decode());
   await page.screenshot({ path: `${output}/home-concept-native.png` });
   console.log(
-    `Verified ${routes.length} routes at 375/768/1024/1440px, ${audits} accessibility audits, navigation focus, FAQ, forms, honest delivery states and 404. Screenshots: ${output}`,
+    `Verified ${routes.length} routes at 375/768/1024/1440px, ${audits} accessibility audits, mega/mobile navigation, FAQ, forms, delivery states, CSP, self-hosted assets, motion controls, reduced motion and 404. Screenshots: ${output}`,
   );
 } finally {
   await browser.close();

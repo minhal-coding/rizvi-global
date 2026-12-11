@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
@@ -26,6 +27,17 @@ for (const route of routes) {
   const path = join(root, route, 'index.html');
   assert.ok(existsSync(path), `Missing route: /${route}`);
   const html = readFileSync(path, 'utf8');
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i)?.[1];
+  assert.ok(policy, `Missing content security policy: ${route}`);
+  const scripts = policy.split(';').find((part) => part.trim().startsWith('script-src '));
+  assert.ok(scripts && !scripts.includes('unsafe-inline') && !scripts.includes('unsafe-eval'));
+  for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/(?:^|\s)src\s*=/i.test(attributes)) continue;
+    assert.ok(
+      scripts.includes(`'sha256-${createHash('sha256').update(body).digest('base64')}'`),
+      `Missing script hash: ${route}`,
+    );
+  }
   const title = html.match(/<title>(.*?)<\/title>/)?.[1];
   assert.ok(title, `Missing title: ${route}`);
   assert.ok(!titles.has(title), `Duplicate title: ${title}`);

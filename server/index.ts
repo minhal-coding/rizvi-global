@@ -35,7 +35,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+    "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
   );
   let pathname: string;
   try {
@@ -103,6 +103,12 @@ const server = createServer(async (req, res) => {
     status = 404;
   }
   res.setHeader('Content-Type', mime[extname(file)] || 'application/octet-stream');
+  if (extname(file) === '.html') {
+    const policy = readFileSync(file, 'utf8').match(
+      /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i,
+    )?.[1];
+    if (policy) res.setHeader('Content-Security-Policy', `${policy}; frame-ancestors 'none'`);
+  }
   res.setHeader(
     'Cache-Control',
     file.includes(`${sep}_next${sep}static${sep}`)

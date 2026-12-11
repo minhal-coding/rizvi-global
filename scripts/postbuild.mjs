@@ -1,4 +1,6 @@
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { contentSecurityPolicy } from '../lib/content-security.mjs';
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 writeFileSync('out/.nojekyll', '');
@@ -10,6 +12,25 @@ writeFileSync(
 const html = readFileSync('out/404.html', 'utf8');
 if (basePath && !html.includes(`${basePath}/_next/`))
   throw new Error('The 404 assets are missing the repository base path.');
+let secured = 0;
+for (const name of readdirSync('out', { recursive: true }).map(String)) {
+  if (!name.endsWith('.html')) continue;
+  const path = join('out', name);
+  const source = readFileSync(path, 'utf8').replace(
+    /<meta http-equiv="Content-Security-Policy" content="[^"]*"\s*\/?\s*>/gi,
+    '',
+  );
+  const policy = contentSecurityPolicy(source);
+  writeFileSync(
+    path,
+    source.replace(
+      '<head>',
+      `<head><meta http-equiv="Content-Security-Policy" content="${policy}">`,
+    ),
+  );
+  secured++;
+}
+console.log(`Applied script hashes and content security policy to ${secured} exported pages.`);
 console.log(
   `Static output ready: ${basePath || '/'} (no secrets or runtime environment exported).`,
 );

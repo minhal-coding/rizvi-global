@@ -1,35 +1,47 @@
 # Design and verification record
 
-The implementation uses a coordinated set of four Image Gen references: homepage opening/expertise, middle sections, approach/team/footer, and contact form. Concepts were generated before UI implementation. The architecture asset was generated separately. References are kept locally outside the source repository; production assets are in `public/images/`.
+## Enterprise consulting direction
+
+The owner requested the professional presence of a major consulting company and supplied React animation examples. The [TCS homepage](https://www.tcs.com/) informed the dark navigation, broad disclosures, photographic opening and open editorial rhythm. Rizvi Global retains its own identity, content and imagery. No TCS branding, video, client claims or assets are used.
+
+Four coordinated Image Gen references were prepared before implementation: opening/expertise, technology/industries/principles, approach/leadership/footer, and contact/navigation detail. Native opening-reference dimensions are 1036 × 1518px. Concept originals and review captures stay outside the source repository. Production imagery lives in `public/images/`; provenance is in [ASSETS.md](../ASSETS.md).
 
 ## Design system
 
-- White `#FFFFFF`, navy `#10243A`, ink `#101827`, slate `#526477`, teal `#087F83`, off-white `#F5F6F4` and hairline dividers.
-- Self-hosted Geist, 400–720 weights. Responsive headline scale, deliberate control typography, limited button rounding and open editorial layouts.
-- Code-native wordmark, headings, forms and navigation. One un-tinted conceptual architectural hero; no text baked into UI screenshots.
-- Shared section headings, editorial lists, numbered service rows, audience rows, process rail, initial-based profiles and navy CTA/footer.
-- Desktop services disclosure and mobile modal navigation. Native FAQ disclosures; form validation, availability, submitting, provider failure and success states.
-- Home section order: hero, expertise, technology, audience, principles, approach, leadership, final CTA, footer.
+- Pure-white main surfaces, navy `#0D1723`, ink `#101820`, slate `#526477`, light gray `#F4F5F6`, calm blue actions and hairline rules. The middle/bottom concepts establish the shared restrained blue rather than the brighter opening mockup action.
+- Self-hosted Geist, lighter 420-weight main headings, compact controls, pill actions and rectangular form fields.
+- Full-width conceptual waterfront architecture with a deliberate left scrim for readable white text. Three open photographic expertise columns, dark technology band, industry rows, four principles, a numbered process rail, initial-based leadership and a four-column footer.
+- Broad desktop expertise/company disclosures, a modal mobile menu, visible keyboard focus and Escape/focus restoration. Navigation switches before links crowd.
+- Existing approved service copy, indicative prices, source takeoff samples, healthcare development status and confirmed leadership titles remain authoritative. The source brief and private background material are excluded.
 
-## Intentional extensions
+## Supplied animation adaptations
 
-The owner later authorized reuse of the existing construction-company website. The construction page extends the same border/list system with trade coverage, indicative pricing, typical turnaround and an approved sample-image gallery. Sample captions describe the actual takeoffs rather than copy mismatched source project-category captions. No reference client logos, rating statistics or accuracy claims were needed.
+| Supplied pattern         | Production treatment                                                                                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spotlight/glowing border | Thin local pointer-following border on service photographs and technology capabilities; frame-batched updates, no global pointer handler or touch-scroll interception |
+| Shiny button             | A single short sheen on hover/focus, not a continually flashing control                                                                                               |
+| Limelight navigation     | Shared understated moving navigation indicator, with semantic links and disclosure buttons                                                                            |
+| GLSL hills               | Lazy-loaded local Three.js wireframe terrain, capped pixel ratio and render rate, SVG fallback, offscreen/background render suppression and GPU cleanup               |
+| Sparkles                 | Eighteen subdued decorative points in the technology background; no particle framework or fake customer logos                                                         |
+| Text scramble            | One brief hover effect on the technology eyebrow, with stable screen-reader text; main headings remain legible                                                        |
+| Scroll/reveal            | Short one-time heading transitions below the initial viewport; server-rendered content starts visible and reduced-motion preferences keep it visible                  |
+| Four-column footer       | Real expertise/company/contact/legal routes, with no placeholder social accounts                                                                                      |
 
-The header becomes a mobile menu before its links would crowd. At smaller widths, the hero image follows the text; process steps wrap and editorial columns stack. A compact desktop hero preserves the four-line heading and split composition while showing the beginning of expertise on a normal laptop viewport. The form adds explicit required-field guidance, inline errors and a sensitive-information notice to the concept.
+The background has a visible pause/play control. Reduced-motion preferences disable animated terrain loading, text scrambling, reveals, sheen and image motion. No remote Spline scene, demo authentication, subscription pricing, cartoon decorations, fabricated testimonials or client logos are introduced. Supplied code was treated as a visual reference, not executed wholesale.
 
 ## Fidelity ledger
 
-| Comparison point     | Reference and implementation decision                                                                                                           |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Above-the-fold copy  | Homepage headline, body, navigation and two CTA labels follow the opening reference; no additional hero eyebrow, metric, trust badge or caption |
-| Layout and hierarchy | Split architectural hero and large left-aligned heading; two equal open expertise panels and a vertical divider                                 |
-| Palette              | Pure-white main background, navy bands, teal actions and specified off-white principles section; no image wash or gradient added                |
-| Typography           | Geist with deliberate heading/control sizes; compact header and buttons retain the reference hierarchy                                          |
-| Section rhythm       | Open rows, four-column principles, six-step rail and three initial-based profiles follow the coordinated middle/bottom references               |
-| Asset treatment      | Separately generated architecture, object-fit crop, no overlay; approved source sample images preserve their content and proportions            |
-| Form                 | Split introduction/form, rectangular controls, clear consent, privacy link and honest unavailable state                                         |
-| Responsive behavior  | Required 375/768/1024/1440 widths; columns adapt, touch menu replaces crowded links, no horizontal overflow accepted                            |
+| Comparison point       | Implementation and review criterion                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opening composition    | Dark header, full-width city, white left headline and two actions; no extra hero badge or metrics. The standalone generated architecture preserves a clear left area and right-focused buildings. |
+| Typography and spacing | Light large headings, stable readable body text, deliberate nav/form typography and shared gutters. Heading wrapping adapts to available width.                                                   |
+| Expertise              | Three equal photographs above open service descriptions and links; healthcare status is explicit. Standalone images replace concept-only imagery.                                                 |
+| Middle rhythm          | Navy technology feature with a fine blue terrain, then white industry rows and light-gray principles; no enclosing card grid.                                                                     |
+| Bottom rhythm          | Six-step rail, three initial-based profiles, navy call to action and four-column footer.                                                                                                          |
+| Forms                  | Split introduction/form on desktop, stacked on mobile; native fields, consent, error announcements and honest unavailable delivery.                                                               |
+| Responsive             | Current IAB viewport, reference-native opening size and 375/768/1024/1440px. Photos, process and footer stack without overflow; mobile navigation replaces crowded desktop controls.              |
+| Motion                 | Pointer effects remain subtle; background is pausable, reduced motion is respected, and static content/fallback remains usable.                                                                   |
 
-Browser review starts in the built-in browser. Repeatable Playwright checks capture the static production render, test all fourteen routes at four widths and run axe WCAG A/AA rules on every page at desktop and mobile widths. Local Windows automation uses installed Edge because the downloaded headless executable could not launch in this environment. Final concept/render images are inspected locally with `view_image`. Functional checks cover menu focus/Escape, FAQ disclosure, form errors, the disabled delivery state, local mock success and branded 404.
+Browser review begins in the built-in browser. Repeatable Playwright checks then cover all fourteen routes at four widths, axe WCAG A/AA rules at desktop and mobile widths, the open mega menu, mobile focus/Escape, FAQ, form errors, unavailable delivery, commercial mock success/failure and branded 404. Additional checks cover motion controls, reduced motion, same-origin asset requests and CSP rejection of unknown inline scripts. Installed Edge is used for Windows automation because the downloaded headless executable could not launch in this environment; hosted CI uses Chromium.
 
-The exact executed test results and hosted CI/deployment status are reported in the delivery message and Actions run. This document describes verification criteria, not an unsupported accessibility or performance certification.
+Final concepts and current browser screenshots are compared with `view_image`, including a native-size opening capture and section captures. Functional test results do not replace this visual review. The Actions run records actual build/deployment results; this record does not claim an accessibility, performance or security certification.

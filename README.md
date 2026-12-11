@@ -158,4 +158,14 @@ Do not commit `.env*`, keys, credentials, private founder details, planning docu
 
 The site uses self-hosted Geist, semantic headings, visible focus, native disclosures, a modal mobile menu with native focus trapping/Escape handling, error announcements, appropriately sized controls and reduced-motion support. The palette and editorial layouts follow coordinated design references; the architectural hero is conceptual, not a client project. See [docs/design.md](docs/design.md) for the implementation and fidelity record.
 
+The enterprise redesign uses open photographic service sections, broad desktop navigation and restrained adaptations of the owner-supplied React effects. Motion components are isolated in `components/motion/`. The technology terrain loads Three.js only when needed, uses a static fallback, suppresses rendering when offscreen or hidden, caps pixel ratio/render frequency and disposes GPU resources on unmount. Visitors can pause background motion. Reduced-motion preferences disable the animated terrain and decorative transitions. No third-party scene, animation CDN or analytics requests are required.
+
 Automated accessibility checks are evidence of tested rules, not a certification. Verify actual assistive-technology behavior and review final business/legal copy before launch. No performance score or compliance certification is claimed.
+
+## Content security policy
+
+Each production build inserts a CSP meta tag at the beginning of every exported HTML head. `lib/content-security.mjs` hashes the exact trusted Next.js bootstrap scripts; other inline scripts and inline event handlers are blocked. Scripts, connections, fonts and assets are restricted to this origin (images may also use data URLs); plugins and frames are blocked. Inline styles remain allowed for React/CSS animation properties. Do not add third-party scripts or move the inquiry API to another origin without reviewing this policy and testing both build targets.
+
+The Node host serves the page-specific policy as an HTTP header and adds `frame-ancestors 'none'`. Vercel configuration supplies framing protection separately while the HTML meta policy handles page-specific script hashes. GitHub Pages does not provide configurable response headers, so its meta policy cannot enforce framing protection; commercial hosts should retain the supplied security headers and HTTPS. Static export tests validate bootstrap hashes, and browser tests verify that an unknown inline script cannot run while navigation and forms still work.
+
+These controls complement the server validation, origin restrictions, body limits and rate limiting described above. They are tested safeguards, not a guarantee that a website is invulnerable. Live email delivery still requires the approved inbox/provider configuration.

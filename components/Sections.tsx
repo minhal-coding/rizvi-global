@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Arrow } from './Arrow';
 import { leadership } from '@/content/leadership';
 import { processSteps } from '@/content/services';
+import { Reveal } from './motion/Reveal';
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -13,10 +14,10 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
 }
 export function SectionHeading({ label, title }: { label?: string; title: string }) {
   return (
-    <div className="section-heading">
+    <Reveal className="section-heading">
       {label && <p className="eyebrow">{label}</p>}
       <h2>{title}</h2>
-    </div>
+    </Reveal>
   );
 }
 export function Expertise() {
@@ -24,21 +25,13 @@ export function Expertise() {
     <div className="expertise-grid">
       <article>
         <span className="index">01</span>
-        <h3>
-          Construction
-          <br />
-          consulting
-        </h3>
+        <h3>Construction consulting</h3>
         <p>Quantity takeoffs, cost estimation and bid support for contractors and builders.</p>
         <TextLink href="/services/construction">Explore construction</TextLink>
       </article>
       <article>
         <span className="index">02</span>
-        <h3>
-          Healthcare
-          <br />
-          consulting
-        </h3>
+        <h3>Healthcare consulting</h3>
         <span className="development-label">In development</span>
         <p>Bringing clinical insight, operational thinking and technology strategy together.</p>
         <TextLink href="/services/healthcare">Explore healthcare</TextLink>
@@ -51,7 +44,7 @@ export function Process({ detailed = false }: { detailed?: boolean }) {
     <ol className={detailed ? 'process-detailed' : 'process-rail'}>
       {processSteps.map((step, i) => (
         <li key={step.title}>
-          <span className="step-number">{i + 1}</span>
+          <span className="step-number">{String(i + 1).padStart(2, '0')}</span>
           <div>
             <h3>{step.title}</h3>
             {detailed && <p>{step.body}</p>}
@@ -102,10 +95,10 @@ export function CTA() {
   return (
     <section className="cta-band">
       <div className="container">
-        <h2>Let’s discuss your next project.</h2>
-        <p>Start a conversation about your scope, priorities and next steps.</p>
+        <h2>Bring your next project into focus.</h2>
+        <p>Let’s talk about your scope, priorities and next steps.</p>
         <div className="button-row">
-          <Link className="button" href="/contact">
+          <Link className="button shiny-link" href="/contact">
             Discuss your project
           </Link>
           <Link className="button button-outline light" href="/request-quote">

@@ -3,6 +3,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { asset, shareImages, site } from '@/content/site';
 import './globals.css';
+import './enterprise.css';
 
 export const metadata: Metadata = {
   title: {
