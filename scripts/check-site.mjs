@@ -27,6 +27,14 @@ for (const route of routes) {
   const path = join(root, route, 'index.html');
   assert.ok(existsSync(path), `Missing route: /${route}`);
   const html = readFileSync(path, 'utf8');
+  assert.ok(
+    html.indexOf('<meta charset="utf-8">') < 1024 && html.includes('<meta charset="utf-8">'),
+    `Early encoding declaration: ${route}`,
+  );
+  assert.ok(
+    html.indexOf('http-equiv="Content-Security-Policy"') < html.indexOf('<script'),
+    `CSP must precede scripts: ${route}`,
+  );
   const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i)?.[1];
   assert.ok(policy, `Missing content security policy: ${route}`);
   const scripts = policy.split(';').find((part) => part.trim().startsWith('script-src '));

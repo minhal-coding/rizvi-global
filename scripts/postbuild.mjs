@@ -16,16 +16,15 @@ let secured = 0;
 for (const name of readdirSync('out', { recursive: true }).map(String)) {
   if (!name.endsWith('.html')) continue;
   const path = join('out', name);
-  const source = readFileSync(path, 'utf8').replace(
-    /<meta http-equiv="Content-Security-Policy" content="[^"]*"\s*\/?\s*>/gi,
-    '',
-  );
+  const source = readFileSync(path, 'utf8')
+    .replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*"\s*\/?\s*>/gi, '')
+    .replace(/<meta\s+charset=["']utf-8["']\s*\/?\s*>/gi, '');
   const policy = contentSecurityPolicy(source);
   writeFileSync(
     path,
     source.replace(
       '<head>',
-      `<head><meta http-equiv="Content-Security-Policy" content="${policy}">`,
+      `<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">`,
     ),
   );
   secured++;
