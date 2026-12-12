@@ -59,6 +59,8 @@ Kazim Rizvi's owner-supplied portrait is published as `public/images/leadership/
 
 Muhammad Irteza's owner-supplied portrait is published as `public/images/leadership/muhammad-irteza-rgc.webp`, resized to 720 × 892px without retouching or EXIF metadata. The owner supplied his name, Karachi location, current Computer Information & System Engineering studies at NED University (expected graduation 2029), YammTech internship experience and proposed Associate Software Engineer role. The concise profile preserves the proposed status and technical supervision; it does not present his developing DevOps, cloud or system-design knowledge as established professional expertise.
 
+Dr. Aliza Hasan's owner-supplied portrait is published as `public/images/leadership/aliza-hasan-rgc.webp` with the same full framing, 720 × 892px size and metadata removal. Her BDS qualification, UK-certified facial aesthetician description, Pakistan location and proposed dental/aesthetic consulting focus follow the owner's supplied professional profile. No UK registration, named certification issuer or patient-care availability is implied. Her appointment remains labeled “Proposed role.”
+
 ## Owner-selected RGC identity
 
 The owner selected the navy-and-gold `RGC Global Consulting Emblem.png` from their supplied logo options. `public/images/brand/rgc-consulting-emblem.webp` is a resized WebP encoding of that complete artwork, displayed on the About page without changes to its content. The original download remains outside Git.

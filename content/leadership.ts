@@ -88,4 +88,15 @@ export const consultingTeam: readonly TeamMember[] = [
     focus: 'C · C++ · Python · Software testing',
     profile: null,
   },
+  {
+    name: 'Dr. Aliza Hasan, BDS',
+    initials: 'AH',
+    photo: '/images/leadership/aliza-hasan-rgc.webp',
+    role: 'Dental & Aesthetic Healthcare Consultant',
+    location: 'Pakistan',
+    status: 'Proposed role',
+    bio: 'A BDS graduate and UK-certified facial aesthetician, Aliza brings a multidisciplinary perspective to dentistry and facial aesthetics. Her proposed focus includes dental and aesthetic practice development, patient experience and healthcare service improvement.',
+    focus: 'Dental practices · Facial aesthetics · Patient experience',
+    profile: null,
+  },
 ];
