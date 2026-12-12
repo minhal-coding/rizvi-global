@@ -80,18 +80,25 @@ try {
         audits++;
       }
       if (landings.includes(route)) {
+        const brandSources = await page
+          .locator('header .brand-home img, .footer-brand img')
+          .evaluateAll((images) => images.map((image) => image.getAttribute('src')));
+        assert.ok(
+          brandSources.every((src) => src.endsWith('.png')),
+          'Brand artwork is served as PNG',
+        );
         if (route) {
           const branding = divisionBranding[route];
           const prefix = `${build.basePath}/${route}`;
           assert.equal(
             await page.locator('.header-inner .brand-symbol').getAttribute('src'),
-            `${prefix}${branding.mark}`,
+            `${prefix}${branding.markOnDark}`,
             'Each division has its own navigation logo',
           );
           assert.equal(
             await page.locator('.footer-brand .division-brand-artwork img').getAttribute('src'),
-            `${prefix}${branding.logo}`,
-            'Each division displays the supplied full artwork',
+            `${prefix}${branding.logoOnDark}`,
+            'Each division displays its transparent full artwork on navy',
           );
           assert.equal(
             await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),

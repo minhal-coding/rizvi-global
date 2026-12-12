@@ -50,7 +50,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
         {page.kind === 'about' && (
           <figure className="brand-artwork">
             <Image
-              src={asset('/images/brand/rgc-consulting-emblem.webp')}
+              src={asset('/images/brand/rgc-consulting-emblem.png')}
               alt="Rizvi Global Consulting emblem with construction, healthcare and business operations symbols."
               width={1200}
               height={800}

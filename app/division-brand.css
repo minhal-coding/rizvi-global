@@ -1,22 +1,20 @@
-/* Distinct owner-supplied division identities within the shared corporate layout. */
+/* Transparent PNG knockout marks sit directly on the navy brand surfaces. */
 .brand-lockup--division .brand-symbol {
   width: 64px;
   height: 64px;
   object-fit: contain;
-  background: #fff;
-  border-radius: 5px;
+  padding: 0;
 }
 .division-brand-artwork {
   display: block;
   width: 280px;
   max-width: 100%;
-  padding: 10px;
-  background: #fff;
-  border-radius: 6px;
 }
 .division-brand-artwork img {
+  display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
 }
 .footer-brand .brand-home {
   max-width: 100%;
@@ -32,6 +30,7 @@
   height: 56px;
   flex: 0 0 auto;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 .division-card-brand h3 {
   min-width: 0;

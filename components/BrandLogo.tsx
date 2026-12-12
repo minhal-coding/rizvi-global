@@ -10,12 +10,12 @@ export function BrandLogo({ footer = false }: { footer?: boolean }) {
     return (
       <span className="division-brand-artwork" data-brand-edition={division.id}>
         <Image
-          src={asset(branding.logo)}
+          src={asset(branding.logoOnDark)}
           alt={`${division.title} logo`}
           width={branding.width}
           height={branding.height}
           loading="lazy"
-          sizes="(max-width: 760px) 280px, 300px"
+          sizes="(max-width: 760px) 260px, 280px"
         />
       </span>
     );
@@ -26,7 +26,7 @@ export function BrandLogo({ footer = false }: { footer?: boolean }) {
     >
       <Image
         className="brand-symbol"
-        src={asset(branding?.mark || '/images/brand/rgc-mark.webp')}
+        src={asset(branding?.markOnDark || '/images/brand/rgc-mark.png')}
         alt=""
         aria-hidden="true"
         width={branding ? 240 : 360}
