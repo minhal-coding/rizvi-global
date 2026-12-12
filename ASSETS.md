@@ -51,7 +51,7 @@ The existing architecture image now illustrates construction. Four coordinated g
 
 ## Owner-supplied leadership portraits
 
-The owner supplied and identified the three portraits for the website. Photo 1 is the COO (Maaz Khujla), photo 2 is Dr. Mahin Tahir, and photo 3 is Minhal Rizvi. Optimized copies are `public/images/leadership/maaz-khujla.webp`, `mahin-tahir.webp` and `minhal-rizvi.webp`. They retain the supplied appearance and composition, are resized to 720 × 892px, and contain no EXIF metadata. Original attachments are not committed. Service-card symbols are locally authored SVGs; no external icon service is used.
+The owner supplied and identified the three portraits for the website. Photo 1 is the COO (Maaz Khujla), photo 2 is Dr. Mahin Tahir, and photo 3 is Minhal Rizvi. The COO portrait was subsequently replaced with the owner's updated photo. Optimized copies are `public/images/leadership/maaz-khujla-portrait.webp`, `mahin-tahir.webp` and `minhal-rizvi.webp`. They retain the supplied appearance and composition, are resized to 720 × 892px, and contain no EXIF metadata. Original attachments are not committed. Service-card symbols are locally authored SVGs; no external icon service is used.
 
 ## Typography and icons
 

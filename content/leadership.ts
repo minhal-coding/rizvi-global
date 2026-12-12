@@ -24,7 +24,7 @@ export const leadership = [
   {
     name: 'Maaz Khujla',
     initials: 'MK',
-    photo: '/images/leadership/maaz-khujla.webp',
+    photo: '/images/leadership/maaz-khujla-portrait.webp',
     role: 'Chief Operating Officer (COO)',
     bio: 'Maaz Khujla is Chief Operating Officer of Rizvi Global. He focuses on client communication, proposal and onboarding coordination, and day-to-day operations. His work connects client requirements with distributed specialist teams and supports consistent follow-through across project delivery.',
     focus: 'Operations, client relationships, onboarding and delivery coordination.',
