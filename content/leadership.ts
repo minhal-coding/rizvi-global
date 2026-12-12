@@ -11,13 +11,11 @@ export type TeamMember = {
   photo: string;
   bio: string;
   expertise: readonly string[];
-  experience: readonly { title: string; description: string }[];
   responsibilities: readonly string[];
   qualifications: readonly string[];
   software?: readonly string[];
   order: number;
   status?: 'Proposed role';
-  profile?: { label: string; href: string };
 };
 
 const profiles: readonly TeamMember[] = [
@@ -32,7 +30,7 @@ const profiles: readonly TeamMember[] = [
     region: 'Delaware',
     photo: '/images/leadership/minhal-rizvi-rgc.webp',
     order: 1,
-    bio: 'Minhal leads the strategy and development of Rizvi Global Consulting, connecting specialist capabilities across construction, technology and healthcare management. His experience spans estimating operations, SaaS implementation, product requirements and workflow automation. His technical project work combines applied AI, software development and human review to address practical operating needs.',
+    bio: 'Minhal directs company strategy and division development at Rizvi Global Consulting. His role connects product operations, SaaS implementation, workflow automation and applied AI with business priorities and coordinated client delivery.',
     expertise: [
       'Corporate strategy',
       'Product operations',
@@ -42,33 +40,12 @@ const profiles: readonly TeamMember[] = [
       'Estimating operations',
       'Technical coordination',
     ],
-    experience: [
-      {
-        title: 'Growth AI Agent · In development',
-        description:
-          'Product requirements, construction workflow design, source strategy, AI-assisted implementation and validation for a construction opportunity research system.',
-      },
-      {
-        title: 'Data Quality Monitor',
-        description:
-          'A public Python project for checking CSV exports using schema rules, explainable findings and automated tests.',
-      },
-      {
-        title: 'AI Meeting Action Extractor',
-        description:
-          'A public transcript analysis project that extracts decisions, actions, risks and blockers with source-linked evidence for human review.',
-      },
-    ],
     responsibilities: [
       'Set the company’s strategic direction and coordinate division development.',
       'Guide technology initiatives, product requirements and delivery priorities.',
       'Develop client relationships and align specialist teams around business needs.',
     ],
     qualifications: [],
-    profile: {
-      label: 'Explore Minhal’s project portfolio',
-      href: 'https://minhal-coding.github.io/my-portfolio/index.html#top',
-    },
   },
   {
     id: 'maaz-khujla',
@@ -80,7 +57,7 @@ const profiles: readonly TeamMember[] = [
     region: 'Virginia',
     order: 2,
     photo: '/images/leadership/maaz-khujla-rgc.webp',
-    bio: 'Maaz coordinates day-to-day operations, client relationships and onboarding at Rizvi Global Consulting. His work connects business priorities with team coordination, helping specialist contributors stay aligned with project requirements and client expectations.',
+    bio: 'Maaz coordinates day-to-day operations, client relationships and onboarding at Rizvi Global Consulting. His focus is clear communication, administrative coordination and team alignment around agreed project requirements.',
     expertise: [
       'Business operations',
       'Client coordination',
@@ -88,7 +65,6 @@ const profiles: readonly TeamMember[] = [
       'Team alignment',
       'Administrative coordination',
     ],
-    experience: [],
     qualifications: [],
     responsibilities: [
       'Coordinate day-to-day operations and cross-division communication.',
@@ -99,7 +75,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-adnan',
     slug: 'muhammad-adnan',
-    name: 'Muhammad Adnan',
+    name: 'M. Adnan',
     role: 'Director of Strategy & Management Consulting | Middle East',
     department: 'Business & Management Consulting',
     country: 'Saudi Arabia',
@@ -107,7 +83,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-adnan-rgc.webp',
     order: 3,
     status: 'Proposed role',
-    bio: 'Muhammad Adnan brings over 19 years of professional experience, including more than 14 years in Saudi Arabia, across corporate strategy, organizational transformation and project delivery. His background spans telecommunications, healthcare and pharmaceuticals. His proposed role at Rizvi Global Consulting focuses on management consulting, strategic partnerships and market development across Saudi Arabia and the wider Middle East.',
+    bio: 'M. Adnan’s proposed role focuses on corporate strategy, organizational transformation and Middle Eastern market development. His contribution will support consulting delivery, strategic partnerships, project governance and long-term business planning.',
     expertise: [
       'Corporate strategy & transformation',
       'Project & program management (PMO)',
@@ -117,13 +93,6 @@ const profiles: readonly TeamMember[] = [
       'Organizational development',
       'Strategic planning & execution',
       'Middle Eastern market development',
-    ],
-    experience: [
-      {
-        title: 'Strategy and management experience',
-        description:
-          'Professional experience across telecommunications, healthcare and pharmaceutical industries, with extensive Saudi Arabian market knowledge.',
-      },
     ],
     responsibilities: [
       'Lead the proposed Strategy and Management Consulting division.',
@@ -144,7 +113,7 @@ const profiles: readonly TeamMember[] = [
     region: 'Delaware',
     order: 4,
     photo: '/images/leadership/mahin-tahir-rgc.webp',
-    bio: 'Dr. Mahin Tahir brings a background in clinical medicine and healthcare technology to the development of RGC Healthcare Management. She leads the division’s work on clinic management, practice operations and coordinated healthcare support, connecting clinical insight with operational priorities and patient experience.',
+    bio: 'Dr. Mahin Tahir leads the development of RGC Healthcare Management. Her role combines clinical knowledge and healthcare technology with clinic workflows, practice operations, patient experience and coordinated healthcare support.',
     expertise: [
       'Clinic management',
       'Practice operations',
@@ -153,7 +122,6 @@ const profiles: readonly TeamMember[] = [
       'Patient experience',
       'Healthcare service development',
     ],
-    experience: [],
     qualifications: ['Bachelor of Medicine, Bachelor of Surgery (MBBS)'],
     responsibilities: [
       'Guide the development of the healthcare management division.',
@@ -164,14 +132,14 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-hussain',
     slug: 'muhammad-hussain',
-    name: 'Muhammad Hussain',
+    name: 'M. Hussain',
     role: 'Healthcare Consulting Associate',
     department: 'Healthcare Consulting',
     country: 'Kazakhstan',
     photo: '/images/leadership/muhammad-hussain-rgc-v2.webp',
     order: 5,
     status: 'Proposed role',
-    bio: 'Muhammad Hussain contributes knowledge of medical sciences, healthcare systems and clinical workflows to research-focused healthcare consulting. His proposed role supports medical research, healthcare market analysis, documentation and process improvement, working with the healthcare management team on coordinated project delivery.',
+    bio: 'M. Hussain’s proposed role supports healthcare research, market analysis and medical documentation. His contribution will focus on research-based reporting, workflow improvement and coordinated delivery within the healthcare management team.',
     expertise: [
       'Healthcare research',
       'Healthcare systems',
@@ -180,7 +148,6 @@ const profiles: readonly TeamMember[] = [
       'Research-based reporting',
       'International healthcare market analysis',
     ],
-    experience: [],
     qualifications: [],
     responsibilities: [
       'Support healthcare consulting research and market analysis.',
@@ -198,7 +165,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/aliza-hasan-rgc.webp',
     order: 6,
     status: 'Proposed role',
-    bio: 'Dr. Aliza Hasan holds a Bachelor of Dental Surgery and is a UK-certified facial aesthetician. She brings a multidisciplinary perspective to dentistry, facial aesthetics and healthcare service development. Her proposed consulting contribution focuses on dental and aesthetic practice development, patient experience and healthcare service improvement.',
+    bio: 'Dr. Aliza Hasan’s proposed role focuses on dental and aesthetic practice development. Her contribution will apply dentistry and facial aesthetics expertise to patient experience, practice consulting and healthcare service improvement.',
     expertise: [
       'Dentistry & oral healthcare',
       'Facial aesthetics',
@@ -206,7 +173,6 @@ const profiles: readonly TeamMember[] = [
       'Healthcare service development',
       'Patient experience & quality improvement',
     ],
-    experience: [],
     qualifications: ['Bachelor of Dental Surgery (BDS)', 'UK Facial Aesthetician certification'],
     responsibilities: [
       'Support dental practice development and aesthetic clinic consulting.',
@@ -217,7 +183,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-irteza',
     slug: 'muhammad-irteza',
-    name: 'Muhammad Irteza',
+    name: 'M. Irteza',
     role: 'Associate Software Engineer',
     department: 'Technology & Artificial Intelligence',
     country: 'Pakistan',
@@ -225,7 +191,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-irteza-rgc-v2.webp',
     order: 7,
     status: 'Proposed role',
-    bio: 'Muhammad Irteza works with C, C++ and Python, with practical capabilities in software development, database-oriented management applications, debugging and testing. His software internship experience at YammTech informs his approach to development workflows and version control. His proposed role supports internal applications, automation and software quality under technical supervision.',
+    bio: 'M. Irteza’s proposed role supports internal software, management applications and business process automation. His focus is C, C++, Python, debugging, testing and reliable development workflows under technical supervision.',
     expertise: [
       'C',
       'C++',
@@ -234,13 +200,6 @@ const profiles: readonly TeamMember[] = [
       'Debugging & testing',
       'Git & GitHub',
       'Software development workflows',
-    ],
-    experience: [
-      {
-        title: 'Software internship · YammTech',
-        description:
-          'Software internship experience supporting his practical development and testing capabilities.',
-      },
     ],
     qualifications: [],
     responsibilities: [
@@ -253,7 +212,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-kashan',
     slug: 'muhammad-kashan',
-    name: 'Muhammad Kashan',
+    name: 'M. Kashan',
     role: 'Robotics & Intelligent Systems Consultant',
     department: 'Technology & Artificial Intelligence',
     country: 'Germany',
@@ -261,7 +220,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-kashan-rgc-v2.webp',
     order: 8,
     status: 'Proposed role',
-    bio: 'Muhammad Kashan combines robotics, machine learning and computational modeling with mechanics, dynamics and advanced control systems. His technical focus spans robot kinematics, multibody dynamics, numerical simulation and robot intelligence. His proposed consulting role supports intelligent automation, engineering innovation and technical research for technology-driven projects.',
+    bio: 'M. Kashan’s proposed role focuses on robotics, intelligent automation and engineering modeling. His contribution will combine machine learning, numerical simulation and control systems to support technical research and engineering solutions.',
     expertise: [
       'Robotics',
       'Machine learning',
@@ -273,7 +232,6 @@ const profiles: readonly TeamMember[] = [
       'Multibody dynamics',
       'Robot intelligence',
     ],
-    experience: [],
     qualifications: ['Academic affiliation: Hochschule Rhein-Waal'],
     responsibilities: [
       'Contribute to robotics and intelligent automation consulting.',
@@ -284,7 +242,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-shahmeer-adnan',
     slug: 'muhammad-shahmeer-adnan',
-    name: 'Muhammad Shahmeer',
+    name: 'M. Shahmeer',
     role: 'AI & Software Development Intern',
     department: 'Technology & Artificial Intelligence',
     country: 'Saudi Arabia',
@@ -292,7 +250,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-shahmeer-adnan-rgc.webp',
     order: 9,
     status: 'Proposed role',
-    bio: 'Muhammad Shahmeer focuses on applied artificial intelligence, Python backend development and intelligent workflow automation. His independent development work includes an AI Operations Agent project using LLM integration, structured data validation and database workflows. His proposed internship supports AI research, backend integration and internal automation under supervision.',
+    bio: 'M. Shahmeer’s proposed internship supports AI research, Python backend development and workflow automation under supervision. His contribution will focus on LLM integration, FastAPI services, data validation and testing for internal technology tools.',
     expertise: [
       'Python',
       'AI & LLM integration',
@@ -303,13 +261,6 @@ const profiles: readonly TeamMember[] = [
       'SQLite',
       'Pydantic & data validation',
       'Git',
-    ],
-    experience: [
-      {
-        title: 'AI Operations Agent · Independent project in development',
-        description:
-          'A project designed to convert unstructured meeting notes into structured summaries, decisions and actionable tasks. This is ongoing independent development, rather than a completed commercial product.',
-      },
     ],
     qualifications: [],
     responsibilities: [
@@ -322,14 +273,14 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'kazim-rizvi',
     slug: 'kazim-rizvi',
-    name: 'Kazim Rizvi',
+    name: 'M. Kazim',
     role: 'Finance & Business Operations Associate',
     department: 'Finance, Supply Chain & Business Operations',
     country: 'Pakistan',
     photo: '/images/leadership/kazim-rizvi-rgc.webp',
     order: 10,
     status: 'Proposed role',
-    bio: 'Kazim Rizvi brings capabilities in financial analysis, accounting, business analytics and market research, together with experience in healthcare operations, data management and patient care coordination. His proposed role supports financial planning, operational reporting and administrative coordination across the company’s consulting divisions.',
+    bio: 'M. Kazim’s proposed role supports financial planning, business analysis and operational reporting. His contribution will focus on budgeting support, financial records, market research and administrative coordination across consulting divisions.',
     expertise: [
       'Financial analysis & reporting',
       'Cost & management accounting',
@@ -338,13 +289,6 @@ const profiles: readonly TeamMember[] = [
       'Healthcare operations',
       'Data management',
       'Administrative coordination',
-    ],
-    experience: [
-      {
-        title: 'Healthcare operations and coordination',
-        description:
-          'Experience in healthcare operations, data management and patient care coordination.',
-      },
     ],
     qualifications: [],
     responsibilities: [
@@ -357,7 +301,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-raza',
     slug: 'muhammad-raza',
-    name: 'Muhammad Raza',
+    name: 'M. Raza',
     role: 'Senior Project Manager — Construction Estimation & Cost Management',
     department: 'Construction & Engineering Consulting',
     country: 'Pakistan',
@@ -365,7 +309,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-raza-rgc.webp',
     order: 11,
     status: 'Proposed role',
-    bio: 'Muhammad Raza is a civil engineering professional specializing in commercial construction estimation, quantity takeoffs, cost management and project delivery. His experience leading construction estimation teams combines construction document analysis, resource coordination, quality assurance and client communication. His proposed role at Rizvi Global Consulting focuses on estimation project management, team coordination and consistent technical delivery.',
+    bio: 'M. Raza’s proposed role oversees construction estimation and quantity takeoff delivery. His focus is cost analysis, drawing review, estimating team coordination, quality checks and client requirements for commercial construction engagements.',
     expertise: [
       'Construction project management',
       'Construction estimation & cost analysis',
@@ -396,13 +340,6 @@ const profiles: readonly TeamMember[] = [
       'HCSS HeavyBid',
       'RFMS Measure',
     ],
-    experience: [
-      {
-        title: 'Construction estimation team leadership',
-        description:
-          'Professional experience leading construction estimation teams, coordinating projects, analyzing construction documents and maintaining technical quality.',
-      },
-    ],
     qualifications: [
       'Bachelor of Science — Civil Engineering, Sir Syed University of Engineering & Technology (SSUET), Pakistan',
     ],
@@ -429,7 +366,7 @@ export const teamMembers: readonly TeamMember[] = [
     photo: '/images/leadership/mishaal-fatima-naqvi-rgc.webp',
     order: 12,
     status: 'Proposed role' as const,
-    bio: 'Mishaal Fatima Naqvi has a background in business administration, supply chain management, inventory control and operational planning. Her practical experience at M.K. Knits includes inventory monitoring, stock reconciliation, warehouse coordination and operational documentation. Her proposed role at Rizvi Global Consulting supports financial recordkeeping, bookkeeping, procurement coordination and internal business administration.',
+    bio: 'Mishaal Fatima Naqvi’s proposed role supports finance, supply chain operations and internal administration. Her contribution will focus on bookkeeping, expense and invoice records, procurement coordination, inventory management and operational reporting.',
     expertise: [
       'Supply chain management',
       'Inventory management',
@@ -440,13 +377,6 @@ export const teamMembers: readonly TeamMember[] = [
       'Stock reconciliation',
       'Microsoft Excel',
       'Project coordination',
-    ],
-    experience: [
-      {
-        title: 'Inventory and operations experience · M.K. Knits',
-        description:
-          'Practical experience in inventory monitoring, stock reconciliation, warehouse coordination and operational documentation.',
-      },
     ],
     qualifications: [
       'Completed degree in Business Administration — Supply Chain Management, Bahria University, Pakistan',

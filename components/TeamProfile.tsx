@@ -53,7 +53,7 @@ export function TeamProfile({ person }: { person: TeamMember }) {
             </div>
           </dl>
           <section className="profile-overview">
-            <h2>Professional Overview</h2>
+            <h2>Role & Contribution</h2>
             <p>{person.bio}</p>
           </section>
           <Link className="button" href="/contact/">
@@ -70,32 +70,7 @@ export function TeamProfile({ person }: { person: TeamMember }) {
             ))}
           </ul>
         </section>
-        <ProfileList
-          title={person.status ? 'Proposed Responsibilities' : 'Roles & Responsibilities'}
-          items={person.responsibilities}
-        />
-        {person.experience.length > 0 && (
-          <section className="profile-experience">
-            <h2>Professional Experience & Projects</h2>
-            {person.experience.map((item) => (
-              <div key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
-            {person.profile && (
-              <a
-                className="profile-portfolio"
-                href={person.profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {person.profile.label}
-                <span className="sr-only"> (opens in a new tab)</span> <Arrow />
-              </a>
-            )}
-          </section>
-        )}
+        <ProfileList title="Responsibilities & Delivery" items={person.responsibilities} />
         <ProfileList title="Qualifications & Affiliations" items={person.qualifications} />
         {person.software && (
           <section>

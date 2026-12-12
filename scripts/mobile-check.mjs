@@ -219,7 +219,7 @@ try {
   await networkControls.getByRole('button', { name: 'Germany', exact: true }).tap();
   await page.locator('.network-people a').tap();
   await page.waitForURL('**/leadership/muhammad-kashan/');
-  assert.equal(await page.locator('h1').textContent(), 'Muhammad Kashan');
+  assert.equal(await page.locator('h1').textContent(), 'M. Kashan');
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).tap();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');

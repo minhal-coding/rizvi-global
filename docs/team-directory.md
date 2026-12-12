@@ -6,15 +6,17 @@
 
 Four concept references were prepared outside Git for directory, profile, network and collaboration sections. Retain Geist, white backgrounds, navy #0d1723, slate #526477, gold #e0ba71 and established gutters. Darker gold #806021 provides accessible links on white. Cards use 12px corners, thin borders, restrained shadows and a small hover lift. Original full portrait framing intentionally replaces neutral square concept placeholders. Existing logo, navigation, services and forms remain.
 
-Directory: breadcrumb, “Our Team”, concise introduction, labeled department/country selectors, result count, grouped portrait cards. Profile: back link, portrait and identity, overview, expertise, documented experience, responsibilities, relevant qualifications/affiliations, contact and adjacent navigation. Cards contain no biographies. Empty evidence sections are omitted.
+Directory: breadcrumb, “Our Team”, concise introduction, labeled department/country selectors, result count, grouped portrait cards. Profile: back link, portrait and identity, role and contribution summary, expertise, responsibilities and delivery, relevant qualifications/affiliations, contact and adjacent navigation. Cards contain no biographies. Empty evidence sections are omitted.
 
 Departments are separated with headings and divider lines. Healthcare and technology further separate division leadership/consultants from associates/interns using the approved titles. Finance/supply chain associates remain in their own administrative department. These presentation groups do not change anyone’s designation.
+
+Public names abbreviate Muhammad to “M.”, as requested by the owner. Kazim’s public name is “M. Kazim”. Existing IDs, portrait filenames and profile URLs remain stable so previously shared links continue to work.
 
 Network: navy band, requested headline/subtitle, four calculated statistics, local SVG map, selected location panel and keyboard/touch country buttons. White editorial collaboration section and light-gray recruitment band use the supplied copy. Motion runs once for less than five seconds and respects reduced motion.
 
 ## Evidence and boundaries
 
-Information comes from owner-supplied descriptions. Minhal’s project descriptions also come from his approved public portfolio: https://minhal-coding.github.io/my-portfolio/index.html. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Nine proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. Shahmeer’s independent project is in development. No healthcare profile claims U.S. clinical licensure.
+Information comes from owner-supplied descriptions. Public profiles focus on company roles, expertise and expected contributions. Personal project histories, former-employer sections and external portfolio links are omitted. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Nine proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. No healthcare profile claims U.S. clinical licensure.
 
 Confirmed locations: Minhal and Mahin in Newark, Delaware; Maaz in Virginia; Adnan and Shahmeer in Riyadh; Irteza, Raza and Mishaal in Karachi; Kashan in Kleve; Hussain in Kazakhstan; Kazim and Aliza in Pakistan. Country-only profiles do not acquire invented cities. Pins indicate representative cities or countries, not office addresses.
 
@@ -28,10 +30,10 @@ Add a unique ID/slug and typed fields in `content/leadership.ts`, an approved po
 
 ## Missing or unconfirmed information
 
-- Appointment confirmation for nine proposed roles, including Muhammad Raza and S. Mishaal Fatima Naqvi.
+- Appointment confirmation for nine proposed roles, including M. Raza and S. Mishaal Fatima Naqvi.
 - Cities for Kazim, Aliza and Hussain; Maaz’s city within Virginia.
 - Credential issuers/dates and independent verification of supplied medical/aesthetic qualifications. No U.S. license is asserted.
-- Further documented experience, qualifications or projects where sections are omitted.
+- Additional relevant qualification details where not supplied.
 - Business inbox, commercial domain and final division subdomains.
 
 The owner confirmed Mishaal’s Business Administration / Supply Chain Management degree at Bahria University is completed. No degree abbreviation or award date is inferred. Finance and supply chain contributors share the Finance, Supply Chain & Business Operations department.

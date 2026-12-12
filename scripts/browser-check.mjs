@@ -268,7 +268,7 @@ try {
   }
   await page.getByLabel('Country', { exact: true }).selectOption('Germany');
   assert.equal(await page.locator('.team-card').count(), 1);
-  assert.ok((await page.locator('.team-card').textContent()).includes('Muhammad Kashan'));
+  assert.ok((await page.locator('.team-card').textContent()).includes('M. Kashan'));
   await page.getByLabel('Department', { exact: true }).selectOption('Healthcare Consulting');
   assert.equal(await page.locator('.team-card').count(), 0);
   assert.equal(await page.getByRole('status').textContent(), '0 professionals');

@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : key === 'request-quote'
         ? 'Request a customized quotation for construction takeoffs, estimating and bid support.'
         : person
-          ? `${person.name} · ${person.role}${person.status ? ' (proposed role)' : ''}, Rizvi Global Consulting. Explore professional capabilities, experience and organizational responsibilities.`
+          ? `${person.name} · ${person.role}${person.status ? ' (proposed role)' : ''}, Rizvi Global Consulting. Explore the company role, areas of expertise and delivery responsibilities.`
           : page?.description;
   const indexable = site.indexable && page?.kind !== 'legal';
   return {
