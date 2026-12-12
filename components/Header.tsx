@@ -76,6 +76,7 @@ const panels: Record<
   },
 };
 type Panel = keyof typeof panels;
+const panelKeys: readonly Panel[] = site.isParent ? ['expertise', 'company'] : ['expertise'];
 function Chevron() {
   return (
     <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
@@ -180,7 +181,7 @@ export function Header() {
           <BrandLogo />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation" onPointerLeave={resetHighlight}>
-          {(['expertise', 'company'] as const).map((key) => (
+          {panelKeys.map((key) => (
             <button
               key={key}
               ref={(element) => {
@@ -247,7 +248,7 @@ export function Header() {
           <span>Menu</span>
         </button>
       </div>
-      {(['expertise', 'company'] as const).map((key) => (
+      {panelKeys.map((key) => (
         <div id={`nav-${key}`} className="mega-panel" key={key} hidden={open !== key}>
           <div className="container mega-inner">
             <div className="mega-intro">
@@ -309,20 +310,16 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <div className="mobile-service-links">
-              {site.isParent ? (
-                divisions.map((division) => (
+            {site.isParent && (
+              <div className="mobile-service-links">
+                {divisions.map((division) => (
                   <a href={divisionHref(division.id)} key={division.id} onClick={close}>
                     {division.title}
                     {'development' in division ? ' · In development' : ''}
                   </a>
-                ))
-              ) : (
-                <a href={site.parentHref} onClick={close}>
-                  Parent company
-                </a>
-              )}
-            </div>
+                ))}
+              </div>
+            )}
           </nav>
           <Link className="button shiny-link" href="/contact" onClick={close}>
             {site.isParent ? 'Get in touch' : 'Discuss your project'}

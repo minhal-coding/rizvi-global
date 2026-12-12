@@ -209,7 +209,35 @@ try {
       .locator(`.division-card .expertise-photo[href="${build.basePath}/${edition}/"]`)
       .click();
     await page.waitForURL(`${base}/${edition}/`);
-    await page.locator('.division-identity a').click();
+    assert.equal(
+      await page.locator('.division-identity a').count(),
+      0,
+      'Division banner has no parent-company link',
+    );
+    assert.equal(
+      await page.locator('header #nav-company').count(),
+      0,
+      'Division header has no parent-company menu',
+    );
+    assert.equal(
+      await page
+        .locator('header')
+        .getByRole('link', { name: /parent company/i })
+        .count(),
+      0,
+      'Division mobile menu has no parent-company link',
+    );
+    const headerDestinations = await page
+      .locator('header a')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    assert.ok(
+      headerDestinations.every((href) => href.startsWith(`${build.basePath}/${edition}/`)),
+      'All desktop and mobile header destinations stay within the division',
+    );
+    await page
+      .locator('footer')
+      .getByRole('link', { name: 'Visit our parent company', exact: true })
+      .click();
     await page.waitForURL(`${base}/`);
     assert.equal(await page.locator('h1').innerText(), 'Three disciplines.\nOne shared vision.');
   }
@@ -256,10 +284,14 @@ try {
     .getByRole('link', { name: /^RGC Construction/ })
     .click();
   await page.waitForURL('**/construction/');
-  await page.getByRole('button', { name: 'The group', exact: true }).click();
   await page
-    .getByRole('navigation', { name: 'Company navigation', exact: true })
-    .getByRole('link', { name: /^Our team/ })
+    .locator('footer')
+    .getByRole('link', { name: 'Visit our parent company', exact: true })
+    .click();
+  await page.waitForURL(`${base}/`);
+  await page
+    .getByRole('navigation', { name: 'Main navigation', exact: true })
+    .getByRole('link', { name: 'Our team', exact: true })
     .click();
   await page.waitForURL('**/leadership/');
   assert.equal(await page.getByRole('link', { name: /LinkedIn/i }).count(), 0);

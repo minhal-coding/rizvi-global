@@ -57,9 +57,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="division-identity">
             <div className="container">
               <span>{divisions.find((division) => division.id === site.edition)?.title}</span>
-              <a href={site.parentHref}>
-                Parent company <span aria-hidden="true">↗</span>
-              </a>
             </div>
           </div>
         )}

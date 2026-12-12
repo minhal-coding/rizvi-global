@@ -20,13 +20,6 @@
 .division-identity span {
   min-width: 0;
 }
-.division-identity a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  flex-shrink: 0;
-}
 .division-hero h1 {
   max-width: 760px;
 }
