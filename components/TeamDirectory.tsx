@@ -57,15 +57,43 @@ export function TeamDirectory() {
       </div>
       {departments.map((name) => {
         const group = people.filter((person) => person.department === name);
+        const associates = group.filter((person) => /Associate|Intern/.test(person.role));
+        const specialists = group.filter((person) => !associates.includes(person));
+        const split = associates.length > 0;
         return (
           group.length > 0 && (
             <section className="team-department" key={name} aria-label={name}>
               <h2>{name}</h2>
-              <div className="team-directory-grid">
-                {group.map((person) => (
-                  <TeamCard key={person.id} person={person} />
-                ))}
-              </div>
+              {specialists.length > 0 && (
+                <div className="team-seniority-group">
+                  {split && (
+                    <h3 className="team-group-label">
+                      {specialists.some((person) => /Director/.test(person.role))
+                        ? 'Division Leadership & Consultants'
+                        : 'Consultants'}
+                    </h3>
+                  )}
+                  <div className="team-directory-grid">
+                    {specialists.map((person) => (
+                      <TeamCard key={person.id} person={person} headingAs={split ? 'h4' : 'h3'} />
+                    ))}
+                  </div>
+                </div>
+              )}
+              {associates.length > 0 && (
+                <div className="team-seniority-group team-associates">
+                  <h3 className="team-group-label">
+                    {associates.some((person) => /Intern/.test(person.role))
+                      ? 'Associates & Interns'
+                      : 'Associates'}
+                  </h3>
+                  <div className="team-directory-grid">
+                    {associates.map((person) => (
+                      <TeamCard key={person.id} person={person} headingAs="h4" />
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           )
         );

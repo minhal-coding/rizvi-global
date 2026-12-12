@@ -8,6 +8,8 @@ Four concept references were prepared outside Git for directory, profile, networ
 
 Directory: breadcrumb, “Our Team”, concise introduction, labeled department/country selectors, result count, grouped portrait cards. Profile: back link, portrait and identity, overview, expertise, documented experience, responsibilities, relevant qualifications/affiliations, contact and adjacent navigation. Cards contain no biographies. Empty evidence sections are omitted.
 
+Departments are separated with headings and divider lines. Healthcare and technology further separate division leadership/consultants from associates/interns using the approved titles. Finance/supply chain associates remain in their own administrative department. These presentation groups do not change anyone’s designation.
+
 Network: navy band, requested headline/subtitle, four calculated statistics, local SVG map, selected location panel and keyboard/touch country buttons. White editorial collaboration section and light-gray recruitment band use the supplied copy. Motion runs once for less than five seconds and respects reduced motion.
 
 ## Evidence and boundaries

@@ -99,7 +99,8 @@
   align-items: start;
   padding: 18px 6px 8px;
 }
-.team-card h3 {
+.team-card .team-card-name {
+  margin: 0;
   font-size: 23px;
   font-weight: 550;
   line-height: 1.18;
@@ -738,7 +739,7 @@
   .team-directory-grid {
     grid-template-columns: 1fr;
   }
-  .team-card h3,
+  .team-card .team-card-name,
   .team-card-role,
   .team-card-location {
     min-height: 0;
@@ -746,7 +747,7 @@
   .team-card-copy {
     padding: 20px 8px 12px;
   }
-  .team-card h3 {
+  .team-card .team-card-name {
     font-size: 25px;
   }
   .team-card-role {
@@ -792,6 +793,19 @@
   .profile-pagination a {
     font-size: 15px;
   }
+}
+.team-seniority-group + .team-seniority-group {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid #d4d9df;
+}
+.team-group-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #526477;
+  margin-bottom: 20px;
 }
 @media (prefers-reduced-motion: reduce) {
   .network-entered .network-connection:not(.is-planned) {
