@@ -53,6 +53,10 @@ The existing architecture image now illustrates construction. Four coordinated g
 
 The owner supplied replacement portraits featuring the selected RGC flag. The latest set follows the leadership page's display order: photo 1 for Minhal Rizvi, photo 2 for Dr. Mahin Tahir, and photo 3 for the COO (Maaz Khujla). Optimized copies are `public/images/leadership/minhal-rizvi-rgc.webp`, `mahin-tahir-rgc.webp` and `maaz-khujla-rgc.webp`. They retain the supplied appearance and full composition, are resized to 720 × 892px, and contain no EXIF metadata. The homepage and leadership page share these assets. Original attachments are not committed. Service-card symbols are locally authored SVGs; no external icon service is used.
 
+The owner also supplied the named portraits and professional profiles for Muhammad Adnan and Muhammad Hussain. Their optimized assets are `public/images/leadership/muhammad-adnan-rgc.webp` and `muhammad-hussain-rgc.webp`, both 720 × 892px with the complete supplied framing and no EXIF metadata. Experience, education, location and proposed responsibilities follow the owner's supplied copy. Both appointments remain explicitly labeled “Proposed role.” Hussain is presented as a final-year MBBS student and consulting associate. His reporting reference uses Mahin's existing owner-confirmed title, Director of Healthcare Management.
+
+Kazim Rizvi's owner-supplied portrait is published as `public/images/leadership/kazim-rizvi-rgc.webp` with the same 720 × 892px framing and metadata removal. His Pakistan location, current BBA studies at Iqra University, experience, expertise and proposed finance/operations responsibilities follow the owner's public profile copy. His role is also labeled “Proposed role.”
+
 ## Owner-selected RGC identity
 
 The owner selected the navy-and-gold `RGC Global Consulting Emblem.png` from their supplied logo options. `public/images/brand/rgc-consulting-emblem.webp` is a resized WebP encoding of that complete artwork, displayed on the About page without changes to its content. The original download remains outside Git.

@@ -218,11 +218,11 @@ export const pages: Record<string, PageContent> = {
   leadership: {
     title: 'Different disciplines. Shared direction.',
     description:
-      'Meet Minhal Rizvi, Founder & CEO; Dr. Mahin Tahir, Director of Healthcare Management; and Maaz Khujla, Chief Operating Officer.',
+      'Meet Rizvi Global’s leadership and consulting team, including proposed roles in strategy, Middle Eastern market development, healthcare consulting, finance and operations.',
     label: 'Our leadership',
     kind: 'leadership',
     intro:
-      'Technology, healthcare insight and market development come together around a shared vision for accountable specialist consulting.',
+      'Technology, healthcare insight, strategy and market development come together around a shared vision for accountable specialist consulting.',
     sections: [],
   },
   insights: {

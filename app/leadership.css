@@ -1,4 +1,5 @@
 .team-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 .team-grid article,
@@ -39,7 +40,117 @@
   border-radius: 14px;
   border: 1px solid #cfdae7;
 }
+.leader-details {
+  min-width: 0;
+}
+.leader-name {
+  overflow-wrap: anywhere;
+}
+.leader-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding-left: 8px;
+  border-left: 2px solid #b78a45;
+  color: #526477;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.team-grid p.leader-location,
+.team-detailed p.leader-location,
+.team-consulting-card p.leader-location {
+  color: #526477;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.leader-profile-section {
+  margin-top: 28px;
+}
+.leader-profile-section h4 {
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+}
+.leader-expertise {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 26px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.leader-expertise li {
+  border-bottom: 1px solid #d4d9df;
+  padding-block: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.leader-responsibilities {
+  padding-left: 20px;
+  margin: 0;
+}
+.leader-responsibilities li {
+  font-size: 16px;
+  line-height: 1.7;
+  padding-left: 4px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.consulting-team {
+  margin-top: 32px;
+}
+.consulting-team-heading {
+  font-size: 30px;
+  font-weight: 450;
+  line-height: 1.2;
+  margin-bottom: 28px;
+}
+.consulting-team-compact {
+  border-top: 1px solid #d4d9df;
+  padding-top: 32px;
+  margin-bottom: 35px;
+}
+.consulting-team-compact .consulting-team-heading {
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+.team-consulting-card {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid #cfdae7;
+  border-radius: 16px;
+  background: #f7f9fc;
+}
+.consulting-team-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.team-consulting-card .team-portrait {
+  border-radius: 9px;
+}
+.team-consulting-card .leader-name {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 9px;
+}
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 800px) {
+  .consulting-team-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .team-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -67,11 +178,30 @@
   }
 }
 @media (max-width: 680px) {
+  .leader-expertise {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .team-detailed article {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
   .team-detailed .team-portrait {
     max-width: 340px;
+  }
+}
+@media (max-width: 480px) {
+  .team-consulting-card {
+    grid-template-columns: 90px minmax(0, 1fr);
+    padding: 18px;
+    gap: 16px;
+  }
+  .team-consulting-card .leader-name {
+    font-size: 22px;
+  }
+}
+@media (max-width: 360px) {
+  .team-grid h3,
+  .team-consulting-card .leader-name {
+    font-size: 20px;
   }
 }

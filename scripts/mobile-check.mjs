@@ -224,7 +224,7 @@ try {
     await page.evaluate(() => {
       const elements = [
         ...document.querySelectorAll(
-          'main h1,main h2,main h3,main p,main .text-link,main .button,main label,main legend',
+          'main h1,main h2,main h3,main h4,main li,main p,main .text-link,main .button,main label,main legend',
         ),
       ];
       const sizes = elements.map((el) => parseFloat(getComputedStyle(el).fontSize));

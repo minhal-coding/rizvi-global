@@ -135,9 +135,9 @@ export function HomePage() {
         <TextLink href="/approach">Our engagement approach</TextLink>
       </section>
       <section className="section container leadership-section">
-        <SectionHeading label="Our leadership" title="Different disciplines. Shared direction." />
+        <SectionHeading label="Our team" title="Different disciplines. Shared direction." />
         <Team />
-        <TextLink href="/leadership">Meet the founding team</TextLink>
+        <TextLink href="/leadership">Meet the team</TextLink>
       </section>
       <CTA />
     </>
