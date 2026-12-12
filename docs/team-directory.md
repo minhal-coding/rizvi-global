@@ -16,9 +16,9 @@ Network: navy band, requested headline/subtitle, four calculated statistics, loc
 
 ## Evidence and boundaries
 
-Information comes from owner-supplied descriptions. Public profiles focus on company roles, expertise and expected contributions. Personal project histories, former-employer sections and external portfolio links are omitted. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Nine proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. No healthcare profile claims U.S. clinical licensure.
+Information comes from owner-supplied descriptions. Public profiles focus on company roles, expertise and expected contributions. Personal project histories, former-employer sections and external portfolio links are omitted. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Ten proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. No healthcare profile claims U.S. clinical licensure.
 
-Confirmed locations: Minhal and Mahin in Newark, Delaware; Maaz in Virginia; Adnan and Shahmeer in Riyadh; Irteza, Raza and Mishaal in Karachi; Kashan in Kleve; Hussain in Kazakhstan; Kazim and Aliza in Pakistan. Country-only profiles do not acquire invented cities. Pins indicate representative cities or countries, not office addresses.
+Confirmed locations: Minhal and Mahin in Newark, Delaware; Maaz in Virginia; Adnan and Shahmeer in Riyadh; Irteza, Raza, Mishaal and Areeba in Karachi; Kashan in Kleve; Hussain in Kazakhstan; Kazim and Aliza in Pakistan. Country-only profiles do not acquire invented cities. Pins indicate representative cities or countries, not office addresses.
 
 Team links use real static-document navigation, matching the existing inquiry-route handling. Repeated client-side catch-all navigation in the installed Next.js export could otherwise leave an empty main element. Every profile has a physical HTML file; back/forward, direct links and refresh require no server rewrites.
 
@@ -30,10 +30,12 @@ Add a unique ID/slug and typed fields in `content/leadership.ts`, an approved po
 
 ## Missing or unconfirmed information
 
-- Appointment confirmation for nine proposed roles, including M. Raza and S. Mishaal Fatima Naqvi.
+- Appointment confirmation for ten proposed roles, including M. Raza and S. Mishaal Fatima Naqvi.
 - Cities for Kazim, Aliza and Hussain; Maaz’s city within Virginia.
 - Credential issuers/dates and independent verification of supplied medical/aesthetic qualifications. No U.S. license is asserted.
 - Additional relevant qualification details where not supplied.
 - Business inbox, commercial domain and final division subdomains.
 
 The owner confirmed Mishaal’s Business Administration / Supply Chain Management degree at Bahria University is completed. No degree abbreviation or award date is inferred. Finance and supply chain contributors share the Finance, Supply Chain & Business Operations department.
+
+Syeda Areeba Hassan joins the proposed healthcare consulting roster with the owner-supplied Psychology BS qualification. Her profile follows the role/expertise/delivery format; personal research and publication histories are omitted. The healthcare group uses the shared Healthcare Management & Consulting department label. No clinical licensure or patient-care availability is implied.
