@@ -24,6 +24,8 @@ Team links use real static-document navigation, matching the existing inquiry-ro
 
 Statistics derive from unique represented countries, listed people including proposed appointments, distinct non-executive departments, and separately configured planned markets. The Philippines never counts as a represented country. These are not employee, registered-office or international-registration counts.
 
+The owner-supplied “Specialized Teams. Coordinated Delivery.” section appears below the directory, with a separate construction estimation team subsection. It describes the wider technical delivery network without adding unlisted people, locations or unsupported headcounts to the map statistics. It uses the existing editorial typography, navy/slate text and light-gray background, with divider lines and a stacked phone layout.
+
 ## Adding profiles
 
 Add a unique ID/slug and typed fields in `content/leadership.ts`, an approved portrait, and `order`. Retain proposed status until the owner confirms appointment. Filters, static routes, sitemap and counts update on rebuild. Use country names from `content/world-map.json`; country anchors automatically support new countries in this dataset. Optional confirmed city coordinates/capabilities can be added to `content/network.ts`. New city names automatically appear in profile/map member labels; markers use country anchors unless configured otherwise.
