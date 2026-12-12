@@ -58,7 +58,7 @@ export const consultingTeam: readonly TeamMember[] = [
   {
     name: 'Muhammad Hussain',
     initials: 'MH',
-    photo: '/images/leadership/muhammad-hussain-rgc.webp',
+    photo: '/images/leadership/muhammad-hussain-rgc-v2.webp',
     role: 'Healthcare Consulting Associate',
     location: 'Kazakhstan',
     status: 'Proposed role',
@@ -102,12 +102,23 @@ export const consultingTeam: readonly TeamMember[] = [
   {
     name: 'Muhammad Kashan',
     initials: 'MK',
-    photo: '/images/leadership/muhammad-kashan-rgc.webp',
+    photo: '/images/leadership/muhammad-kashan-rgc-v2.webp',
     role: 'Robotics & Intelligent Systems Consultant',
     location: 'Kleve, Germany',
     status: 'Proposed role',
     bio: 'Academically affiliated with Hochschule Rhein-Waal, Kashan combines robotics, machine learning, numerical simulation and control systems. His proposed consulting focus is intelligent automation, engineering innovation and technical research.',
     focus: 'Robotics · Machine learning · Modeling & controls',
+    profile: null,
+  },
+  {
+    name: 'Muhammad Shahmeer Adnan',
+    initials: 'MSA',
+    photo: '/images/leadership/muhammad-shahmeer-adnan-rgc.webp',
+    role: 'AI & Software Development Intern',
+    location: 'Riyadh, Saudi Arabia',
+    status: 'Proposed role',
+    bio: 'Affiliated with Done International School, Shahmeer focuses on AI and backend development, with independent AI Operations Agent project experience. His proposed internship supports research, automation and testing under supervision.',
+    focus: 'Python · FastAPI · LLM integration · Automation',
     profile: null,
   },
 ];
