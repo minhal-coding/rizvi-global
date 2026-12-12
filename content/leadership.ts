@@ -99,4 +99,15 @@ export const consultingTeam: readonly TeamMember[] = [
     focus: 'Dental practices · Facial aesthetics · Patient experience',
     profile: null,
   },
+  {
+    name: 'Muhammad Kashan',
+    initials: 'MK',
+    photo: '/images/leadership/muhammad-kashan-rgc.webp',
+    role: 'Robotics & Intelligent Systems Consultant',
+    location: 'Kleve, Germany',
+    status: 'Proposed role',
+    bio: 'Academically affiliated with Hochschule Rhein-Waal, Kashan combines robotics, machine learning, numerical simulation and control systems. His proposed consulting focus is intelligent automation, engineering innovation and technical research.',
+    focus: 'Robotics · Machine learning · Modeling & controls',
+    profile: null,
+  },
 ];

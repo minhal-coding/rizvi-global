@@ -61,6 +61,8 @@ Muhammad Irteza's owner-supplied portrait is published as `public/images/leaders
 
 Dr. Aliza Hasan's owner-supplied portrait is published as `public/images/leadership/aliza-hasan-rgc.webp` with the same full framing, 720 × 892px size and metadata removal. Her BDS qualification, UK-certified facial aesthetician description, Pakistan location and proposed dental/aesthetic consulting focus follow the owner's supplied professional profile. No UK registration, named certification issuer or patient-care availability is implied. Her appointment remains labeled “Proposed role.”
 
+Muhammad Kashan's owner-supplied portrait is published as `public/images/leadership/muhammad-kashan-rgc.webp`, preserving the complete framing at 720 × 892px without EXIF metadata. His Kleve, Germany location, academic affiliation with Hochschule Rhein-Waal, technical background and proposed Robotics & Intelligent Systems Consultant role follow the owner's supplied profile. The biography summarizes robotics, machine learning, numerical simulation and control systems without inventing a degree or university employment title.
+
 ## Owner-selected RGC identity
 
 The owner selected the navy-and-gold `RGC Global Consulting Emblem.png` from their supplied logo options. `public/images/brand/rgc-consulting-emblem.webp` is a resized WebP encoding of that complete artwork, displayed on the About page without changes to its content. The original download remains outside Git.
