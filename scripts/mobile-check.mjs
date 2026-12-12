@@ -217,7 +217,10 @@ try {
   );
   assert.equal(await page.locator('.network-location-panel h3').textContent(), 'Philippines');
   await networkControls.getByRole('button', { name: 'Germany', exact: true }).tap();
-  await page.locator('.network-people a').tap();
+  await page
+    .locator('.network-people')
+    .getByRole('link', { name: /M\. Kashan/ })
+    .tap();
   await page.waitForURL('**/leadership/muhammad-kashan/');
   assert.equal(await page.locator('h1').textContent(), 'M. Kashan');
   await page.goto(`${base}/technology/services/`);

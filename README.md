@@ -1,6 +1,6 @@
 # Rizvi Global Consulting
 
-A parent-company website and three independently built division websites, with 40 public routes, built with Next.js App Router, React and strict TypeScript. The parent introduces the company, purpose, goals and team. Detailed services live in the construction, technology and healthcare sites. Healthcare remains visibly in development.
+A parent-company website and three independently built division websites, with 41 public routes, built with Next.js App Router, React and strict TypeScript. The parent introduces the company, purpose, goals and team. Detailed services live in the construction, technology and healthcare sites. Healthcare remains visibly in development.
 
 - **Repository:** [minhal-coding/rizvi-global](https://github.com/minhal-coding/rizvi-global)
 - **Development preview:** [GitHub Pages](https://minhal-coding.github.io/rizvi-global/)

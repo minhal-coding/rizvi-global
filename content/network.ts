@@ -37,11 +37,11 @@ const locations: readonly LocationDefinition[] = [
   },
   {
     country: 'Germany',
-    city: 'Kleve',
-    coordinates: [6.135, 51.79],
+    coordinates: [10.45, 51.16],
     capabilities: [
       'Robotics, intelligent systems and machine learning',
       'Advanced engineering capabilities',
+      'Business transformation, process optimization and enterprise systems integration',
     ],
   },
   {
@@ -65,13 +65,14 @@ export function getNetwork(members: readonly TeamMember[] = teamMembers): Networ
   return [
     ...represented.map((country) => {
       const people = members.filter((member) => member.country === country);
+      const cities = [...new Set(people.flatMap((person) => (person.city ? [person.city] : [])))];
       const definition = locations.find((location) => location.country === country);
       const anchor = world.anchors[country as keyof typeof world.anchors];
       if (!definition && !anchor) throw new Error(`Add map coordinates for ${country}`);
       return {
         country,
         coordinates: definition?.coordinates ?? (anchor as [number, number]),
-        city: definition?.city,
+        city: cities.length > 1 ? cities.join(' · ') : definition?.city,
         capabilities: definition?.capabilities ?? [
           ...new Set(people.map((person) => person.department)),
         ],

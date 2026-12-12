@@ -326,8 +326,10 @@ try {
     await page.waitForURL('**/leadership/');
   }
   await page.getByLabel('Country', { exact: true }).selectOption('Germany');
-  assert.equal(await page.locator('.team-card').count(), 1);
-  assert.ok((await page.locator('.team-card').textContent()).includes('M. Kashan'));
+  const germanyMembers = teamMembers.filter((person) => person.country === 'Germany');
+  assert.equal(await page.locator('.team-card').count(), germanyMembers.length);
+  const germanyNames = await page.locator('.team-card h3, .team-card h4').allTextContents();
+  assert.deepEqual(germanyNames.sort(), germanyMembers.map((person) => person.name).sort());
   await page
     .getByLabel('Department', { exact: true })
     .selectOption('Healthcare Management & Consulting');
