@@ -77,4 +77,15 @@ export const consultingTeam: readonly TeamMember[] = [
     focus: 'Finance · Analytics · Business operations',
     profile: null,
   },
+  {
+    name: 'Muhammad Irteza',
+    initials: 'MI',
+    photo: '/images/leadership/muhammad-irteza-rgc.webp',
+    role: 'Associate Software Engineer',
+    location: 'Karachi, Pakistan',
+    status: 'Proposed role',
+    bio: 'A Computer Information & System Engineering student at NED University (expected graduation 2029), Irteza brings YammTech internship experience. His proposed work covers software, automation and testing under technical supervision.',
+    focus: 'C · C++ · Python · Software testing',
+    profile: null,
+  },
 ];

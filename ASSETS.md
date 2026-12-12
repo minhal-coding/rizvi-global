@@ -57,6 +57,8 @@ The owner also supplied the named portraits and professional profiles for Muhamm
 
 Kazim Rizvi's owner-supplied portrait is published as `public/images/leadership/kazim-rizvi-rgc.webp` with the same 720 × 892px framing and metadata removal. His Pakistan location, current BBA studies at Iqra University, experience, expertise and proposed finance/operations responsibilities follow the owner's public profile copy. His role is also labeled “Proposed role.”
 
+Muhammad Irteza's owner-supplied portrait is published as `public/images/leadership/muhammad-irteza-rgc.webp`, resized to 720 × 892px without retouching or EXIF metadata. The owner supplied his name, Karachi location, current Computer Information & System Engineering studies at NED University (expected graduation 2029), YammTech internship experience and proposed Associate Software Engineer role. The concise profile preserves the proposed status and technical supervision; it does not present his developing DevOps, cloud or system-design knowledge as established professional expertise.
+
 ## Owner-selected RGC identity
 
 The owner selected the navy-and-gold `RGC Global Consulting Emblem.png` from their supplied logo options. `public/images/brand/rgc-consulting-emblem.webp` is a resized WebP encoding of that complete artwork, displayed on the About page without changes to its content. The original download remains outside Git.
