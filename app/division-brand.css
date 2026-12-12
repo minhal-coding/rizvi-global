@@ -1,0 +1,67 @@
+/* Distinct owner-supplied division identities within the shared corporate layout. */
+.brand-lockup--division .brand-symbol {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 5px;
+}
+.division-brand-artwork {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+}
+.division-brand-artwork img {
+  width: 100%;
+  height: auto;
+}
+.footer-brand .brand-home {
+  max-width: 100%;
+}
+.division-card-brand {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.division-card-brand img {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.division-card-brand h3 {
+  min-width: 0;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .brand-lockup--division .brand-symbol {
+    width: 56px;
+    height: 56px;
+  }
+  .division-brand-artwork {
+    width: 260px;
+  }
+}
+@media (max-width: 360px) {
+  .brand-lockup--division .brand-symbol {
+    width: 50px;
+    height: 50px;
+  }
+  .division-card-brand {
+    gap: 12px;
+  }
+  .division-card-brand img {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .brand-lockup--division .brand-symbol {
+    width: 46px;
+    height: 46px;
+  }
+}

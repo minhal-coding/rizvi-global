@@ -73,6 +73,8 @@ The built-in Image Gen tool isolated the upper gold globe, RGC letters and sweep
 
 ## Typography and icons
 
+The owner supplied distinct division logos: Photo 1 is the navy/teal healthcare identity, Photo 2 the navy/gold construction identity, and Photo 3 the blue technology globe identity. Their local assets use the prefixes `public/images/brand/rgc-healthcare-*`, `rgc-construction-*` and `rgc-technology-*`. Full-artwork WebPs trim empty margins only; square compact marks crop the existing symbols and preserve their colors and proportions. Browser and Apple PNGs are resized encodings of those compact marks on white. No artwork is regenerated, and EXIF metadata is omitted. The original attachments remain outside Git. See [docs/brand.md](docs/brand.md) for mapping and presentation details.
+
 Geist is self-hosted through `@fontsource-variable/geist` under its bundled SIL Open Font License. The company-name lockup uses the local Georgia/Times serif system-font stack to complement the selected emblem. Small directional/menu symbols and the decorative architectural line motif are locally authored SVGs; there is no external icon service or tracking request. The owner-selected identity replaces the temporary text wordmark and RG favicon; no registration claim is made.
 
 M. Raza’s owner-supplied portrait is published as `public/images/leadership/muhammad-raza-rgc.webp`, technically resized to 720 × 892px and encoded without EXIF metadata. Faces, national flags, company flags and original framing are preserved. His Karachi location, proposed senior project manager designation, construction estimation experience, software expertise and SSUET civil engineering qualification follow the owner’s supplied professional profile.

@@ -4,6 +4,7 @@ import { divisions, divisionHref } from '@/content/divisions';
 import { Arrow } from './Arrow';
 import { GlowFrame } from './motion/GlowFrame';
 import { Reveal } from './motion/Reveal';
+import { divisionBranding } from '@/content/division-branding';
 
 export function DivisionCards() {
   return (
@@ -27,7 +28,18 @@ export function DivisionCards() {
                 />
               </a>
               <div className="division-card-body">
-                <h3>{item.title}</h3>
+                <div className="division-card-brand">
+                  <Image
+                    src={asset(divisionBranding[item.id].mark)}
+                    alt=""
+                    aria-hidden="true"
+                    width={240}
+                    height={240}
+                    loading="lazy"
+                    sizes="56px"
+                  />
+                  <h3>{item.title}</h3>
+                </div>
                 {'development' in item && <span className="development-label">In development</span>}
                 <p>{item.body}</p>
                 <a className="text-link" href={divisionHref(item.id)}>

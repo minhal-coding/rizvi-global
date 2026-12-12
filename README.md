@@ -50,6 +50,8 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 40 rou
 
 ## Site structure and content editing
 
+Division logos and browser/Apple icons are mapped in `content/division-branding.ts`. See [brand maintenance](docs/brand.md) for the owner-supplied healthcare, construction and technology artwork and its responsive presentation.
+
 | File                    | Public content or responsibility                                                         |
 | ----------------------- | ---------------------------------------------------------------------------------------- |
 | `content/site.ts`       | Brand, verified contacts, public approval flags, base path and indexing gates            |

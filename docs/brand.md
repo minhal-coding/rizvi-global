@@ -1,5 +1,13 @@
 # RGC brand integration
 
+## Division identities
+
+The owner supplied three distinct white-background division logos: Photo 1 for RGC Healthcare Management, Photo 2 for RGC Construction, and Photo 3 for RGC Tech and AI. `content/division-branding.ts` maps each edition to its artwork, compact mark and browser/Apple icons. The parent company keeps its selected gold emblem.
+
+Full-artwork WebPs retain every visible symbol and line of lettering, with only empty outer margins trimmed. Compact marks are deterministic crops of the original shield, construction buildings/RGC, and technology globe/RGC respectively, fitted proportionally onto white square canvases. These are technical crops and encodings, without generated replacement artwork, recoloring or distortion. White presentation surfaces preserve contrast against the existing navy navigation/footer.
+
+Headers and mobile menus pair the relevant compact mark with readable native division text. Division footers show the complete supplied logo. Parent division cards use the matching marks. Each edition also exports its own 32px/192px browser icons and 180px Apple icon; all paths retain the edition/repository base path. Logo mapping is verified in the browser suite alongside existing responsive, accessibility and navigation checks.
+
 The owner selected their navy-and-gold **RGC Global Consulting Emblem** after providing five logo options. This selection supersedes the initial suggestion to use the white horizontal option. The existing navy website remains the visual system; the new gold mark replaces the temporary text-only identity.
 
 ## Assets and composition

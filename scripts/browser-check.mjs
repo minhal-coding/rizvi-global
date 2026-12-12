@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import { teamMembers, memberLocation, profileHref } from '../content/leadership.ts';
 import { getNetworkStats } from '../content/network.ts';
+import { divisionBranding } from '../content/division-branding.ts';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.QA_PORT || 4173);
@@ -79,6 +80,25 @@ try {
         audits++;
       }
       if (landings.includes(route)) {
+        if (route) {
+          const branding = divisionBranding[route];
+          const prefix = `${build.basePath}/${route}`;
+          assert.equal(
+            await page.locator('.header-inner .brand-symbol').getAttribute('src'),
+            `${prefix}${branding.mark}`,
+            'Each division has its own navigation logo',
+          );
+          assert.equal(
+            await page.locator('.footer-brand .division-brand-artwork img').getAttribute('src'),
+            `${prefix}${branding.logo}`,
+            'Each division displays the supplied full artwork',
+          );
+          assert.equal(
+            await page.locator('link[rel="apple-touch-icon"]').getAttribute('href'),
+            `${prefix}${branding.iconPrefix}-apple-icon.png`,
+            'Each division has its own Apple icon',
+          );
+        }
         await page.locator('.hero-image img').evaluate((image) => image.decode());
         if (route) await page.screenshot({ path: `${output}/${route}-home-${width}.png` });
         if (!route) {

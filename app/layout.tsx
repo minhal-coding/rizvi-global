@@ -3,6 +3,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { asset, shareImages, site } from '@/content/site';
 import { divisions } from '@/content/divisions';
+import { getDivisionBranding } from '@/content/division-branding';
 import './globals.css';
 import './enterprise.css';
 import './service-cards.css';
@@ -11,6 +12,9 @@ import './brand.css';
 import './mobile.css';
 import './group.css';
 import './team-network.css';
+import './division-brand.css';
+
+const iconPrefix = getDivisionBranding(site.edition)?.iconPrefix || '/images/brand/rgc';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -29,10 +33,10 @@ export const metadata: Metadata = {
   robots: { index: site.indexable, follow: site.indexable },
   icons: {
     icon: [
-      { url: asset('/images/brand/rgc-icon-32.png'), sizes: '32x32', type: 'image/png' },
-      { url: asset('/images/brand/rgc-icon-192.png'), sizes: '192x192', type: 'image/png' },
+      { url: asset(`${iconPrefix}-icon-32.png`), sizes: '32x32', type: 'image/png' },
+      { url: asset(`${iconPrefix}-icon-192.png`), sizes: '192x192', type: 'image/png' },
     ],
-    apple: { url: asset('/images/brand/rgc-apple-icon.png'), sizes: '180x180', type: 'image/png' },
+    apple: { url: asset(`${iconPrefix}-apple-icon.png`), sizes: '180x180', type: 'image/png' },
   },
   openGraph: {
     type: 'website',
