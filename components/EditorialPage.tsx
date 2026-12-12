@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink as Link } from './SiteLink';
 import Image from 'next/image';
 import type { PageContent } from '@/content/pages';
 import {
@@ -10,13 +10,19 @@ import {
 } from '@/content/services';
 import { approvals, asset } from '@/content/site';
 import { Arrow } from './Arrow';
-import { CTA, Expertise, Process, SectionHeading, Team, TextLink } from './Sections';
+import { CTA, Process, SectionHeading, Team, TextLink } from './Sections';
+import { ServiceCards } from './ServiceCards';
+import { DivisionCards } from './DivisionCards';
 
 export function EditorialPage({ page }: { page: PageContent }) {
   const legal = page.kind === 'legal';
+  const cardDivision = page.kind === 'healthcare' || page.kind === 'technology' ? page.kind : null;
+  const firstCardSection = page.sections.find((section) => section.items?.length);
   return (
     <>
-      <div className="page-intro container">
+      <div
+        className={`page-intro container ${cardDivision || page.kind === 'construction' ? 'service-catalog-intro' : ''}`}
+      >
         <nav className="breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <Arrow />
@@ -39,17 +45,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
       <div className={`container ${legal ? 'legal-content' : ''}`}>
         {page.kind === 'services' && (
           <div className="service-overview">
-            <Expertise />
-            <div className="technology-summary">
-              <h2>Technology &amp; IT for the work ahead.</h2>
-              <div>
-                <p>
-                  Software and web development, digital marketing, e-commerce, data and managed IT
-                  services connect your digital operations under one delivery model.
-                </p>
-                <TextLink href="/services/technology">Explore technology &amp; IT</TextLink>
-              </div>
-            </div>
+            <DivisionCards />
           </div>
         )}
         {page.kind === 'construction' && (
@@ -59,51 +55,22 @@ export function EditorialPage({ page }: { page: PageContent }) {
                 label="Core services"
                 title="From plans to organized project information."
               />
-              <ol className="service-rows">
-                {constructionServices.map((service, i) => (
-                  <li key={service.title}>
-                    <span className="index">0{i + 1}</span>
-                    <h3>{service.title}</h3>
-                    <p>{service.body}</p>
-                  </li>
-                ))}
-              </ol>
+              <ServiceCards items={constructionServices} division="construction" featured />
               <p className="note-band">
                 Estimates are decision support based on supplied information and stated assumptions.
                 They do not guarantee actual costs or constitute certified engineering deliverables.
               </p>
             </section>
-            <section className="editorial-section">
-              <div>
-                <p className="eyebrow">Trade expertise</p>
-                <h2>The detail behind the scope.</h2>
-              </div>
-              <ul className="content-list">
-                {tradeCoverage.map((trade) => (
-                  <li key={trade.title}>
-                    <h3>{trade.title}</h3>
-                    <p>{trade.body}</p>
-                  </li>
-                ))}
-              </ul>
+            <section className="editorial-section catalog-section">
+              <SectionHeading label="Trade expertise" title="The detail behind the scope." />
+              <ServiceCards items={tradeCoverage} division="construction" />
             </section>
             <section className="construction-pricing section">
               <SectionHeading
                 label="Pricing guidance"
                 title="A starting point for your estimate."
               />
-              <div className="pricing-rows">
-                {constructionPricing.map((tier) => (
-                  <article key={tier.title}>
-                    <div>
-                      <h3>{tier.title}</h3>
-                      <p className="price">{tier.price}</p>
-                    </div>
-                    <p>{tier.body}</p>
-                    <TextLink href="/request-quote">Request a quote</TextLink>
-                  </article>
-                ))}
-              </div>
+              <ServiceCards items={constructionPricing} division="construction" pricing />
               <p className="note-band">
                 Pricing is in USD and depends on the agreed scope. Typical turnaround is 24–48 hours
                 for suitable projects after receipt of the required information. Fees, deliverables
@@ -129,28 +96,41 @@ export function EditorialPage({ page }: { page: PageContent }) {
             </div>
           </section>
         )}
-        {page.sections.map((section) => (
-          <section className="editorial-section" key={section.title}>
-            <div>
-              {section.label && <p className="eyebrow">{section.label}</p>}
-              <h2>{section.title}</h2>
-            </div>
-            <div className="editorial-content">
-              {section.body && <p>{section.body}</p>}
-              {section.items && (
-                <ul className="content-list">
-                  {section.items.map((item) => (
-                    <li key={item.title}>
-                      <h3>{item.title}</h3>
-                      <p>{item.body}</p>
-                    </li>
-                  ))}
-                </ul>
-              )}
+        {page.sections.map((section) =>
+          cardDivision && section.items ? (
+            <section className="editorial-section catalog-section" key={section.title}>
+              <SectionHeading label={section.label} title={section.title} />
+              {section.body && <p className="catalog-description">{section.body}</p>}
+              <ServiceCards
+                items={section.items}
+                division={cardDivision}
+                featured={section === firstCardSection}
+              />
               {section.link && <TextLink href={section.link.href}>{section.link.label}</TextLink>}
-            </div>
-          </section>
-        ))}
+            </section>
+          ) : (
+            <section className="editorial-section" key={section.title}>
+              <div>
+                {section.label && <p className="eyebrow">{section.label}</p>}
+                <h2>{section.title}</h2>
+              </div>
+              <div className="editorial-content">
+                {section.body && <p>{section.body}</p>}
+                {section.items && (
+                  <ul className="content-list">
+                    {section.items.map((item) => (
+                      <li key={item.title}>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {section.link && <TextLink href={section.link.href}>{section.link.label}</TextLink>}
+              </div>
+            </section>
+          ),
+        )}
         {page.kind === 'construction' && (
           <>
             <section className="section">

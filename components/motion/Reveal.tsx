@@ -1,8 +1,16 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
-export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Reveal({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
   const element = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const target = element.current;
@@ -26,7 +34,11 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
     return () => observer.disconnect();
   }, []);
   return (
-    <div ref={element} className={`motion-reveal ${className}`}>
+    <div
+      ref={element}
+      className={`motion-reveal ${className}`}
+      style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}
+    >
       {children}
     </div>
   );

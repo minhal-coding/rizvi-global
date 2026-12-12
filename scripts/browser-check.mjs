@@ -109,9 +109,14 @@ try {
             .locator('.editorial-section')
             .nth(1)
             .screenshot({ path: `${output}/${name}-services.png` });
+        if (route === 'services/technology' && width === 1440)
+          await page
+            .locator('.catalog-section')
+            .first()
+            .screenshot({ path: `${output}/technology-marketing-cards.png` });
       }
       if (route === '' && width === 1440) {
-        for (const image of await page.locator('.expertise-photo img').all()) {
+        for (const image of await page.locator('.expertise-photo img, .team-portrait img').all()) {
           await image.scrollIntoViewIfNeeded();
           await image.evaluate((element) => element.decode());
         }
@@ -137,8 +142,20 @@ try {
           .locator('.construction-pricing')
           .screenshot({ path: `${output}/construction-pricing.png` });
         await page
+          .locator('.detail-service-list')
+          .screenshot({ path: `${output}/construction-service-cards.png` });
+        await page
           .locator('.sample-section')
           .screenshot({ path: `${output}/construction-samples.png` });
+      }
+      if (route === 'leadership' && [1440, 375].includes(width)) {
+        for (const image of await page.locator('.team-portrait img').all()) {
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate((element) => element.decode());
+          assert.ok(await image.evaluate((element) => element.naturalWidth > 0));
+        }
+        await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
+        await page.screenshot({ path: `${output}/leadership-${width}.png`, fullPage: true });
       }
     }
   }
@@ -199,6 +216,32 @@ try {
     await page.getByText('No. Estimates support project decisions', { exact: false }).isVisible(),
     true,
   );
+  await page.goto(`${base}/services/technology/`);
+  await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).click();
+  await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
+  assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
+  assert.equal(await page.locator('#message').inputValue(), 'I would like to discuss Google Ads.');
+  await page.goto(`${base}/services/construction/`);
+  await page
+    .getByRole('link', { name: 'Discuss this service: Quantity takeoffs', exact: true })
+    .click();
+  await page.waitForURL('**/request-quote/?interest=construction&service=Quantity+takeoffs');
+  assert.equal(
+    await page.locator('#message').inputValue(),
+    'I would like to discuss Quantity takeoffs.',
+  );
+  await page.goto(`${base}/services/healthcare/`);
+  await page
+    .getByRole('link', { name: 'Discuss this service: Virtual medical assistants', exact: true })
+    .click();
+  await page.waitForURL('**/contact/?interest=healthcare&service=Virtual+medical+assistants');
+  assert.equal(await page.locator('#interest').inputValue(), 'Healthcare planning inquiry');
+  assert.equal(
+    await page.locator('#message').inputValue(),
+    'I would like to discuss Virtual medical assistants.',
+  );
+  await page.goto(`${base}/contact/?interest=technology&service=Not-a-public-service`);
+  assert.equal(await page.locator('#message').inputValue(), '', 'Unknown service query is ignored');
   await page.goto(`${base}/services/technology/`);
   await page.getByRole('link', { name: 'Request a website audit', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology');
@@ -302,11 +345,11 @@ try {
   const motionErrors = [];
   motionPage.on('pageerror', (error) => motionErrors.push(error.message));
   await motionPage.goto(`${base}/`);
-  const photo = motionPage.locator('.expertise-photo').first();
+  const photo = motionPage.locator('.division-card').first();
   await photo.scrollIntoViewIfNeeded();
   await photo.hover();
   await motionPage.waitForFunction(() =>
-    document.querySelector('.expertise-photo').style.getPropertyValue('--pointer-x').endsWith('px'),
+    document.querySelector('.division-card').style.getPropertyValue('--pointer-x').endsWith('px'),
   );
   await motionPage.locator('.technology-band').scrollIntoViewIfNeeded();
   const pause = motionPage.getByRole('button', { name: 'Pause background animation', exact: true });
@@ -332,14 +375,46 @@ try {
     false,
   );
   assert.deepEqual(motionErrors, [], 'Animation runtime errors');
+  await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
+  await motionPage.goto(`${base}/services/technology/`);
+  const serviceCard = motionPage.locator('.service-card').nth(1);
+  await serviceCard.hover();
+  await motionPage.waitForFunction(() =>
+    document
+      .querySelectorAll('.service-card')[1]
+      .style.getPropertyValue('--pointer-x')
+      .endsWith('px'),
+  );
+  await motionPage
+    .locator('.catalog-section')
+    .first()
+    .screenshot({ path: `${output}/service-card-hover.png` });
+  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(
+    await serviceCard.evaluate((element) => getComputedStyle(element).transform),
+    'none',
+    'Reduced motion disables card lift',
+  );
   await motionContext.close();
   await page.setViewportSize({ width: 1036, height: 1518 });
   await page.goto(`${base}/`);
   await page.locator('.hero-image img').evaluate((image) => image.decode());
   await page.screenshot({ path: `${output}/home-concept-native.png` });
+  await page.setViewportSize({ width: 960, height: 1640 });
+  await page.goto(`${base}/services/technology/`);
+  await page.screenshot({ path: `${output}/cards-concept-native.png` });
   console.log(
     `Verified ${routes.length} routes at 375/768/1024/1440px, ${audits} accessibility audits, mega/mobile navigation, FAQ, forms, delivery states, CSP, self-hosted assets, motion controls, reduced motion and 404. Screenshots: ${output}`,
   );
+} catch (error) {
+  await page.screenshot({ path: `${output}/failure.png`, fullPage: true }).catch(() => {});
+  console.error(
+    'Failed browser state:',
+    page.url(),
+    (await page.locator('body').innerText()).slice(0, 1400),
+    errors,
+  );
+  throw error;
 } finally {
   await browser.close();
   server.kill();

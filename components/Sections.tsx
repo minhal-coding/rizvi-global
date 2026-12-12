@@ -1,4 +1,6 @@
-import Link from 'next/link';
+import { SiteLink as Link } from './SiteLink';
+import Image from 'next/image';
+import { approvals, asset } from '@/content/site';
 import { Arrow } from './Arrow';
 import { leadership } from '@/content/leadership';
 import { processSteps } from '@/content/services';
@@ -18,28 +20,6 @@ export function SectionHeading({ label, title }: { label?: string; title: string
       {label && <p className="eyebrow">{label}</p>}
       <h2>{title}</h2>
     </Reveal>
-  );
-}
-export function Expertise() {
-  return (
-    <div className="expertise-grid">
-      <article>
-        <span className="index">01</span>
-        <h3>Construction consulting</h3>
-        <p>Quantity takeoffs, cost estimation and bid support for contractors and builders.</p>
-        <TextLink href="/services/construction">Explore construction</TextLink>
-      </article>
-      <article>
-        <span className="index">02</span>
-        <h3>Healthcare consulting</h3>
-        <span className="development-label">In development</span>
-        <p>
-          Clinic management, virtual support and coordinated practice operations, led by Dr. Mahin
-          Tahir.
-        </p>
-        <TextLink href="/services/healthcare">Explore healthcare</TextLink>
-      </article>
-    </div>
   );
 }
 export function Process({ detailed = false }: { detailed?: boolean }) {
@@ -62,9 +42,24 @@ export function Team({ detailed = false }: { detailed?: boolean }) {
     <div className={detailed ? 'team-detailed' : 'team-grid'}>
       {leadership.map((person) => (
         <article key={person.name}>
-          <span className="initials" aria-hidden="true">
-            {person.initials}
-          </span>
+          {approvals.photos ? (
+            <div className="team-portrait">
+              <Image
+                src={asset(person.photo)}
+                alt={person.name}
+                width={720}
+                height={892}
+                loading="lazy"
+                sizes={
+                  detailed ? '(max-width: 680px) 90vw, 280px' : '(max-width: 800px) 110px, 33vw'
+                }
+              />
+            </div>
+          ) : (
+            <span className="initials" aria-hidden="true">
+              {person.initials}
+            </span>
+          )}
           <div>
             <h3>{person.name}</h3>
             <p className="team-role">{person.role}</p>

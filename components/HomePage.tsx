@@ -1,38 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { SiteLink as Link } from './SiteLink';
 import { asset } from '@/content/site';
 import { CTA, Process, SectionHeading, Team, TextLink } from './Sections';
 import { GlowFrame } from './motion/GlowFrame';
 import { AmbientHills } from './motion/AmbientHills';
 import { TextScramble } from './motion/TextScramble';
-
-const expertise = [
-  {
-    title: 'Construction consulting',
-    image: 'architecture.webp',
-    alt: 'Conceptual white architectural facade',
-    body: 'Quantity takeoffs, cost estimation and bid support for contractors and builders.',
-    href: '/services/construction',
-    linkLabel: 'Explore construction',
-  },
-  {
-    title: 'Healthcare consulting',
-    image: 'healthcare.webp',
-    alt: 'Conceptual healthcare facility interior with no patients or records',
-    body: 'Clinic management, virtual support and coordinated practice operations, led by Dr. Mahin Tahir.',
-    href: '/services/healthcare',
-    linkLabel: 'Explore healthcare',
-    development: true,
-  },
-  {
-    title: 'Technology & IT',
-    image: 'technology.webp',
-    alt: 'Conceptual engineered metal fins and glass in cool blue light',
-    body: 'Software, digital marketing, e-commerce, data and managed IT services under one coordinated delivery model.',
-    href: '/services/technology',
-    linkLabel: 'Explore technology & IT',
-  },
-];
+import { DivisionCards } from './DivisionCards';
 export function HomePage() {
   return (
     <>
@@ -67,28 +40,7 @@ export function HomePage() {
       </section>
       <section className="section container expertise-section">
         <SectionHeading label="Our expertise" title="The right expertise. A shared direction." />
-        <div className="expertise-editorial">
-          {expertise.map((item) => (
-            <article key={item.href}>
-              <GlowFrame className="expertise-photo">
-                <Link href={item.href} aria-label={`Explore ${item.title.toLowerCase()}`}>
-                  <Image
-                    src={asset(`/images/${item.image}`)}
-                    alt={item.alt}
-                    width={960}
-                    height={720}
-                    loading="lazy"
-                    sizes="(max-width: 680px) 100vw, 33vw"
-                  />
-                </Link>
-              </GlowFrame>
-              <h3>{item.title}</h3>
-              {item.development && <span className="development-label">In development</span>}
-              <p>{item.body}</p>
-              <TextLink href={item.href}>{item.linkLabel}</TextLink>
-            </article>
-          ))}
-        </div>
+        <DivisionCards />
       </section>
       <section className="technology-band">
         <AmbientHills />

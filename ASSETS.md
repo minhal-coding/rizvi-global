@@ -49,6 +49,10 @@ The following standalone images were generated with the built-in Image Gen tool 
 
 The existing architecture image now illustrates construction. Four coordinated generated UI references guided layout and typography; they are not embedded in the website. The user-supplied React examples informed locally adapted spotlight, sheen, navigation, terrain, sparkle and text effects. Decorative terrain uses the locally installed Three.js package under its bundled MIT license. No remote animation scene or demo assets are requested at runtime. See [docs/design.md](docs/design.md) for the adaptations and motion controls.
 
+## Owner-supplied leadership portraits
+
+The owner supplied and identified the three portraits for the website. Photo 1 is the COO (Maaz Khujla), photo 2 is Dr. Mahin Tahir, and photo 3 is Minhal Rizvi. Optimized copies are `public/images/leadership/maaz-khujla.webp`, `mahin-tahir.webp` and `minhal-rizvi.webp`. They retain the supplied appearance and composition, are resized to 720 × 892px, and contain no EXIF metadata. Original attachments are not committed. Service-card symbols are locally authored SVGs; no external icon service is used.
+
 ## Typography and icons
 
 Geist is self-hosted through `@fontsource-variable/geist` under its bundled SIL Open Font License. `public/favicon.svg` is a temporary text monogram. Small directional/menu symbols and the decorative architectural line motif are locally authored SVGs; there is no external icon service or tracking request. The text wordmark is temporary and makes no registration claim.

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { site } from '@/content/site';
+import { serviceInquiryMessage } from '@/lib/service-inquiry';
 import {
   interestOptions,
   projectTypes,
@@ -324,6 +325,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
         )}
         <Field
           name="message"
+          defaultValue={serviceInquiryMessage(params.get('service'))}
           label="Message"
           required
           full

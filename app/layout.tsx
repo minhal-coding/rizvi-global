@@ -4,6 +4,8 @@ import { Footer } from '@/components/Footer';
 import { asset, shareImages, site } from '@/content/site';
 import './globals.css';
 import './enterprise.css';
+import './service-cards.css';
+import './leadership.css';
 
 export const metadata: Metadata = {
   title: {

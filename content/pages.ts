@@ -18,7 +18,14 @@ export type PageContent = {
   label: string;
   intro: string;
   kind?:
-    'services' | 'construction' | 'healthcare' | 'approach' | 'leadership' | 'insights' | 'legal';
+    | 'services'
+    | 'construction'
+    | 'healthcare'
+    | 'technology'
+    | 'approach'
+    | 'leadership'
+    | 'insights'
+    | 'legal';
   sections: EditorialSection[];
 };
 export const pages: Record<string, PageContent> = {
@@ -139,6 +146,7 @@ export const pages: Record<string, PageContent> = {
     description:
       'Digital marketing and SEO, software and web development, e-commerce, data and business intelligence, and managed IT services from Rizvi Global.',
     label: 'Technology & IT',
+    kind: 'technology',
     intro:
       'Software, digital marketing, e-commerce, data and managed IT under one coordinated delivery model. Start with the service you need, then connect the work around it.',
     sections: technologySections,

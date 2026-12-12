@@ -7,7 +7,7 @@ export const approvals = {
   legalNotices: false,
   operationalReadiness: false,
   projectMetric: false,
-  photos: false,
+  photos: true,
   sampleDeliverables: true,
 } as const;
 

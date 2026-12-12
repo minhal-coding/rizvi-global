@@ -1,0 +1,346 @@
+/* Shared service-card system, adapted from the supplied spotlight and reveal patterns. */
+.service-catalog-intro {
+  padding-bottom: 38px;
+}
+.catalog-section {
+  display: block;
+  border-top: 0;
+  padding-block: 36px 48px;
+}
+.catalog-section .section-heading {
+  margin-bottom: 24px;
+}
+.catalog-section .section-heading h2 {
+  max-width: 1100px;
+  font-size: clamp(33px, 3.3vw, 48px);
+}
+.catalog-section .eyebrow,
+.detail-service-list .eyebrow,
+.construction-pricing .eyebrow {
+  color: var(--teal-dark);
+}
+.catalog-description {
+  max-width: 940px;
+  font-size: 20px;
+  line-height: 1.65;
+  margin: -4px 0 32px;
+}
+.catalog-section > .text-link {
+  margin-top: 26px;
+}
+.service-card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.service-card-grid > li {
+  --card-span: 2;
+  grid-column: span var(--card-span);
+  min-width: 0;
+}
+.service-card-grid[data-count='1'] > li {
+  --card-span: 6;
+}
+.service-card-grid[data-count='2'] > li,
+.service-card-grid[data-count='4'] > li,
+.service-card-grid[data-count='5'] > li:nth-last-child(-n + 2),
+.service-card-grid[data-count='7'] > li:nth-child(n + 4),
+.service-card-grid[data-count='8'] > li:nth-last-child(-n + 2) {
+  --card-span: 3;
+}
+.service-card-reveal,
+.service-card {
+  height: 100%;
+}
+.service-card {
+  --glow-radius: 16px;
+  background: #f7f9fc;
+  border: 1px solid #cfdae7;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #12283f04;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.service-card article {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+.service-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  color: #253f59;
+}
+.service-icon {
+  flex: 0 0 auto;
+}
+.service-card-index {
+  font-size: 15px;
+  font-weight: 500;
+  color: #526477;
+  font-variant-numeric: tabular-nums;
+}
+.service-card h3 {
+  font-size: 25px;
+  line-height: 1.24;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  margin: 0 0 13px;
+  max-width: none;
+}
+.service-card .service-card-description {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 23px;
+  max-width: 620px;
+}
+.service-card .service-card-link {
+  align-self: flex-start;
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 550;
+  gap: 9px;
+}
+.service-card .text-link > span {
+  border-bottom-color: transparent;
+}
+.service-card .text-link:hover > span {
+  border-bottom-color: currentColor;
+}
+.service-card-link svg {
+  transition: transform 0.25s;
+}
+.service-card:focus-within .service-card-link svg {
+  transform: translateX(3px);
+}
+.service-card-dark {
+  background: #0d1723;
+  border-color: #203c54;
+  color: #fff;
+}
+.service-card-dark .service-card-head,
+.service-card-dark .service-card-index,
+.service-card-dark .service-card-description {
+  color: #e4edf5;
+}
+.service-card-dark .text-link {
+  color: #fff;
+}
+.service-card-dark .text-link:hover {
+  color: #c7dfff;
+}
+.service-card-dark h3 {
+  color: #fff;
+}
+.service-card .service-card-price {
+  font-size: 27px;
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  color: var(--teal-dark);
+  margin: 0 0 17px;
+}
+.pricing-cards .service-card-head {
+  margin-bottom: 22px;
+}
+.pricing-cards .button {
+  margin-top: auto;
+  border-radius: 7px;
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 15px;
+  justify-content: center;
+  width: 100%;
+  gap: 10px;
+}
+.pricing-cards h3 {
+  font-size: 24px;
+}
+.pricing-cards .service-card-description {
+  font-size: 16px;
+}
+.detail-service-list {
+  padding-bottom: 36px;
+}
+.detail-service-list .section-heading {
+  margin-bottom: 36px;
+}
+.construction-pricing {
+  padding-block: 55px 65px;
+}
+.construction-pricing .section-heading {
+  margin-bottom: 36px;
+}
+.motion-reveal {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* The same framed photographic cards introduce the three divisions. */
+.division-card-grid {
+  gap: 24px;
+}
+.division-card-grid > .motion-reveal,
+.division-card {
+  height: 100%;
+  min-width: 0;
+}
+.division-card {
+  --glow-radius: 16px;
+  background: #f7f9fc;
+  border: 1px solid #cfdae7;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px #12283f04;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.division-card-grid .division-card article {
+  height: 100%;
+  padding: 0;
+  border: 0;
+}
+.division-card .expertise-photo {
+  margin-bottom: 0;
+  border-radius: 0;
+}
+.division-card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.division-card-body h3 {
+  font-size: 27px;
+}
+.division-card-body p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+.division-card-body .text-link {
+  align-self: flex-start;
+}
+.division-card .development-label {
+  margin-top: -7px;
+}
+.service-overview {
+  padding-top: 10px;
+}
+.sample-grid article {
+  border: 1px solid #cfdae7;
+  border-radius: 16px;
+  padding: 12px 12px 24px;
+  background: #f7f9fc;
+}
+.sample-grid article img {
+  border-radius: 9px;
+  border: 0;
+}
+.sample-grid article h3,
+.sample-grid article .text-link {
+  margin-inline: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .division-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px #142d4910;
+    border-color: #a4bfe1;
+  }
+  .service-card:hover .service-card-link svg {
+    transform: translateX(3px);
+  }
+}
+@media (max-width: 1100px) {
+  .service-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .service-card-grid > li {
+    grid-column: auto;
+  }
+  .service-card-grid > li:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .service-card article {
+    padding: 27px;
+  }
+  .service-card h3 {
+    font-size: 24px;
+  }
+  .division-card-body {
+    padding: 22px;
+  }
+  .division-card-body h3 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 680px) {
+  .catalog-section {
+    padding-block: 28px 35px;
+  }
+  .catalog-section .section-heading {
+    margin-bottom: 22px;
+  }
+  .catalog-description {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+  .service-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .service-card article {
+    padding: 25px;
+  }
+  .service-card h3 {
+    font-size: 24px;
+  }
+  .service-card-head {
+    margin-bottom: 22px;
+  }
+  .service-card .service-card-description {
+    font-size: 16px;
+  }
+  .service-card .service-card-link {
+    min-height: 40px;
+  }
+  .service-card .service-card-price {
+    font-size: 26px;
+  }
+  .division-card-grid {
+    gap: 25px;
+  }
+  .division-card-body {
+    padding: 25px;
+  }
+  .division-card-body h3 {
+    font-size: 27px;
+  }
+  .construction-pricing {
+    padding-block: 35px 45px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .division-card,
+  .service-card-link svg,
+  .motion-reveal {
+    transition: none;
+  }
+  .service-card:hover,
+  .division-card:hover,
+  .service-card:focus-within .service-card-link svg,
+  .service-card:hover .service-card-link svg {
+    transform: none;
+  }
+}

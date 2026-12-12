@@ -1,5 +1,7 @@
 # Design and verification record
 
+The latest owner-directed service-card layout and portrait extension are documented in [service-cards.md](service-cards.md), superseding the earlier open-list service treatment below.
+
 ## Enterprise consulting direction
 
 The owner requested the professional presence of a major consulting company and supplied React animation examples. The [TCS homepage](https://www.tcs.com/) informed the dark navigation, broad disclosures, photographic opening and open editorial rhythm. Rizvi Global retains its own identity, content and imagery. No TCS branding, video, client claims or assets are used.
