@@ -75,7 +75,7 @@ Technology & IT reproduces the scope of the owner’s YammTech service catalog: 
 
 The owner-selected navy-and-gold RGC emblem supplies the public brand. `components/BrandLogo.tsx` shares a compact globe mark and readable company-name lockup across the header, mobile navigation and footer. The complete supplied artwork appears on `/about/`. Base-aware browser and Apple icons live with the optimized brand images in `public/images/brand/`. The public-brand flag is enabled following that selection; the remaining indexing and launch gates still apply. Source details and the compact-mark extraction prompt are in [docs/brand.md](docs/brand.md).
 
-`content/leadership.ts` separates the leadership group from consulting associates. Muhammad Adnan's proposed strategy/director profile, Muhammad Hussain's proposed healthcare associate profile and Kazim Rizvi's proposed finance/operations associate profile use the owner-supplied biographies and portraits. Proposed status stays visible on both the homepage and detailed team page. Detailed profiles support location, expertise and responsibilities. Hussain's education remains final-year MBBS student and Kazim's remains current BBA studies; the healthcare division retains its existing developing status.
+`content/leadership.ts` separates the leadership group from consulting associates. Profiles use the owner-supplied portraits and condensed biographies: one short paragraph and one focus line per person. Names, titles, locations and proposed status stay visible. Hussain's education remains final-year MBBS student and Kazim's remains current BBA studies; the healthcare division retains its existing developing status.
 
 ## GitHub Actions and Pages
 

@@ -80,32 +80,6 @@ function TeamPerson({
           <>
             <p>{person.bio}</p>
             <p className="focus-line">{person.focus}</p>
-            {person.expertise && (
-              <section
-                className="leader-profile-section"
-                aria-label={`${person.name} areas of expertise`}
-              >
-                <h4>Areas of expertise</h4>
-                <ul className="leader-expertise">
-                  {person.expertise.map((area) => (
-                    <li key={area}>{area}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            {person.responsibilities && (
-              <section
-                className="leader-profile-section"
-                aria-label={`${person.name} proposed responsibilities`}
-              >
-                <h4>Proposed responsibilities at RGC</h4>
-                <ul className="leader-responsibilities">
-                  {person.responsibilities.map((responsibility) => (
-                    <li key={responsibility}>{responsibility}</li>
-                  ))}
-                </ul>
-              </section>
-            )}
             {person.profile && (
               <a
                 className="text-link profile-link"

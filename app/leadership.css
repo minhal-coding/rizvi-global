@@ -64,42 +64,6 @@
   line-height: 1.5;
   margin-top: 8px;
 }
-.leader-profile-section {
-  margin-top: 28px;
-}
-.leader-profile-section h4 {
-  font-size: 18px;
-  font-weight: 550;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-  margin: 0 0 12px;
-}
-.leader-expertise {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 26px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.leader-expertise li {
-  border-bottom: 1px solid #d4d9df;
-  padding-block: 10px;
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.leader-responsibilities {
-  padding-left: 20px;
-  margin: 0;
-}
-.leader-responsibilities li {
-  font-size: 16px;
-  line-height: 1.7;
-  padding-left: 4px;
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
-}
 .consulting-team {
   margin-top: 32px;
 }
@@ -178,9 +142,6 @@
   }
 }
 @media (max-width: 680px) {
-  .leader-expertise {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .team-detailed article {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
