@@ -33,14 +33,19 @@ For local configuration, copy `.env.example` to `.env.local` for Next.js develop
 | `npm run start:mock`   | Serve the existing export with a clearly labeled local mock adapter             |
 | `npm run test:site`    | Check exported routes, metadata and local asset/navigation links                |
 | `npm run test:browser` | Browser checks at 375, 768, 1024 and 1440px, accessibility and conversion flows |
+| `npm run test:mobile`  | WebKit phone layout, touch, menu, text scaling, safe-area and motion checks     |
 
 Install the browser before the first automated browser run:
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium webkit
 ```
 
 Windows checks use the standard installed Edge executable when available. `PLAYWRIGHT_EXECUTABLE_PATH` can select an alternative installed Chromium executable. Linux CI uses the installed Playwright Chromium. Screenshots go to ignored `output/qa/`, or the directory specified by `QA_OUTPUT_DIR`.
+
+The mobile suite uses WebKit with an iPhone device profile and checks all 14 routes at 320, 360, 375, 390, 402, 430 and 440px portrait widths plus 844 × 390px landscape. It checks text rectangles as well as document width, 44px primary touch targets, menu scroll restoration, navigation, short viewports with a focused form field, 200% content text, simulated screen insets, user zoom and lightweight/reduced motion. These are browser-engine tests, not physical-device certification. If WebKit cannot launch on a Windows installation because its native libraries are unavailable, `$env:MOBILE_BROWSER='chromium'` runs the same layout suite in Chromium for local investigation. CI always runs the WebKit version on Linux; no fallback is automatic.
+
+`app/mobile.css` owns the Safari safe-area tokens, fluid phone hero, content wrapping, touch targets and landscape adjustments. Keep `viewport-fit=cover` paired with the safe-area padding. User zoom remains enabled. The mobile menu locks and restores the background scroll position, while its own contents scroll independently. Reveals animate only transform/opacity after entering view and never depend on hidden content; touch devices use the light wireframe animation instead of creating a WebGL renderer. Pause and reduced-motion settings remain available.
 
 ## Site structure and content editing
 
@@ -75,6 +80,8 @@ The owner-selected navy-and-gold RGC emblem supplies the public brand. `componen
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on pushes to `main`, pull requests and manual dispatches. Its two jobs in a matrix verify the Pages and commercial builds separately. Both run lint, types, unit tests, production build, exported-link checks and browser/accessibility checks. Only a successful `main` run can upload and deploy the **Pages** artifact. Pull requests do not publish. Deployment waits for both targets to pass. The job has read-only source permissions; only deployment receives Pages/OIDC write permissions.
 
 Repository Settings → Pages → **Source: GitHub Actions** is required. Pages must be enabled before the first deployment. The exported `.nojekyll` preserves Next.js assets under `_next/`; `trailingSlash` creates a real directory/index file for each route, so direct loads and refreshes work without SPA rewrites.
+
+Both hosting targets also run the WebKit mobile suite before deployment. Install dependencies for both engines with `npx playwright install --with-deps chromium webkit` on a supported Linux CI host.
 
 The build script forces the correct base path, preview origin, noindex setting and disabled inquiry endpoint, even if a shell has commercial variables set. Use `next/link` for page links and `asset()` for public asset URLs. Never manually prefix `next/link` URLs. `out/404.html` also contains the repository-prefixed asset paths.
 

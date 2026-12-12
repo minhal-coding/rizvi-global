@@ -37,9 +37,11 @@ jobs:
           NEXT_PUBLIC_INQUIRY_ENDPOINT: /api/inquiry
       - run: npm run test:site
       - name: Install browser for end-to-end checks
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
       - name: Verify routes, forms, accessibility and responsive layout
         run: npm run test:browser
+      - name: Verify iPhone layouts and interactions in WebKit
+        run: npm run test:mobile
       - uses: actions/upload-pages-artifact@v4
         if: matrix.target == 'pages' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

@@ -14,6 +14,23 @@ export function AmbientHills() {
     const element = host.current;
     const target = canvas.current;
     if (!element || !target) return;
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      element.dataset.rendered = 'fallback';
+      let visible = false;
+      const sync = () => {
+        element.dataset.inView = String(visible && !document.hidden);
+      };
+      const observer = new IntersectionObserver((entries) => {
+        visible = entries.some((entry) => entry.isIntersecting);
+        sync();
+      });
+      observer.observe(element);
+      document.addEventListener('visibilitychange', sync);
+      return () => {
+        observer.disconnect();
+        document.removeEventListener('visibilitychange', sync);
+      };
+    }
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false;
     let inView = false;

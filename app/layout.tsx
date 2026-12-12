@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { asset, shareImages, site } from '@/content/site';
@@ -7,6 +7,14 @@ import './enterprise.css';
 import './service-cards.css';
 import './leadership.css';
 import './brand.css';
+import './mobile.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#0d1723',
+};
 
 export const metadata: Metadata = {
   title: {

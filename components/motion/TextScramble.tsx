@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 
 // A short, opt-in version of the supplied scramble. Accessible text stays stable.
 export function TextScramble({ text }: { text: string }) {
@@ -12,8 +12,13 @@ export function TextScramble({ text }: { text: string }) {
     },
     [],
   );
-  function animate() {
-    if (timer.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function animate(event: PointerEvent<HTMLSpanElement>) {
+    if (
+      event.pointerType !== 'mouse' ||
+      timer.current ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      return;
     const start = performance.now();
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     timer.current = setInterval(() => {

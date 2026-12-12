@@ -106,19 +106,6 @@ h3 {
 .scramble-text {
   display: inline-block;
 }
-.motion-reveal {
-  transition:
-    opacity 0.65s ease,
-    transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-.motion-reveal[data-reveal='ready'] {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.motion-reveal[data-reveal='visible'] {
-  opacity: 1;
-  transform: none;
-}
 .enterprise-header {
   position: sticky;
   top: 0;

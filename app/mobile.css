@@ -1,0 +1,230 @@
+/* Content respects Safari's safe areas; decorative media can remain edge to edge. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 0;
+  scroll-behavior: auto;
+}
+html:has(dialog[open]) {
+  scrollbar-gutter: stable;
+}
+main,
+main [id],
+main [tabindex],
+main h1,
+main h2,
+main h3,
+main input,
+main select,
+main textarea {
+  scroll-margin-top: calc(112px + var(--safe-top));
+}
+.container,
+.enterprise-header .header-inner {
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
+}
+.enterprise-header {
+  padding-top: var(--safe-top);
+}
+.enterprise-footer .footer-bottom {
+  padding-bottom: calc(22px + var(--safe-bottom));
+}
+.brand-home,
+.brand-lockup,
+.brand-copy {
+  min-width: 0;
+}
+.brand-home {
+  flex-shrink: 1;
+}
+.brand-name {
+  white-space: normal;
+}
+.mobile-dialog-inner {
+  padding-top: max(25px, var(--safe-top));
+  padding-right: max(25px, var(--safe-right));
+  padding-bottom: calc(25px + var(--safe-bottom));
+  padding-left: max(25px, var(--safe-left));
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-dialog[open] .mobile-dialog-inner {
+  animation: menu-arrive 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-dialog nav > a,
+.mobile-dialog .mobile-service-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.enterprise-header .menu-toggle,
+.motion-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.motion-toggle {
+  right: max(25px, var(--safe-right));
+}
+.skip-link {
+  left: max(12px, var(--safe-left));
+  top: calc(12px + var(--safe-top));
+}
+@keyframes menu-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mobile-hills {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-6px, 5px, 0);
+  }
+}
+@media (max-width: 1180px) {
+  .text-link,
+  .service-card .service-card-link {
+    min-height: 44px;
+    align-items: center;
+  }
+  .text-link,
+  .button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .text-link > span {
+    min-width: 0;
+  }
+  .enterprise-footer nav > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .enterprise-footer .footer-main nav {
+    gap: 3px;
+  }
+  .checkbox-label {
+    min-height: 44px;
+    align-items: center;
+  }
+  .checkbox-label input {
+    margin-block: 0;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  .text-link,
+  .button,
+  .brand-name {
+    overflow-wrap: anywhere;
+  }
+  .section-heading,
+  .editorial-content,
+  .team-grid article > div,
+  .contact-copy,
+  .inquiry-form,
+  .service-card article {
+    min-width: 0;
+  }
+  .button:active,
+  .menu-toggle:active,
+  .icon-button:active {
+    transform: scale(0.98);
+    transition: transform 0.12s ease;
+  }
+  .service-card:active,
+  .division-card:active {
+    border-color: #83a9d3;
+  }
+}
+@media (max-width: 760px) {
+  .enterprise-hero {
+    min-height: min(720px, calc(100svh - 85px - var(--safe-top)));
+  }
+  .enterprise-hero-copy {
+    padding-block: clamp(32px, 6svh, 60px);
+  }
+  .enterprise-hero h1 {
+    font-size: clamp(34px, 10.5vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .enterprise-hero-copy > p {
+    font-size: 17px;
+    margin-block: 24px 26px;
+  }
+  .enterprise-hero .button-row {
+    gap: 12px;
+  }
+  .service-card article,
+  .division-card-body {
+    padding: clamp(20px, 6vw, 25px);
+  }
+  .brand-lockup--footer {
+    max-width: 100%;
+  }
+}
+@media (pointer: coarse) {
+  .enterprise-hero-media img {
+    animation: none;
+  }
+  .hills-fallback {
+    animation: mobile-hills 12s ease-in-out infinite alternate;
+  }
+  .ambient-hills:not([data-in-view='true']) .hills-fallback,
+  .ambient-hills:not([data-in-view='true']) .ambient-sparkles span {
+    animation-play-state: paused;
+  }
+  .ambient-hills[data-paused='true'] .hills-fallback {
+    animation-play-state: paused;
+  }
+  .glow-frame:active:before {
+    opacity: 0.75;
+  }
+  .button:hover {
+    transform: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .enterprise-header .header-inner {
+    min-height: 68px;
+    padding-block: 7px;
+  }
+  .enterprise-header .brand-symbol {
+    width: 76px;
+  }
+  .enterprise-hero {
+    min-height: 0;
+  }
+  .enterprise-hero-copy {
+    padding-block: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dialog[open] .mobile-dialog-inner,
+  .hills-fallback {
+    animation: none;
+  }
+  .button:active,
+  .menu-toggle:active,
+  .icon-button:active {
+    transform: none;
+    transition: none;
+  }
+}

@@ -62,6 +62,7 @@ export function Header() {
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
+  const releaseScroll = useRef<(() => void) | null>(null);
   const triggers = useRef<Partial<Record<Panel, HTMLButtonElement | null>>>({});
   function highlight(target: HTMLElement | null) {
     if (!indicator.current) return;
@@ -99,9 +100,40 @@ export function Header() {
       document.removeEventListener('keydown', escape);
     };
   }, [open]);
+  useEffect(() => () => releaseScroll.current?.(), []);
+  function restoreScroll() {
+    releaseScroll.current?.();
+    releaseScroll.current = null;
+  }
+  function openMobileMenu() {
+    if (!dialog.current || dialog.current.open) return;
+    setOpen(null);
+    const position = window.scrollY;
+    const body = document.body;
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      overflow: body.style.overflow,
+    };
+    Object.assign(body.style, {
+      position: 'fixed',
+      top: `-${position}px`,
+      left: '0',
+      right: '0',
+      overflow: 'hidden',
+    });
+    releaseScroll.current = () => {
+      Object.assign(body.style, previous);
+      window.scrollTo({ top: position, behavior: 'instant' });
+    };
+    dialog.current.showModal();
+  }
   function close() {
     setOpen(null);
     dialog.current?.close();
+    restoreScroll();
   }
   return (
     <header
@@ -164,10 +196,7 @@ export function Header() {
           className="menu-toggle"
           aria-label="Open navigation menu"
           aria-haspopup="dialog"
-          onClick={() => {
-            setOpen(null);
-            dialog.current?.showModal();
-          }}
+          onClick={openMobileMenu}
         >
           <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" />
@@ -207,6 +236,7 @@ export function Header() {
         ref={dialog}
         className="mobile-dialog"
         aria-label="Navigation menu"
+        onClose={restoreScroll}
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}

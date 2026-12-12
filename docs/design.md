@@ -48,6 +48,14 @@ Browser review begins in the built-in browser. Repeatable Playwright checks then
 
 Final concepts and current browser screenshots are compared with `view_image`, including a native-size opening capture and section captures. Functional test results do not replace this visual review. The Actions run records actual build/deployment results; this record does not claim an accessibility, performance or security certification.
 
+## Mobile and motion refinements
+
+The current mobile refinements follow [WebKit's safe-area guidance](https://webkit.org/blog/7929/designing-websites-for-iphone-x/), [Apple's touch-control guidance](https://developer.apple.com/design/human-interface-guidelines/buttons), and the installed [Vercel React performance skill](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices). `app/mobile.css` keeps content within screen insets, scales the opening to a stable small viewport, wraps enlarged text and provides 44px primary controls. Content scroll margins keep focused fields clear of the sticky header without moving the page when its menu receives focus. The menu preserves the background position and scrolls independently in landscape.
+
+The supplied animation themes remain: spotlight borders, CTA sheen, limelight navigation, wireframe hills and one-time reveals. Reveals now use the Web Animations API inside their React component, animate only opacity/transform, cap phone staggering and stay visible when animation cannot run. Touch devices use the light SVG wireframe instead of a WebGL renderer; motion stops out of view and respects pause/reduced-motion settings. The optional text scramble is mouse-only. Browser/Apple icons and the complete owner-selected emblem retain their aspect ratios.
+
+The added mobile suite checks 112 route/viewport combinations in WebKit on CI, plus touch navigation, menu restoration, focused inputs in a short viewport, 200% content text and simulated safe-area insets. Physical iPhone hardware and native Safari browser controls are outside automated emulation; these checks do not represent Apple certification.
+
 ## Owner-directed service expansion
 
 The owner subsequently specified My Health Craft as the reference for Mahin’s clinic management responsibilities and authorized reuse of their YammTech service catalog for Technology & IT. These updates expand the copy within the existing open editorial sections and lists. The healthcare division stays visibly in development, with planned clinic management, care program and practice technology areas. Technology now covers all five YammTech service families, enterprise support and a website audit inquiry. Homepage summaries, navigation, leadership and inquiry categories follow that direction. The hero copy, palette, imagery, motion and page structure remain consistent with the enterprise design. See [ASSETS.md](../ASSETS.md) for source scope and authorization.
