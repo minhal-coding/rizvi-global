@@ -1,5 +1,6 @@
 import { SiteLink as Link } from './SiteLink';
 import { site } from '@/content/site';
+import { BrandLogo } from './BrandLogo';
 const columns = [
   {
     title: 'Expertise',
@@ -34,8 +35,8 @@ export function Footer() {
     <footer className="site-footer enterprise-footer">
       <div className="container footer-main">
         <div className="footer-brand">
-          <Link href="/" className="wordmark">
-            {site.name}
+          <Link href="/" className="brand-home" aria-label="Rizvi Global">
+            <BrandLogo footer />
           </Link>
           <p>{site.tagline}</p>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}

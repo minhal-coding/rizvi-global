@@ -3,8 +3,9 @@
 import { SiteLink as Link } from './SiteLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { nav, site } from '@/content/site';
+import { nav } from '@/content/site';
 import { Arrow } from './Arrow';
+import { BrandLogo } from './BrandLogo';
 
 const panels = {
   expertise: {
@@ -111,8 +112,8 @@ export function Header() {
       }}
     >
       <div className="header-inner">
-        <Link className="wordmark" href="/" aria-label="Rizvi Global home" onClick={close}>
-          {site.name}
+        <Link className="brand-home" href="/" aria-label="Rizvi Global home" onClick={close}>
+          <BrandLogo />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation" onPointerLeave={resetHighlight}>
           {(['expertise', 'company'] as const).map((key) => (
@@ -212,7 +213,7 @@ export function Header() {
       >
         <div className="mobile-dialog-inner">
           <div className="mobile-menu-head">
-            <span className="wordmark">{site.name}</span>
+            <BrandLogo />
             <button className="icon-button" aria-label="Close navigation menu" onClick={close}>
               <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 6 12 12M6 18 18 6" stroke="currentColor" strokeWidth="1.5" />

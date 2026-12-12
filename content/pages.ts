@@ -18,6 +18,7 @@ export type PageContent = {
   label: string;
   intro: string;
   kind?:
+    | 'about'
     | 'services'
     | 'construction'
     | 'healthcare'
@@ -30,6 +31,7 @@ export type PageContent = {
 };
 export const pages: Record<string, PageContent> = {
   about: {
+    kind: 'about',
     title: 'Specialist expertise. Shared accountability.',
     description: 'The vision, values and remote-first delivery model behind Rizvi Global.',
     label: 'About Rizvi Global',

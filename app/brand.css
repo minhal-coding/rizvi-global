@@ -1,0 +1,137 @@
+/* The owner's selected gold emblem, with legible native text at small sizes. */
+:root {
+  --brand-gold: #e0ba71;
+}
+.brand-home {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border-radius: 2px;
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #fff;
+  white-space: nowrap;
+}
+.brand-symbol {
+  display: block;
+  width: 94px;
+  height: auto;
+  flex: 0 0 auto;
+}
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.brand-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.brand-descriptor {
+  color: var(--brand-gold);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.enterprise-header .header-inner {
+  min-height: 94px;
+  padding-block: 12px;
+  gap: 24px;
+}
+.nav-limelight {
+  background: var(--brand-gold);
+  box-shadow: 0 4px 14px #e0ba7126;
+}
+.brand-lockup--footer {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 15px;
+}
+.brand-lockup--footer .brand-symbol {
+  width: 144px;
+}
+.brand-lockup--footer .brand-copy {
+  gap: 10px;
+}
+.brand-artwork {
+  max-width: 960px;
+  margin: 58px auto 0;
+  background: #081321;
+}
+.brand-artwork img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 1180px) {
+  .enterprise-header .desktop-nav,
+  .enterprise-header .header-contact,
+  .enterprise-header .header-cta {
+    display: none;
+  }
+  .enterprise-header .menu-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+  .mega-panel {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .enterprise-header .header-inner {
+    min-height: 84px;
+    gap: 16px;
+  }
+  .brand-lockup {
+    gap: 8px;
+  }
+  .brand-symbol {
+    width: 72px;
+  }
+  .brand-name {
+    font-size: 18px;
+  }
+  .brand-descriptor {
+    font-size: 9px;
+    letter-spacing: 0.26em;
+  }
+  .brand-lockup--footer {
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+  .brand-lockup--footer .brand-symbol {
+    width: 104px;
+  }
+  .brand-lockup--footer .brand-name {
+    font-size: 23px;
+  }
+  .brand-artwork {
+    margin-top: 35px;
+  }
+}
+@media (max-width: 360px) {
+  .brand-symbol {
+    width: 62px;
+  }
+  .brand-name {
+    font-size: 17px;
+  }
+  .enterprise-header .menu-toggle span {
+    display: none;
+  }
+  .brand-lockup--footer .brand-symbol {
+    width: 86px;
+  }
+  .brand-lockup--footer .brand-name {
+    font-size: 20px;
+  }
+}

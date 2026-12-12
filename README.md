@@ -68,6 +68,8 @@ The construction content, pricing guidance and six public sample images reuse th
 
 Technology & IT reproduces the scope of the owner’s YammTech service catalog: digital marketing/SEO, software and web development, e-commerce/Shopify, data/BI and managed IT, plus enterprise support and a website audit inquiry. The source and reuse authorization are recorded in [ASSETS.md](ASSETS.md). Advertising, analytics and e-commerce integrations described as services are not installed on this business website. Technology inquiry links preselect the matching form category; delivery remains disabled until the inbox is configured.
 
+The owner-selected navy-and-gold RGC emblem supplies the public brand. `components/BrandLogo.tsx` shares a compact globe mark and readable company-name lockup across the header, mobile navigation and footer. The complete supplied artwork appears on `/about/`. Base-aware browser and Apple icons live with the optimized brand images in `public/images/brand/`. The public-brand flag is enabled following that selection; the remaining indexing and launch gates still apply. Source details and the compact-mark extraction prompt are in [docs/brand.md](docs/brand.md).
+
 ## GitHub Actions and Pages
 
 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on pushes to `main`, pull requests and manual dispatches. Its two jobs in a matrix verify the Pages and commercial builds separately. Both run lint, types, unit tests, production build, exported-link checks and browser/accessibility checks. Only a successful `main` run can upload and deploy the **Pages** artifact. Pull requests do not publish. Deployment waits for both targets to pass. The job has read-only source permissions; only deployment receives Pages/OIDC write permissions.

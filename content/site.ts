@@ -1,6 +1,6 @@
 // Public content only. Private planning documents and approval notes belong outside Git.
 export const approvals = {
-  publicBrand: false,
+  publicBrand: true,
   legalName: false,
   serviceLaunch: false,
   healthcareLaunch: false,

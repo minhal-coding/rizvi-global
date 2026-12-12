@@ -43,6 +43,17 @@ export function EditorialPage({ page }: { page: PageContent }) {
         )}
       </div>
       <div className={`container ${legal ? 'legal-content' : ''}`}>
+        {page.kind === 'about' && (
+          <figure className="brand-artwork">
+            <Image
+              src={asset('/images/brand/rgc-consulting-emblem.webp')}
+              alt="Rizvi Global Consulting emblem with construction, healthcare and business operations symbols."
+              width={1200}
+              height={800}
+              sizes="(max-width: 760px) 100vw, 960px"
+            />
+          </figure>
+        )}
         {page.kind === 'services' && (
           <div className="service-overview">
             <DivisionCards />

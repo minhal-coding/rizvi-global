@@ -53,6 +53,12 @@ The existing architecture image now illustrates construction. Four coordinated g
 
 The owner supplied and identified the three portraits for the website. Photo 1 is the COO (Maaz Khujla), photo 2 is Dr. Mahin Tahir, and photo 3 is Minhal Rizvi. The COO portrait was subsequently replaced with the owner's updated photo. Optimized copies are `public/images/leadership/maaz-khujla-portrait.webp`, `mahin-tahir.webp` and `minhal-rizvi.webp`. They retain the supplied appearance and composition, are resized to 720 × 892px, and contain no EXIF metadata. Original attachments are not committed. Service-card symbols are locally authored SVGs; no external icon service is used.
 
+## Owner-selected RGC identity
+
+The owner selected the navy-and-gold `RGC Global Consulting Emblem.png` from their supplied logo options. `public/images/brand/rgc-consulting-emblem.webp` is a resized WebP encoding of that complete artwork, displayed on the About page without changes to its content. The original download remains outside Git.
+
+The built-in Image Gen tool isolated the upper gold globe, RGC letters and sweeping stroke for the compact `public/images/brand/rgc-mark.webp` asset. This is a derived navigation mark, not an exact pixel crop. Its transparency is retained. The matching PNG browser and Apple icons are size-specific encodings of that mark on the site's navy background. All published brand assets contain no EXIF metadata. Native text alongside the mark keeps the company name readable at mobile sizes. See [docs/brand.md](docs/brand.md) for the extraction prompt and implementation notes.
+
 ## Typography and icons
 
-Geist is self-hosted through `@fontsource-variable/geist` under its bundled SIL Open Font License. `public/favicon.svg` is a temporary text monogram. Small directional/menu symbols and the decorative architectural line motif are locally authored SVGs; there is no external icon service or tracking request. The text wordmark is temporary and makes no registration claim.
+Geist is self-hosted through `@fontsource-variable/geist` under its bundled SIL Open Font License. The company-name lockup uses the local Georgia/Times serif system-font stack to complement the selected emblem. Small directional/menu symbols and the decorative architectural line motif are locally authored SVGs; there is no external icon service or tracking request. The owner-selected identity replaces the temporary text wordmark and RG favicon; no registration claim is made.

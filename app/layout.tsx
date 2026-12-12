@@ -6,6 +6,7 @@ import './globals.css';
 import './enterprise.css';
 import './service-cards.css';
 import './leadership.css';
+import './brand.css';
 
 export const metadata: Metadata = {
   title: {
@@ -15,7 +16,13 @@ export const metadata: Metadata = {
   description:
     'Construction consulting, a developing healthcare division and technology-enabled project delivery. Explore Rizvi Global.',
   robots: { index: site.indexable, follow: site.indexable },
-  icons: { icon: asset('/favicon.svg') },
+  icons: {
+    icon: [
+      { url: asset('/images/brand/rgc-icon-32.png'), sizes: '32x32', type: 'image/png' },
+      { url: asset('/images/brand/rgc-icon-192.png'), sizes: '192x192', type: 'image/png' },
+    ],
+    apple: { url: asset('/images/brand/rgc-apple-icon.png'), sizes: '180x180', type: 'image/png' },
+  },
   openGraph: { type: 'website', siteName: site.name, images: shareImages },
   twitter: { card: 'summary_large_image' },
 };
