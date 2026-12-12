@@ -320,7 +320,7 @@ try {
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
-  assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
+  assert.equal(await page.locator('#interest').inputValue(), 'RGC Tech and AI');
   assert.equal(await page.locator('#message').inputValue(), 'I would like to discuss Google Ads.');
   await page.goto(`${base}/construction/services/`);
   await page
@@ -349,7 +349,7 @@ try {
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Request a website audit', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology');
-  assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
+  assert.equal(await page.locator('#interest').inputValue(), 'RGC Tech and AI');
   await page.goto(`${base}/healthcare/services/`);
   await page.getByRole('link', { name: 'Discuss clinic management', exact: true }).click();
   await page.waitForURL('**/contact/?interest=healthcare');
@@ -469,7 +469,7 @@ try {
   await motionPage.waitForFunction(
     () =>
       document.querySelector('.scramble-text [aria-hidden="true"]').textContent ===
-      'RGC Technology and IT',
+      'RGC Tech and AI',
   );
   await motionPage.waitForFunction(() =>
     ['true', 'fallback'].includes(document.querySelector('.ambient-hills').dataset.rendered),
