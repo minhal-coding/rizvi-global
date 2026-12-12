@@ -63,7 +63,7 @@ Dr. Aliza Hasan's owner-supplied portrait is published as `public/images/leaders
 
 Muhammad Kashan's latest owner-supplied replacement portrait is published as `public/images/leadership/muhammad-kashan-rgc-v2.webp`, preserving the complete framing at 720 × 892px without EXIF metadata. The revised filename ensures visitors load the replacement image. His Kleve, Germany location, academic affiliation with Hochschule Rhein-Waal, technical background and proposed Robotics & Intelligent Systems Consultant role follow the owner's supplied profile. The biography summarizes robotics, machine learning, numerical simulation and control systems without inventing a degree or university employment title.
 
-Muhammad Shahmeer Adnan's owner-supplied portrait is published as `public/images/leadership/muhammad-shahmeer-adnan-rgc.webp`, preserving the full framing at 720 × 892px without EXIF metadata. His name, Riyadh location and proposed AI & Software Development Intern role follow the owner's supplied profile. The AI Operations Agent is described as independent project experience; the proposed internship remains supervised.
+Muhammad Shahmeer's owner-supplied portrait is published as `public/images/leadership/muhammad-shahmeer-adnan-rgc.webp`, preserving the full framing at 720 × 892px without EXIF metadata. His name, Riyadh location and proposed AI & Software Development Intern role follow the owner's supplied profile. The owner requested removing Adnan from his public name; the existing asset filename and profile URL are retained for compatibility. The AI Operations Agent is described as independent project experience; the proposed internship remains supervised.
 
 ## Owner-selected RGC identity
 

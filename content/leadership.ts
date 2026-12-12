@@ -284,7 +284,7 @@ const profiles: readonly TeamMember[] = [
   {
     id: 'muhammad-shahmeer-adnan',
     slug: 'muhammad-shahmeer-adnan',
-    name: 'Muhammad Shahmeer Adnan',
+    name: 'Muhammad Shahmeer',
     role: 'AI & Software Development Intern',
     department: 'Technology & Artificial Intelligence',
     country: 'Saudi Arabia',
@@ -292,7 +292,7 @@ const profiles: readonly TeamMember[] = [
     photo: '/images/leadership/muhammad-shahmeer-adnan-rgc.webp',
     order: 9,
     status: 'Proposed role',
-    bio: 'Muhammad Shahmeer Adnan focuses on applied artificial intelligence, Python backend development and intelligent workflow automation. His independent development work includes an AI Operations Agent project using LLM integration, structured data validation and database workflows. His proposed internship supports AI research, backend integration and internal automation under supervision.',
+    bio: 'Muhammad Shahmeer focuses on applied artificial intelligence, Python backend development and intelligent workflow automation. His independent development work includes an AI Operations Agent project using LLM integration, structured data validation and database workflows. His proposed internship supports AI research, backend integration and internal automation under supervision.',
     expertise: [
       'Python',
       'AI & LLM integration',
