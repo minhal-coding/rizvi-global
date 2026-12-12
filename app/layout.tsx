@@ -53,13 +53,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to main content
         </a>
         <Header />
-        {!site.isParent && (
-          <div className="division-identity">
-            <div className="container">
-              <span>{divisions.find((division) => division.id === site.edition)?.title}</span>
-            </div>
-          </div>
-        )}
         <main id="main-content" tabIndex={-1}>
           {children}
         </main>

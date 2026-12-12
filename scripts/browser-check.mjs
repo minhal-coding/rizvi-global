@@ -217,9 +217,9 @@ try {
       .click();
     await page.waitForURL(`${base}/${edition}/`);
     assert.equal(
-      await page.locator('.division-identity a').count(),
+      await page.locator('.division-identity').count(),
       0,
-      'Division banner has no parent-company link',
+      'Division content follows the header without a duplicate identity strip',
     );
     assert.equal(
       await page.locator('header #nav-company').count(),

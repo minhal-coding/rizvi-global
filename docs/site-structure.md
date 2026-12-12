@@ -1,8 +1,8 @@
 # Parent and division websites
 
-Rizvi Global Consulting is the full public company name. The parent site covers the company, its purpose, goals, team and concise division introductions. The selected RGC emblem and two-line company-name lockup remain shared across all four sites.
+Rizvi Global Consulting is the full public company name. The parent site covers the company, its purpose, goals, team and concise division introductions. The parent retains its selected gold RGC emblem and company-name lockup.
 
-The divisions are named **RGC Construction**, **RGC Tech and AI** and **RGC Healthcare Management**. `content/division-names.ts` supplies these names to the site catalog and inquiry schema. Division headers and footers pair the shared RGC emblem with the division name; the parent retains its Rizvi Global Consulting lockup.
+The divisions are named **RGC Construction**, **RGC Tech and AI** and **RGC Healthcare Management**. `content/division-names.ts` supplies these names to the site catalog and inquiry schema. Division headers and footers use their distinct owner-supplied PNG identities; see `docs/brand.md`.
 
 The construction, technology and healthcare editions are independently exported websites from shared components and typed content. Services, estimating samples, pricing guidance and engagement details belong inside the relevant division. The technology wireframe and text animation live in the technology edition; cards, navigation and buttons retain the established restrained motion throughout. Healthcare is in development under Dr. Mahin Tahir. Existing proposed team appointments remain labeled as proposed.
 
@@ -10,6 +10,6 @@ The earlier YAM Estimation, YammTech and healthcare references inform content on
 
 GitHub Pages uses `/rizvi-global/`, `/rizvi-global/construction/`, `/rizvi-global/technology/` and `/rizvi-global/healthcare/`. Commercial aggregate exports omit the repository prefix. Standalone editions can later be exported at the root of their own approved subdomains using the configuration in the README. No DNS, domain registration or paid hosting is activated.
 
-Division headers, desktop menus and mobile menus stay within their own division. Parent-company and cross-division navigation belongs in the footer; the small identity strip displays only the current division name. The parent website retains its company and division navigation.
+Division headers, desktop menus and mobile menus stay within their own division. Page content follows the header directly, without a duplicate division-name strip. Parent-company and cross-division navigation belongs in the footer. The parent website retains its company and division navigation.
 
 The current previews contain 40 public routes. Static checks cover every route's CSP, metadata, assets and destination links. Browser checks cover footer-based cross-site navigation, service-to-form preselection and the disabled or local mock delivery state. Mobile checks include all edition routes, text clipping, touch targets, menu restoration, zoom, safe areas and light/reduced motion. The API validates every inquiry independently of the frontend. The inbox remains unset.

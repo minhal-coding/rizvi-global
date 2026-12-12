@@ -5,21 +5,6 @@
 .parent-principles + .text-link {
   margin-top: 28px;
 }
-.division-identity {
-  background: #f4f5f6;
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}
-.division-identity > .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 46px;
-}
-.division-identity span {
-  min-width: 0;
-}
 .division-hero h1 {
   max-width: 760px;
 }
@@ -70,14 +55,8 @@
   }
 }
 @media (max-width: 680px) {
-  .division-identity {
-    font-size: 12px;
-  }
-  .division-identity > .container {
-    gap: 12px;
-  }
   .division-hero {
-    min-height: min(670px, calc(100svh - 132px - var(--safe-top)));
+    min-height: min(670px, calc(100svh - 85px - var(--safe-top)));
   }
   .division-hero h1 {
     font-size: clamp(34px, 10.5vw, 48px);
