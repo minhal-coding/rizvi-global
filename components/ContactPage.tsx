@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { InquiryForm } from './InquiryForm';
 import { TextLink } from './Sections';
 import { site } from '@/content/site';
+import { divisionNames } from '@/content/division-names';
 
 export function ContactPage({ quote = false }: { quote?: boolean }) {
   return (
@@ -41,7 +42,7 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
           }
         >
           {quote
-            ? 'Explore construction consulting'
+            ? `Explore ${divisionNames.construction}`
             : site.isParent
               ? 'Explore our divisions'
               : site.edition === 'construction'

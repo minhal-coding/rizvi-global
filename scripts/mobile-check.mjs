@@ -199,7 +199,7 @@ try {
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).tap();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
-  assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
+  assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
   assert.equal(await page.locator('#message').inputValue(), 'I would like to discuss Google Ads.');
   await page.setViewportSize({ width: 375, height: 667 });
   for (const route of [

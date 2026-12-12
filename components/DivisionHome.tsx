@@ -85,7 +85,7 @@ export function DivisionHome() {
           <AmbientHills />
           <div className="container technology-content">
             <p className="eyebrow">
-              <TextScramble text="Technology & IT" />
+              <TextScramble text={division.title} />
             </p>
             <h2>
               Intelligence in the workflow.

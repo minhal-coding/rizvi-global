@@ -2,6 +2,8 @@
 
 Rizvi Global Consulting is the full public company name. The parent site covers the company, its purpose, goals, team and concise division introductions. The selected RGC emblem and two-line company-name lockup remain shared across all four sites.
 
+The divisions are named **RGC Construction**, **RGC Technology and IT** and **RGC Healthcare Management**. `content/division-names.ts` supplies these names to the site catalog and inquiry schema. Division headers and footers pair the shared RGC emblem with the division name; the parent retains its Rizvi Global Consulting lockup.
+
 The construction, technology and healthcare editions are independently exported websites from shared components and typed content. Services, estimating samples, pricing guidance and engagement details belong inside the relevant division. The technology wireframe and text animation live in the technology edition; cards, navigation and buttons retain the established restrained motion throughout. Healthcare is in development under Dr. Mahin Tahir. Existing proposed team appointments remain labeled as proposed.
 
 The earlier YAM Estimation, YammTech and healthcare references inform content only. They are not visitor destinations. Cross-edition navigation uses full document loads so independently built Next.js runtime bundles do not mix. Internal edition navigation remains base-path aware, with fresh document loads for inquiry forms.

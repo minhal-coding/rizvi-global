@@ -8,7 +8,13 @@ export function Footer() {
     <footer className="site-footer enterprise-footer">
       <div className="container footer-main">
         <div className="footer-brand">
-          <Link href="/" className="brand-home" aria-label="Rizvi Global Consulting">
+          <Link
+            href="/"
+            className="brand-home"
+            aria-label={
+              divisions.find((division) => division.id === site.edition)?.title || site.name
+            }
+          >
             <BrandLogo footer />
           </Link>
           <p>{site.tagline}</p>

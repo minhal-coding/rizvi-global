@@ -6,6 +6,7 @@ import {
 import { technologySections } from './technology';
 import { site } from './site';
 import { divisionHref } from './divisions';
+import { divisionNames } from './division-names';
 
 export type EditorialSection = {
   label?: string;
@@ -35,7 +36,7 @@ const catalog: Record<string, PageContent> = {
     title: 'Clarity before construction begins.',
     description:
       'Quantity takeoffs, construction cost estimation and bid preparation support for contractors and builders.',
-    label: 'Construction consulting',
+    label: divisionNames.construction,
     kind: 'construction',
     intro:
       'Organized quantities, structured estimates and bid support help contractors and builders evaluate scope and prepare commercial decisions.',
@@ -55,7 +56,7 @@ const catalog: Record<string, PageContent> = {
     title: 'Clinic management. Connected from front desk to follow-up.',
     description:
       'Clinic management, virtual staff, billing support and care program operations in development at Rizvi Global Consulting, led by Dr. Mahin Tahir.',
-    label: 'Healthcare consulting · In development',
+    label: `${divisionNames.healthcare} · In development`,
     kind: 'healthcare',
     intro:
       'Led by Dr. Mahin Tahir, our developing healthcare division brings clinic administration, virtual support and care coordination into one operational plan.',
@@ -83,7 +84,7 @@ const catalog: Record<string, PageContent> = {
         title: 'Systems that support the practice.',
         body: 'Mahin will coordinate clinical workflow requirements with Rizvi Global Consulting’s technology and IT team.',
         items: healthcareTechnologyAreas,
-        link: { label: 'Explore technology & IT', href: '/services/technology' },
+        link: { label: `Explore ${divisionNames.technology}`, href: '/services/technology' },
       },
       {
         title: 'Start with a planning inquiry.',
@@ -96,7 +97,7 @@ const catalog: Record<string, PageContent> = {
     title: 'Build. Connect. Grow. Keep moving.',
     description:
       'Digital marketing and SEO, software and web development, e-commerce, data and business intelligence, and managed IT services from Rizvi Global Consulting.',
-    label: 'Technology & IT',
+    label: divisionNames.technology,
     kind: 'technology',
     intro:
       'Software, digital marketing, e-commerce, data and managed IT under one coordinated delivery model. Start with the service you need, then connect the work around it.',

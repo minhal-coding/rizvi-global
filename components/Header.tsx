@@ -174,7 +174,7 @@ export function Header() {
         <Link
           className="brand-home"
           href="/"
-          aria-label={`Rizvi Global Consulting ${site.isParent ? 'home' : `${site.edition} home`}`}
+          aria-label={`${divisions.find((division) => division.id === site.edition)?.title || site.name} home`}
           onClick={close}
         >
           <BrandLogo />

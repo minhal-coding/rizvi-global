@@ -1,7 +1,9 @@
+import { divisionNames } from '../content/division-names.ts';
+
 export const interestOptions = [
-  'Construction consulting',
-  'Healthcare planning inquiry',
-  'Technology & IT',
+  divisionNames.construction,
+  `${divisionNames.healthcare} · Planning inquiry`,
+  divisionNames.technology,
   'General business inquiry',
 ] as const;
 export const serviceOptions = [

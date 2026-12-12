@@ -199,7 +199,7 @@ try {
   await expertiseMenu.click();
   await page
     .getByRole('navigation', { name: 'Expertise navigation', exact: true })
-    .getByRole('link', { name: /^Construction consulting/ })
+    .getByRole('link', { name: /^RGC Construction/ })
     .click();
   await page.waitForURL('**/construction/');
   await page.getByRole('button', { name: 'The group', exact: true }).click();
@@ -219,7 +219,7 @@ try {
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
-  assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
+  assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
   assert.equal(await page.locator('#message').inputValue(), 'I would like to discuss Google Ads.');
   await page.goto(`${base}/construction/services/`);
   await page
@@ -235,7 +235,10 @@ try {
     .getByRole('link', { name: 'Discuss this service: Virtual medical assistants', exact: true })
     .click();
   await page.waitForURL('**/contact/?interest=healthcare&service=Virtual+medical+assistants');
-  assert.equal(await page.locator('#interest').inputValue(), 'Healthcare planning inquiry');
+  assert.equal(
+    await page.locator('#interest').inputValue(),
+    'RGC Healthcare Management · Planning inquiry',
+  );
   assert.equal(
     await page.locator('#message').inputValue(),
     'I would like to discuss Virtual medical assistants.',
@@ -245,11 +248,14 @@ try {
   await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Request a website audit', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology');
-  assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
+  assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
   await page.goto(`${base}/healthcare/services/`);
   await page.getByRole('link', { name: 'Discuss clinic management', exact: true }).click();
   await page.waitForURL('**/contact/?interest=healthcare');
-  assert.equal(await page.locator('#interest').inputValue(), 'Healthcare planning inquiry');
+  assert.equal(
+    await page.locator('#interest').inputValue(),
+    'RGC Healthcare Management · Planning inquiry',
+  );
   await page.getByRole('button', { name: 'Send inquiry', exact: true }).click();
   assert.equal(
     await page
@@ -272,7 +278,7 @@ try {
     await page.getByLabel('Name *', { exact: true }).fill('Example Contact');
     await page.getByLabel('Work email *', { exact: true }).fill('contact@example.com');
     await page.getByLabel('Organization *', { exact: true }).fill('Example Company');
-    await page.locator('#interest').selectOption('Construction consulting');
+    await page.locator('#interest').selectOption('RGC Construction');
     await page
       .getByLabel('Message *', { exact: true })
       .fill('Retain this test message on delivery failure.');
@@ -362,7 +368,7 @@ try {
   await motionPage.waitForFunction(
     () =>
       document.querySelector('.scramble-text [aria-hidden="true"]').textContent ===
-      'Technology & IT',
+      'RGC Technology and IT',
   );
   await motionPage.waitForFunction(() =>
     ['true', 'fallback'].includes(document.querySelector('.ambient-hills').dataset.rendered),

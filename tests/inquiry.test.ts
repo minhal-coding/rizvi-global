@@ -8,7 +8,7 @@ const general = {
   name: 'Example Contact',
   email: 'contact@example.com',
   organization: 'Example Company',
-  interest: 'Construction consulting',
+  interest: 'RGC Construction',
   message: 'Please discuss a construction estimating scope.',
   consent: true,
 };

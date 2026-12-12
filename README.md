@@ -72,7 +72,7 @@ The construction content, pricing guidance and six public sample images reuse th
 
 `site.legalName` is independent from the working brand and remains unset. The owner-confirmed healthcare direction is public as a **planned** clinic management catalog under Dr. Mahin Tahir; the division remains in development. It includes virtual support, documentation, scheduling, verification, billing coordination, care program operations and practice technology. The business website does not deliver care, book clinical appointments or accept patient records. A healthcare launch requires updating its public status and completing operational preparation; changing a flag alone does not launch services. Private healthcare planning, founder records and business documents belong outside the repository. Legal-name, metrics and other unverified flags remain off. Leadership portraits are enabled following the owner’s explicit image mapping. Sample deliverables are on following the owner’s reuse authorization.
 
-Technology & IT reproduces the scope of the owner’s YammTech service catalog: digital marketing/SEO, software and web development, e-commerce/Shopify, data/BI and managed IT, plus enterprise support and a website audit inquiry. The source and reuse authorization are recorded in [ASSETS.md](ASSETS.md). Advertising, analytics and e-commerce integrations described as services are not installed on this business website. Technology inquiry links preselect the matching form category; delivery remains disabled until the inbox is configured.
+RGC Technology and IT reproduces the scope of the owner’s YammTech service catalog: digital marketing/SEO, software and web development, e-commerce/Shopify, data/BI and managed IT, plus enterprise support and a website audit inquiry. The source and reuse authorization are recorded in [ASSETS.md](ASSETS.md). Advertising, analytics and e-commerce integrations described as services are not installed on this business website. Technology inquiry links preselect the matching form category; delivery remains disabled until the inbox is configured.
 
 The owner-selected navy-and-gold RGC emblem supplies the public brand. `components/BrandLogo.tsx` shares a compact globe mark and readable company-name lockup across the header, mobile navigation and footer. The complete supplied artwork appears on `/about/`. Base-aware browser and Apple icons live with the optimized brand images in `public/images/brand/`. The public-brand flag is enabled following that selection; the remaining indexing and launch gates still apply. Source details and the compact-mark extraction prompt are in [docs/brand.md](docs/brand.md).
 
@@ -99,9 +99,9 @@ The supplied reference websites inform service content only. Visitor navigation 
 | Website        | GitHub Pages preview                                                                  | Commercial aggregate path |
 | -------------- | ------------------------------------------------------------------------------------- | ------------------------- |
 | Parent company | [Rizvi Global Consulting](https://minhal-coding.github.io/rizvi-global/)              | /                         |
-| Construction   | [Construction consulting](https://minhal-coding.github.io/rizvi-global/construction/) | /construction/            |
-| Technology     | [Technology & IT](https://minhal-coding.github.io/rizvi-global/technology/)           | /technology/              |
-| Healthcare     | [Healthcare management](https://minhal-coding.github.io/rizvi-global/healthcare/)     | /healthcare/              |
+| Construction   | [RGC Construction](https://minhal-coding.github.io/rizvi-global/construction/)        | /construction/            |
+| Technology     | [RGC Technology and IT](https://minhal-coding.github.io/rizvi-global/technology/)     | /technology/              |
+| Healthcare     | [RGC Healthcare Management](https://minhal-coding.github.io/rizvi-global/healthcare/) | /healthcare/              |
 
 These are previews for future owned subdomains; no domain or DNS record has been purchased or activated. Each division has its own landing page, navigation, service catalog and inquiry flow. Construction includes authorized estimating samples. Technology and healthcare do not invent completed projects; add verified case studies when available.
 
@@ -216,7 +216,7 @@ Automated accessibility checks are evidence of tested rules, not a certification
 
 ## Service cards and portraits
 
-Construction, healthcare and Technology & IT catalogs use the shared `ServiceCards` component, with spotlight borders, subtle hover lift and staggered reveals. Responsive grids balance incomplete rows and become single-column on mobile. Homepage and overview entries share `DivisionCards`. Each card opens the correct form and prefills a message only for a recognized public catalog title; the backend still validates submissions independently. The owner-supplied leadership portraits are optimized locally without EXIF metadata and rendered through base-aware asset URLs. See [docs/service-cards.md](docs/service-cards.md) for reference, fidelity and verification details.
+The RGC Construction, RGC Healthcare Management and RGC Technology and IT catalogs use the shared `ServiceCards` component, with spotlight borders, subtle hover lift and staggered reveals. Responsive grids balance incomplete rows and become single-column on mobile. Homepage and overview entries share `DivisionCards`. Each card opens the correct form and prefills a message only for a recognized public catalog title; the backend still validates submissions independently. The owner-supplied leadership portraits are optimized locally without EXIF metadata and rendered through base-aware asset URLs. See [docs/service-cards.md](docs/service-cards.md) for reference, fidelity and verification details.
 
 ## Content security policy
 

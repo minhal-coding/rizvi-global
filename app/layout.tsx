@@ -33,7 +33,11 @@ export const metadata: Metadata = {
     ],
     apple: { url: asset('/images/brand/rgc-apple-icon.png'), sizes: '180x180', type: 'image/png' },
   },
-  openGraph: { type: 'website', siteName: site.name, images: shareImages },
+  openGraph: {
+    type: 'website',
+    siteName: divisions.find((division) => division.id === site.edition)?.title || site.name,
+    images: shareImages,
+  },
   twitter: { card: 'summary_large_image' },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

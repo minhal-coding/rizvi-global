@@ -1,9 +1,10 @@
 import { site } from './site';
+import { divisionNames } from './division-names';
 
 export const divisions = [
   {
     id: 'construction',
-    title: 'Construction consulting',
+    title: divisionNames.construction,
     image: 'architecture.webp',
     alt: 'Conceptual white architectural facade',
     body: 'Estimating, quantity takeoffs and construction consulting.',
@@ -13,7 +14,7 @@ export const divisions = [
   },
   {
     id: 'technology',
-    title: 'Technology & IT',
+    title: divisionNames.technology,
     image: 'technology.webp',
     alt: 'Conceptual engineered metal fins and glass in cool blue light',
     body: 'Software, digital growth, data and IT services.',
@@ -23,7 +24,7 @@ export const divisions = [
   },
   {
     id: 'healthcare',
-    title: 'Healthcare management',
+    title: divisionNames.healthcare,
     image: 'healthcare.webp',
     alt: 'Conceptual healthcare facility interior with no patients or records',
     body: 'Clinic management and practice operations, led by Dr. Mahin Tahir.',
