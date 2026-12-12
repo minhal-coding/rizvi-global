@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { site } from '@/content/site';
 
 export default function NotFound() {
   return (
@@ -13,8 +14,8 @@ export default function NotFound() {
         <Link className="button" href="/">
           Return home
         </Link>
-        <Link className="button button-outline" href="/services">
-          Explore our expertise
+        <Link className="button button-outline" href={site.isParent ? '/divisions' : '/services'}>
+          {site.isParent ? 'Explore our divisions' : 'Explore services'}
         </Link>
       </div>
     </div>

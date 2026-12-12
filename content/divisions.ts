@@ -1,0 +1,46 @@
+import { site } from './site';
+
+export const divisions = [
+  {
+    id: 'construction',
+    title: 'Construction consulting',
+    image: 'architecture.webp',
+    alt: 'Conceptual white architectural facade',
+    body: 'Estimating, quantity takeoffs and construction consulting.',
+    headline: 'Clarity before construction begins.',
+    introduction:
+      'Organized quantities, considered estimates and bid support for contractors and builders.',
+  },
+  {
+    id: 'technology',
+    title: 'Technology & IT',
+    image: 'technology.webp',
+    alt: 'Conceptual engineered metal fins and glass in cool blue light',
+    body: 'Software, digital growth, data and IT services.',
+    headline: 'Build what moves your business forward.',
+    introduction:
+      'Connect software, digital growth, data and IT around the way your organization works.',
+  },
+  {
+    id: 'healthcare',
+    title: 'Healthcare management',
+    image: 'healthcare.webp',
+    alt: 'Conceptual healthcare facility interior with no patients or records',
+    body: 'Clinic management and practice operations, led by Dr. Mahin Tahir.',
+    headline: 'Better connected practice operations.',
+    introduction:
+      'Developing clinic management and healthcare operations support under Dr. Mahin Tahir.',
+    development: true,
+  },
+] as const;
+
+export type DivisionId = (typeof divisions)[number]['id'];
+const destinations = {
+  construction: process.env.NEXT_PUBLIC_CONSTRUCTION_URL,
+  technology: process.env.NEXT_PUBLIC_TECHNOLOGY_URL,
+  healthcare: process.env.NEXT_PUBLIC_HEALTHCARE_URL,
+};
+
+export function divisionHref(id: DivisionId): string {
+  return destinations[id] || `${site.groupBasePath}/${id}/`;
+}

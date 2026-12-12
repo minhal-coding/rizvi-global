@@ -49,22 +49,8 @@ page.on('pageerror', (error) => errors.push(error.message));
 page.on('request', (request) => {
   if (new URL(request.url()).origin !== origin) externalRequests.add(request.url());
 });
-const routes = [
-  '',
-  'about',
-  'services',
-  'services/construction',
-  'services/healthcare',
-  'services/technology',
-  'industries',
-  'approach',
-  'leadership',
-  'insights',
-  'contact',
-  'request-quote',
-  'privacy',
-  'terms',
-];
+const routes = build.routes;
+const landings = ['', 'construction', 'technology', 'healthcare'];
 let audits = 0;
 try {
   for (const width of [1440, 1024, 768, 375]) {
@@ -90,8 +76,18 @@ try {
         );
         audits++;
       }
-      if (route === '') {
+      if (landings.includes(route)) {
         await page.locator('.hero-image img').evaluate((image) => image.decode());
+        if (route) await page.screenshot({ path: `${output}/${route}-home-${width}.png` });
+        if (!route) {
+          assert.equal(
+            await page
+              .locator('main .service-card, main .process-rail, main .construction-pricing')
+              .count(),
+            0,
+            'Parent stays a concise company overview',
+          );
+        }
       }
       if (route === '' || (route === 'contact' && [1440, 375].includes(width)))
         await page.screenshot({
@@ -99,17 +95,17 @@ try {
           fullPage: route === 'contact',
         });
       if (
-        ['services/healthcare', 'services/technology'].includes(route) &&
+        ['healthcare/services', 'technology/services'].includes(route) &&
         [1440, 375].includes(width)
       ) {
-        const name = route.split('/')[1];
+        const name = route.split('/')[0];
         await page.screenshot({ path: `${output}/${name}-${width}.png`, fullPage: width === 1440 });
         if (width === 1440)
           await page
             .locator('.editorial-section')
             .nth(1)
             .screenshot({ path: `${output}/${name}-services.png` });
-        if (route === 'services/technology' && width === 1440)
+        if (route === 'technology/services' && width === 1440)
           await page
             .locator('.catalog-section')
             .first()
@@ -122,16 +118,10 @@ try {
         }
         await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${output}/home-full.png`, fullPage: true });
-        for (const section of [
-          'technology-band',
-          'why-section',
-          'approach-section',
-          'leadership-section',
-          'cta-band',
-        ])
+        for (const section of ['why-section', 'leadership-section', 'cta-band'])
           await page.locator(`.${section}`).screenshot({ path: `${output}/${section}.png` });
       }
-      if (route === 'services/construction' && width === 1440) {
+      if (route === 'construction/services' && width === 1440) {
         for (const image of await page.locator('.sample-grid img').all()) {
           await image.scrollIntoViewIfNeeded();
           await image.evaluate((element) => element.decode());
@@ -159,6 +149,16 @@ try {
       }
     }
   }
+  for (const edition of ['construction', 'technology', 'healthcare']) {
+    await page.goto(`${base}/divisions/`);
+    await page
+      .locator(`.division-card .expertise-photo[href="${build.basePath}/${edition}/"]`)
+      .click();
+    await page.waitForURL(`${base}/${edition}/`);
+    await page.locator('.division-identity a').click();
+    await page.waitForURL(`${base}/`);
+    assert.equal(await page.locator('h1').innerText(), 'Three disciplines.\nOne shared vision.');
+  }
   await page.goto(`${base}/`);
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
   assert.equal(await page.getByRole('dialog').isVisible(), true);
@@ -180,7 +180,7 @@ try {
   assert.equal(await page.getByRole('dialog').isVisible(), false);
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto(`${base}/`);
-  const expertiseMenu = page.getByRole('button', { name: 'What we do', exact: true });
+  const expertiseMenu = page.getByRole('button', { name: 'Our divisions', exact: true });
   await expertiseMenu.click();
   assert.equal(await expertiseMenu.getAttribute('aria-expanded'), 'true');
   const megaAudit = await new AxeBuilder({ page })
@@ -201,27 +201,27 @@ try {
     .getByRole('navigation', { name: 'Expertise navigation', exact: true })
     .getByRole('link', { name: /^Construction consulting/ })
     .click();
-  await page.waitForURL('**/services/construction/');
-  await page.getByRole('button', { name: 'Who we are', exact: true }).click();
+  await page.waitForURL('**/construction/');
+  await page.getByRole('button', { name: 'The group', exact: true }).click();
   await page
     .getByRole('navigation', { name: 'Company navigation', exact: true })
-    .getByRole('link', { name: /^Leadership/ })
+    .getByRole('link', { name: /^Our team/ })
     .click();
   await page.waitForURL('**/leadership/');
   assert.equal(await page.getByRole('link', { name: /LinkedIn/i }).count(), 0);
-  await page.goto(`${base}/services/construction/`);
+  await page.goto(`${base}/construction/services/`);
   const faq = page.getByText('Is an estimate a guaranteed construction cost?', { exact: true });
   await faq.click();
   assert.equal(
     await page.getByText('No. Estimates support project decisions', { exact: false }).isVisible(),
     true,
   );
-  await page.goto(`${base}/services/technology/`);
+  await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
   assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
   assert.equal(await page.locator('#message').inputValue(), 'I would like to discuss Google Ads.');
-  await page.goto(`${base}/services/construction/`);
+  await page.goto(`${base}/construction/services/`);
   await page
     .getByRole('link', { name: 'Discuss this service: Quantity takeoffs', exact: true })
     .click();
@@ -230,7 +230,7 @@ try {
     await page.locator('#message').inputValue(),
     'I would like to discuss Quantity takeoffs.',
   );
-  await page.goto(`${base}/services/healthcare/`);
+  await page.goto(`${base}/healthcare/services/`);
   await page
     .getByRole('link', { name: 'Discuss this service: Virtual medical assistants', exact: true })
     .click();
@@ -242,11 +242,11 @@ try {
   );
   await page.goto(`${base}/contact/?interest=technology&service=Not-a-public-service`);
   assert.equal(await page.locator('#message').inputValue(), '', 'Unknown service query is ignored');
-  await page.goto(`${base}/services/technology/`);
+  await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Request a website audit', exact: true }).click();
   await page.waitForURL('**/contact/?interest=technology');
   assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
-  await page.goto(`${base}/services/healthcare/`);
+  await page.goto(`${base}/healthcare/services/`);
   await page.getByRole('link', { name: 'Discuss clinic management', exact: true }).click();
   await page.waitForURL('**/contact/?interest=healthcare');
   assert.equal(await page.locator('#interest').inputValue(), 'Healthcare planning inquiry');
@@ -301,7 +301,7 @@ try {
       .getByRole('alert')
       .filter({ hasText: 'Your information has not been sent.' })
       .waitFor();
-  await page.goto(`${base}/request-quote/`);
+  await page.goto(`${base}/construction/request-quote/`);
   await page.getByRole('button', { name: 'Request an estimate', exact: true }).click();
   assert.ok((await page.locator('.error-summary').innerText()).includes('services'));
   await page.getByLabel('Name *', { exact: true }).fill('Example Contact');
@@ -351,6 +351,7 @@ try {
   await motionPage.waitForFunction(() =>
     document.querySelector('.division-card').style.getPropertyValue('--pointer-x').endsWith('px'),
   );
+  await motionPage.goto(`${base}/technology/`);
   await motionPage.locator('.technology-band').scrollIntoViewIfNeeded();
   const pause = motionPage.getByRole('button', { name: 'Pause background animation', exact: true });
   await pause.click();
@@ -376,7 +377,7 @@ try {
   );
   assert.deepEqual(motionErrors, [], 'Animation runtime errors');
   await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
-  await motionPage.goto(`${base}/services/technology/`);
+  await motionPage.goto(`${base}/technology/services/`);
   const serviceCard = motionPage.locator('.service-card').nth(1);
   await serviceCard.hover();
   await motionPage.waitForFunction(() =>
@@ -401,7 +402,7 @@ try {
   await page.locator('.hero-image img').evaluate((image) => image.decode());
   await page.screenshot({ path: `${output}/home-concept-native.png` });
   await page.setViewportSize({ width: 960, height: 1640 });
-  await page.goto(`${base}/services/technology/`);
+  await page.goto(`${base}/technology/services/`);
   await page.screenshot({ path: `${output}/cards-concept-native.png` });
   console.log(
     `Verified ${routes.length} routes at 375/768/1024/1440px, ${audits} accessibility audits, mega/mobile navigation, FAQ, forms, delivery states, CSP, self-hosted assets, motion controls, reduced motion and 404. Screenshots: ${output}`,

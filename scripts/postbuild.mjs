@@ -6,7 +6,18 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 writeFileSync('out/.nojekyll', '');
 writeFileSync(
   'out/build-config.json',
-  JSON.stringify({ basePath, inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || '' }),
+  JSON.stringify({
+    basePath,
+    edition: process.env.NEXT_PUBLIC_SITE_EDITION || 'parent',
+    inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || '',
+    routes: [
+      '',
+      ...readdirSync('out', { recursive: true })
+        .map(String)
+        .filter((name) => /[/\\]index\.html$/.test(name) && !/^(?:_not-found|404)[/\\]/.test(name))
+        .map((name) => name.replace(/[/\\]index\.html$/, '').replaceAll('\\', '/')),
+    ],
+  }),
 );
 // Make the GitHub Pages root-level 404 understand a repository-prefixed URL.
 const html = readFileSync('out/404.html', 'utf8');

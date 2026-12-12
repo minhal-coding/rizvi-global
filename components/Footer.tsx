@@ -1,57 +1,45 @@
 import { SiteLink as Link } from './SiteLink';
-import { site } from '@/content/site';
+import { nav, site } from '@/content/site';
+import { divisions, divisionHref } from '@/content/divisions';
 import { BrandLogo } from './BrandLogo';
-const columns = [
-  {
-    title: 'Expertise',
-    links: [
-      ['Construction consulting', '/services/construction'],
-      ['Healthcare consulting', '/services/healthcare'],
-      ['Technology & IT', '/services/technology'],
-      ['Industries', '/industries'],
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      ['About', '/about'],
-      ['Leadership', '/leadership'],
-      ['Our approach', '/approach'],
-      ['Insights', '/insights'],
-    ],
-  },
-  {
-    title: 'Get in touch',
-    links: [
-      ['Contact', '/contact'],
-      ['Request an estimate', '/request-quote'],
-      ['Privacy', '/privacy'],
-      ['Terms', '/terms'],
-    ],
-  },
-];
+
 export function Footer() {
   return (
     <footer className="site-footer enterprise-footer">
       <div className="container footer-main">
         <div className="footer-brand">
-          <Link href="/" className="brand-home" aria-label="Rizvi Global">
+          <Link href="/" className="brand-home" aria-label="Rizvi Global Consulting">
             <BrandLogo footer />
           </Link>
           <p>{site.tagline}</p>
+          {!site.isParent && <a href={site.parentHref}>Visit our parent company</a>}
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
         </div>
-        {columns.map((column) => (
-          <nav key={column.title} aria-label={`${column.title} footer navigation`}>
-            <h2>{column.title}</h2>
-            {column.links.map(([label, href]) => (
-              <Link href={href} key={href}>
-                {label}
+        <nav aria-label="Divisions footer navigation">
+          <h2>Our divisions</h2>
+          {divisions.map((division) => (
+            <a key={division.id} href={divisionHref(division.id)}>
+              {division.title}
+            </a>
+          ))}
+        </nav>
+        <nav aria-label="Website footer navigation">
+          <h2>{site.isParent ? 'Company' : 'This division'}</h2>
+          {nav
+            .filter((item) => item.href !== '/contact')
+            .map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.label}
               </Link>
             ))}
-          </nav>
-        ))}
+        </nav>
+        <nav aria-label="Contact and notices footer navigation">
+          <h2>Get in touch</h2>
+          <Link href="/contact">Contact</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+        </nav>
       </div>
       <div className="container footer-bottom">
         <span>

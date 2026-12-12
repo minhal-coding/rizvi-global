@@ -1,10 +1,10 @@
 # Design and verification record
 
-The latest owner-directed service-card layout and portrait extension are documented in [service-cards.md](service-cards.md), superseding the earlier open-list service treatment below.
+The latest parent/division structure is documented in [site-structure.md](site-structure.md). The owner-directed service-card layout and portrait extension are documented in [service-cards.md](service-cards.md), superseding the earlier open-list service treatment below.
 
 ## Enterprise consulting direction
 
-The owner requested the professional presence of a major consulting company and supplied React animation examples. The [TCS homepage](https://www.tcs.com/) informed the dark navigation, broad disclosures, photographic opening and open editorial rhythm. Rizvi Global retains its own identity, content and imagery. No TCS branding, video, client claims or assets are used.
+The owner requested the professional presence of a major consulting company and supplied React animation examples. The [TCS homepage](https://www.tcs.com/) informed the dark navigation, broad disclosures, photographic opening and open editorial rhythm. Rizvi Global Consulting retains its own identity, content and imagery. No TCS branding, video, client claims or assets are used.
 
 Four coordinated Image Gen references were prepared before implementation: opening/expertise, technology/industries/principles, approach/leadership/footer, and contact/navigation detail. Native opening-reference dimensions are 1036 × 1518px. Concept originals and review captures stay outside the source repository. Production imagery lives in `public/images/`; provenance is in [ASSETS.md](../ASSETS.md).
 
@@ -44,7 +44,7 @@ The background has a visible pause/play control. Reduced-motion preferences disa
 | Responsive             | Current IAB viewport, reference-native opening size and 375/768/1024/1440px. Photos, process and footer stack without overflow; mobile navigation replaces crowded desktop controls.              |
 | Motion                 | Pointer effects remain subtle; background is pausable, reduced motion is respected, and static content/fallback remains usable.                                                                   |
 
-Browser review begins in the built-in browser. Repeatable Playwright checks then cover all fourteen routes at four widths, axe WCAG A/AA rules at desktop and mobile widths, the open mega menu, mobile focus/Escape, FAQ, form errors, unavailable delivery, commercial mock success/failure and branded 404. Additional checks cover motion controls, reduced motion, same-origin asset requests and CSP rejection of unknown inline scripts. Installed Edge is used for Windows automation because the downloaded headless executable could not launch in this environment; hosted CI uses Chromium.
+Browser review begins in the built-in browser. Repeatable Playwright checks then cover all 27 parent and division routes at four widths, axe WCAG A/AA rules at desktop and mobile widths, the open mega menu, mobile focus/Escape, FAQ, form errors, unavailable delivery, commercial mock success/failure and branded 404. Additional checks cover motion controls, reduced motion, same-origin asset requests and CSP rejection of unknown inline scripts. Installed Edge is used for Windows automation because the downloaded headless executable could not launch in this environment; hosted CI uses Chromium.
 
 Final concepts and current browser screenshots are compared with `view_image`, including a native-size opening capture and section captures. Functional test results do not replace this visual review. The Actions run records actual build/deployment results; this record does not claim an accessibility, performance or security certification.
 

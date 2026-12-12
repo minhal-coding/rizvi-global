@@ -14,7 +14,7 @@ export function BrandLogo({ footer = false }: { footer?: boolean }) {
         loading="eager"
       />
       <span className="brand-copy">
-        <span className="brand-name">{site.name}</span>
+        <span className="brand-name">{site.name.replace(/ Consulting$/, '')}</span>
         <span className="brand-descriptor">Consulting</span>
       </span>
     </span>

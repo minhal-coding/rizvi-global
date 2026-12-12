@@ -1,4 +1,4 @@
-// Service scope reused from the owner's YammTech catalog, in Rizvi Global's editorial format.
+// Service scope reused from the owner's YammTech catalog, in Rizvi Global Consulting's editorial format.
 export const technologySections = [
   {
     label: 'Digital growth',

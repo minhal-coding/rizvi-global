@@ -1,0 +1,11 @@
+# Parent and division websites
+
+Rizvi Global Consulting is the full public company name. The parent site covers the company, its purpose, goals, team and concise division introductions. The selected RGC emblem and two-line company-name lockup remain shared across all four sites.
+
+The construction, technology and healthcare editions are independently exported websites from shared components and typed content. Services, estimating samples, pricing guidance and engagement details belong inside the relevant division. The technology wireframe and text animation live in the technology edition; cards, navigation and buttons retain the established restrained motion throughout. Healthcare is in development under Dr. Mahin Tahir. Existing proposed team appointments remain labeled as proposed.
+
+The earlier YAM Estimation, YammTech and healthcare references inform content only. They are not visitor destinations. Cross-edition navigation uses full document loads so independently built Next.js runtime bundles do not mix. Internal edition navigation remains base-path aware, with fresh document loads for inquiry forms.
+
+GitHub Pages uses `/rizvi-global/`, `/rizvi-global/construction/`, `/rizvi-global/technology/` and `/rizvi-global/healthcare/`. Commercial aggregate exports omit the repository prefix. Standalone editions can later be exported at the root of their own approved subdomains using the configuration in the README. No DNS, domain registration or paid hosting is activated.
+
+The current previews contain 27 public routes. Static checks cover every route's CSP, metadata, assets and destination links. Browser checks cover cross-site navigation, service-to-form preselection and the disabled or local mock delivery state. Mobile checks include all edition routes, text clipping, touch targets, menu restoration, zoom, safe areas and light/reduced motion. The API validates every inquiry independently of the frontend. The inbox remains unset.

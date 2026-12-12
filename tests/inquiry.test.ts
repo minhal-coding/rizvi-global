@@ -141,7 +141,7 @@ test('provider success uses fixed subject, validated reply-to, text body and a r
   });
   assert.equal(response.status, 200);
   assert.equal(sent.reply_to, general.email);
-  assert.equal(sent.subject, 'Rizvi Global — business inquiry');
+  assert.equal(sent.subject, 'Rizvi Global Consulting — business inquiry');
   assert.ok(typeof sent.text === 'string');
   assert.equal('html' in sent, false);
 });

@@ -6,8 +6,10 @@ import { asset } from '@/content/site';
 // reliable across repeated navigations on the exported GitHub Pages site.
 export function SiteLink({
   href,
+  global = false,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; global?: boolean }) {
+  if (global || /^https?:\/\//.test(href)) return <a href={href} {...props} />;
   if (/^\/(?:contact|request-quote)\/?(?:[?#]|$)/.test(href)) {
     const url = new URL(href, 'https://local.invalid');
     const path = `${url.pathname.replace(/\/$/, '')}/${url.search}${url.hash}`;

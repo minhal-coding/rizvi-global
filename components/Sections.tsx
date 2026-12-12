@@ -1,14 +1,22 @@
 import { SiteLink as Link } from './SiteLink';
 import Image from 'next/image';
-import { approvals, asset } from '@/content/site';
+import { approvals, asset, site } from '@/content/site';
 import { Arrow } from './Arrow';
 import { consultingTeam, leadership, type TeamMember } from '@/content/leadership';
 import { processSteps } from '@/content/services';
 import { Reveal } from './motion/Reveal';
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function TextLink({
+  href,
+  children,
+  global = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  global?: boolean;
+}) {
   return (
-    <Link className="text-link" href={href}>
+    <Link className="text-link" href={href} global={global}>
       <span>{children}</span>
       <Arrow />
     </Link>
@@ -127,15 +135,29 @@ export function CTA() {
   return (
     <section className="cta-band">
       <div className="container">
-        <h2>Bring your next project into focus.</h2>
-        <p>Let’s talk about your scope, priorities and next steps.</p>
+        <h2>
+          {site.isParent ? 'Let’s move forward, together.' : 'Bring your next project into focus.'}
+        </h2>
+        <p>
+          {site.isParent
+            ? 'Connect with Rizvi Global Consulting.'
+            : site.edition === 'healthcare'
+              ? 'Start a business planning conversation with our developing healthcare division.'
+              : 'Let’s talk about your scope, priorities and next steps.'}
+        </p>
         <div className="button-row">
           <Link className="button shiny-link" href="/contact">
-            Discuss your project
+            {site.isParent
+              ? 'Contact our team'
+              : site.edition === 'healthcare'
+                ? 'Discuss your practice'
+                : 'Discuss your project'}
           </Link>
-          <Link className="button button-outline light" href="/request-quote">
-            Request an estimate
-          </Link>
+          {site.edition === 'construction' && (
+            <Link className="button button-outline light" href="/request-quote">
+              Request an estimate
+            </Link>
+          )}
         </div>
       </div>
     </section>

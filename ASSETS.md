@@ -2,9 +2,9 @@
 
 ## Existing company construction content
 
-The owner explicitly authorized reuse of content and images from [yamestimation.com](https://yamestimation.com/) for this website. Construction trade coverage, indicative USD pricing, typical turnaround and six already-public takeoff samples were reused on that basis. Contact links are routed to Rizvi Global’s forms. No private business source documents were added.
+The owner explicitly authorized reuse of content and images from [yamestimation.com](https://yamestimation.com/) for this website. Construction trade coverage, indicative USD pricing, typical turnaround and six already-public takeoff samples were reused on that basis. Contact links are routed to Rizvi Global Consulting’s forms. No private business source documents were added.
 
-The sample images are WebP encodings of the existing public PNGs; the drawings are not redrawn or represented as newly completed Rizvi Global projects. Their titles describe what is visible. Original source paths:
+The sample images are WebP encodings of the existing public PNGs; the drawings are not redrawn or represented as newly completed Rizvi Global Consulting projects. Their titles describe what is visible. Original source paths:
 
 | Local image                            | Existing source                                         |
 | -------------------------------------- | ------------------------------------------------------- |
@@ -19,13 +19,13 @@ Company-specific ratings, accuracy statistics and client logos were not needed f
 
 ## Healthcare operations reference
 
-The owner identified [My Health Craft](https://myhealthcraft.com/), its [services](https://myhealthcraft.com/services) and [care programs](https://myhealthcraft.com/programs) as the direction for Dr. Mahin Tahir’s clinic management remit. Reviewed on December 11, 2026. The site informs the categories of planned clinic support, program administration and practice technology, written in original Rizvi Global wording. The public catalog describes the owner’s intended offering; the healthcare division remains in development. No reference-company branding, imagery, testimonials, EHR partnership claims or HIPAA-compliance claims are reused, and no affiliation is implied. Service responsibilities are not added to Mahin’s past qualifications or employment history.
+The owner identified [My Health Craft](https://myhealthcraft.com/), its [services](https://myhealthcraft.com/services) and [care programs](https://myhealthcraft.com/programs) as the direction for Dr. Mahin Tahir’s clinic management remit. Reviewed on December 11, 2026. The site informs the categories of planned clinic support, program administration and practice technology, written in original Rizvi Global Consulting wording. The public catalog describes the owner’s intended offering; the healthcare division remains in development. No reference-company branding, imagery, testimonials, EHR partnership claims or HIPAA-compliance claims are reused, and no affiliation is implied. Service responsibilities are not added to Mahin’s past qualifications or employment history.
 
 ## Owner-authorized technology catalog
 
 The owner explicitly confirmed that [YammTech](https://yammtech.com/) is also their company and authorized reuse of all services. Its [service catalog](https://yammtech.com/services.html) supplies the five main families and their detailed scope: digital marketing/SEO; custom software and web development; e-commerce/Shopify; data and business intelligence; managed IT. [Government and enterprise capabilities](https://yammtech.com/government.html) inform security architecture, governance, continuity, scalable cloud and dedicated support. A website audit inquiry is included. Reviewed on December 11, 2026.
 
-Content is adapted to Rizvi Global’s existing editorial design and forms. Client results, government-client counts, compliance certifications, source contact details, source imagery and source dashboard numbers are not imported. Service descriptions are not evidence that tracking pixels, paid advertising accounts, storefronts or managed infrastructure have been activated on this website.
+Content is adapted to Rizvi Global Consulting’s existing editorial design and forms. Client results, government-client counts, compliance certifications, source contact details, source imagery and source dashboard numbers are not imported. Service descriptions are not evidence that tracking pixels, paid advertising accounts, storefronts or managed infrastructure have been activated on this website.
 
 ## Public professional profiles
 

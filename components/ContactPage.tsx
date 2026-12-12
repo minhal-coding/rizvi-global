@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { InquiryForm } from './InquiryForm';
 import { TextLink } from './Sections';
+import { site } from '@/content/site';
 
 export function ContactPage({ quote = false }: { quote?: boolean }) {
   return (
@@ -15,15 +16,37 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
         <p>
           {quote
             ? 'Tell us about your project, requested services and priorities. We review the scope before preparing a customized quotation.'
-            : 'Tell us what you are working on and where specialist support could help.'}
+            : site.isParent
+              ? 'Connect with the Rizvi Global Consulting team about our company, divisions or business opportunities.'
+              : site.edition === 'healthcare'
+                ? 'Discuss your practice’s operational priorities with our developing healthcare management division. Share business information only.'
+                : 'Tell us what you are working on and where specialist support could help.'}
         </p>
         <p>
           {quote
             ? 'No uploads are needed at this stage. Drawings and detailed materials can be shared through an agreed secure channel after initial contact.'
-            : 'For construction scope and pricing, request an estimate.'}
+            : site.edition === 'construction'
+              ? 'For construction scope and pricing, request an estimate.'
+              : 'Inquiry delivery will be available when our business inbox is ready.'}
         </p>
-        <TextLink href={quote ? '/services/construction' : '/request-quote'}>
-          {quote ? 'Explore construction consulting' : 'Request an estimate'}
+        <TextLink
+          href={
+            quote
+              ? '/services'
+              : site.isParent
+                ? '/divisions'
+                : site.edition === 'construction'
+                  ? '/request-quote'
+                  : '/services'
+          }
+        >
+          {quote
+            ? 'Explore construction consulting'
+            : site.isParent
+              ? 'Explore our divisions'
+              : site.edition === 'construction'
+                ? 'Request an estimate'
+                : 'Explore services'}
         </TextLink>
       </div>
       <Suspense

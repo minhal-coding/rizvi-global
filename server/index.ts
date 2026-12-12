@@ -123,6 +123,6 @@ server.requestTimeout = 20000;
 server.headersTimeout = 15000;
 server.listen(port, runtimeEnv.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1', () =>
   console.log(
-    `Rizvi Global: http://localhost:${port}${base}/ (${process.env.INQUIRY_ADAPTER || 'disabled'} inquiry adapter)`,
+    `Rizvi Global Consulting: http://localhost:${port}${base}/ (${process.env.INQUIRY_ADAPTER || 'disabled'} inquiry adapter)`,
   ),
 );

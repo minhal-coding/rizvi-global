@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { pages } from '@/content/pages';
+import { pages, contactRoutes } from '@/content/pages';
 import { absoluteUrl, shareImages, site } from '@/content/site';
 import { ContactPage } from '@/components/ContactPage';
 import { EditorialPage } from '@/components/EditorialPage';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return [...Object.keys(pages), 'contact', 'request-quote'].map((path) => ({
+  return [...Object.keys(pages), ...contactRoutes].map((path) => ({
     slug: path.split('/'),
   }));
 }
@@ -20,14 +20,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Contact'
       : key === 'request-quote'
         ? 'Request a Construction Estimate'
-        : key === 'services/construction'
+        : page?.kind === 'construction'
           ? 'Construction Consulting & Estimating'
-          : key === 'services/healthcare'
-            ? 'Healthcare Consulting'
+          : page?.kind === 'healthcare'
+            ? 'Healthcare Management · Planned Services'
             : page?.title;
   const description =
     key === 'contact'
-      ? 'Start a business conversation with Rizvi Global. Share your project priorities and specialist consulting needs.'
+      ? 'Start a business conversation with Rizvi Global Consulting. Share your project priorities and specialist consulting needs.'
       : key === 'request-quote'
         ? 'Request a customized quotation for construction takeoffs, estimating and bid support.'
         : page?.description;
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: indexable, follow: indexable },
     alternates: { canonical: indexable ? absoluteUrl(`/${key}`) : undefined },
     openGraph: {
-      title: `${title} | Rizvi Global`,
+      title: `${title} | Rizvi Global Consulting`,
       description,
       url: absoluteUrl(`/${key}`),
       images: shareImages,
@@ -47,8 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function Page({ params }: Props) {
   const key = (await params).slug.join('/');
-  if (key === 'contact' || key === 'request-quote')
-    return <ContactPage quote={key === 'request-quote'} />;
+  if (contactRoutes.includes(key)) return <ContactPage quote={key === 'request-quote'} />;
   const page = pages[key];
   if (!page) notFound();
   return <EditorialPage page={page} />;

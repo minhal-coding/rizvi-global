@@ -1,4 +1,4 @@
-name: Build, test and deploy Pages preview
+name: Build, test and deploy company and division previews
 
 on:
   push:
@@ -27,10 +27,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Build repository-path preview
+      - name: Build four repository-path websites
         if: matrix.target == 'pages'
         run: npm run build:pages
-      - name: Build commercial hosting target
+      - name: Build four commercial hosting websites
         if: matrix.target == 'commercial'
         run: npm run build
         env:
@@ -48,7 +48,7 @@ jobs:
           path: out
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: verify
+    needs: [verify, standalone]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -61,3 +61,25 @@ jobs:
       - name: Deploy development preview
         id: deployment
         uses: actions/deploy-pages@v5
+  standalone:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        edition: [parent, construction, technology, healthcare]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Verify independent root export for future subdomain hosting
+        run: npm run build:site && npm run test:site
+        env:
+          NEXT_PUBLIC_SITE_EDITION: ${{ matrix.edition }}
+          NEXT_PUBLIC_PARENT_URL: https://company.example/
+          NEXT_PUBLIC_CONSTRUCTION_URL: https://construction.company.example/
+          NEXT_PUBLIC_TECHNOLOGY_URL: https://technology.company.example/
+          NEXT_PUBLIC_HEALTHCARE_URL: https://healthcare.company.example/
+          NEXT_PUBLIC_SITE_LIVE: 'false'
+          NEXT_PUBLIC_INQUIRY_ENDPOINT: ''

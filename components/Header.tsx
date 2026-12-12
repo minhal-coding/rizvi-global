@@ -3,49 +3,76 @@
 import { SiteLink as Link } from './SiteLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { nav } from '@/content/site';
+import { nav, site } from '@/content/site';
+import { divisions, divisionHref } from '@/content/divisions';
 import { Arrow } from './Arrow';
 import { BrandLogo } from './BrandLogo';
 
-const panels = {
+const panels: Record<
+  'expertise' | 'company',
+  {
+    title: string;
+    body: string;
+    links: { label: string; href: string; detail: string; global?: boolean }[];
+    overview: string;
+    overviewLabel: string;
+    global?: boolean;
+  }
+> = {
   expertise: {
-    title: 'Specialist expertise. Connected delivery.',
-    body: 'Explore the expertise, industries and practical technology behind your next project.',
-    links: [
-      {
-        label: 'Construction consulting',
-        href: '/services/construction',
-        detail: 'Takeoffs, cost estimation and bid support',
-      },
-      {
-        label: 'Healthcare consulting',
-        href: '/services/healthcare',
-        detail: 'Clinic management · In development',
-      },
-      {
-        label: 'Technology & IT',
-        href: '/services/technology',
-        detail: 'Software, digital growth, data and managed IT',
-      },
-      {
-        label: 'Industries',
-        href: '/industries',
-        detail: 'Support shaped around your organization',
-      },
-    ],
-    overview: '/services',
-    overviewLabel: 'Explore all services',
+    title: site.isParent ? 'Specialist focus. Shared ambition.' : 'Expertise for your next step.',
+    body: site.isParent
+      ? 'Visit our own division websites to explore their specialist services.'
+      : 'Explore the division’s services and engagement information.',
+    links: site.isParent
+      ? divisions.map((division) => ({
+          label: division.title,
+          href: divisionHref(division.id),
+          detail: division.body,
+          global: true,
+        }))
+      : [
+          {
+            label: site.edition === 'healthcare' ? 'Planned services' : 'Services',
+            href: '/services',
+            detail: 'Explore our specialist capabilities',
+          },
+          {
+            label: site.edition === 'healthcare' ? 'Development roadmap' : 'Our approach',
+            href: '/approach',
+            detail:
+              site.edition === 'healthcare'
+                ? 'A considered path to launch'
+                : 'Scope, delivery and handover',
+          },
+          {
+            label: 'Contact the division',
+            href: '/contact',
+            detail: 'Start a business conversation',
+          },
+        ],
+    overview: site.isParent ? '/divisions' : '/services',
+    overviewLabel: site.isParent ? 'Explore our divisions' : 'Explore services',
   },
   company: {
     title: 'Different disciplines. Shared direction.',
-    body: 'Get to know our vision, leadership and approach to accountable specialist consulting.',
+    body: 'Get to know the people, purpose and goals of Rizvi Global Consulting.',
     links: [
-      { label: 'About Rizvi Global', href: '/about', detail: 'Our purpose and operating model' },
-      { label: 'Leadership', href: '/leadership', detail: 'The team behind the vision' },
-      { label: 'Our approach', href: '/approach', detail: 'From scope to a clear deliverable' },
-    ],
-    overview: '/about',
-    overviewLabel: 'Discover Rizvi Global',
+      {
+        label: 'About the company',
+        href: '/about',
+        detail: 'The parent company and our shared vision',
+      },
+      { label: 'Our team', href: '/leadership', detail: 'The people behind the vision' },
+      { label: 'Purpose & goals', href: '/purpose', detail: 'What we are building together' },
+    ].map((item) =>
+      site.isParent
+        ? item
+        : { ...item, href: `${site.parentHref.replace(/\/$/, '')}${item.href}/`, global: true },
+    ),
+    overview: site.isParent ? '/about' : site.parentHref,
+    global: !site.isParent,
+    overviewLabel: 'Discover the company',
   },
 };
 type Panel = keyof typeof panels;
@@ -144,7 +171,12 @@ export function Header() {
       }}
     >
       <div className="header-inner">
-        <Link className="brand-home" href="/" aria-label="Rizvi Global home" onClick={close}>
+        <Link
+          className="brand-home"
+          href="/"
+          aria-label={`Rizvi Global Consulting ${site.isParent ? 'home' : `${site.edition} home`}`}
+          onClick={close}
+        >
           <BrandLogo />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation" onPointerLeave={resetHighlight}>
@@ -165,14 +197,25 @@ export function Header() {
                 highlight(event.currentTarget);
               }}
             >
-              {key === 'expertise' ? 'What we do' : 'Who we are'}
+              {key === 'expertise'
+                ? site.isParent
+                  ? 'Our divisions'
+                  : 'Services'
+                : site.isParent
+                  ? 'Our company'
+                  : 'The group'}
               <Chevron />
             </button>
           ))}
-          {[
-            { label: 'Our approach', href: '/approach' },
-            { label: 'Insights', href: '/insights' },
-          ].map((item) => (
+          {(site.isParent
+            ? [{ label: 'Our team', href: '/leadership' }]
+            : [
+                {
+                  label: site.edition === 'healthcare' ? 'Roadmap' : 'Our approach',
+                  href: '/approach',
+                },
+              ]
+          ).map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -190,7 +233,7 @@ export function Header() {
           Contact us
         </Link>
         <Link className="button header-cta shiny-link" href="/contact" onClick={close}>
-          Discuss your project
+          {site.isParent ? 'Get in touch' : 'Discuss your project'}
         </Link>
         <button
           className="menu-toggle"
@@ -210,7 +253,12 @@ export function Header() {
             <div className="mega-intro">
               <h2>{panels[key].title}</h2>
               <p>{panels[key].body}</p>
-              <Link className="text-link" href={panels[key].overview} onClick={close}>
+              <Link
+                className="text-link"
+                href={panels[key].overview}
+                global={panels[key].global}
+                onClick={close}
+              >
                 <span>{panels[key].overviewLabel}</span>
                 <Arrow />
               </Link>
@@ -220,7 +268,7 @@ export function Header() {
               className="mega-links"
             >
               {panels[key].links.map((item) => (
-                <Link href={item.href} key={item.href} onClick={close}>
+                <Link href={item.href} global={item.global} key={item.href} onClick={close}>
                   <div>
                     <span>{item.label}</span>
                     <small>{item.detail}</small>
@@ -262,19 +310,22 @@ export function Header() {
               </Link>
             ))}
             <div className="mobile-service-links">
-              <Link href="/services/construction" onClick={close}>
-                Construction consulting
-              </Link>
-              <Link href="/services/healthcare" onClick={close}>
-                Healthcare · In development
-              </Link>
-              <Link href="/services/technology" onClick={close}>
-                Technology & IT
-              </Link>
+              {site.isParent ? (
+                divisions.map((division) => (
+                  <a href={divisionHref(division.id)} key={division.id} onClick={close}>
+                    {division.title}
+                    {'development' in division ? ' · In development' : ''}
+                  </a>
+                ))
+              ) : (
+                <a href={site.parentHref} onClick={close}>
+                  Parent company
+                </a>
+              )}
             </div>
           </nav>
           <Link className="button shiny-link" href="/contact" onClick={close}>
-            Discuss your project
+            {site.isParent ? 'Get in touch' : 'Discuss your project'}
           </Link>
         </div>
       </dialog>

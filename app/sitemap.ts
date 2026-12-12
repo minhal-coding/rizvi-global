@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { pages } from '@/content/pages';
+import { pages, contactRoutes } from '@/content/pages';
 import { absoluteUrl, site } from '@/content/site';
 export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -9,7 +9,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...Object.keys(pages)
       .filter((x) => !['privacy', 'terms'].includes(x))
       .map((x) => `/${x}`),
-    '/contact',
-    '/request-quote',
+    ...contactRoutes.map((path) => `/${path}`),
   ].map((path) => ({ url: absoluteUrl(path)! }));
 }

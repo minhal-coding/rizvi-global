@@ -11,8 +11,16 @@ export const approvals = {
   sampleDeliverables: true,
 } as const;
 
+const edition = process.env.NEXT_PUBLIC_SITE_EDITION || 'parent';
+if (!['parent', 'construction', 'technology', 'healthcare'].includes(edition))
+  throw new Error('Unknown website edition.');
+
 export const site = {
-  name: 'Rizvi Global',
+  name: 'Rizvi Global Consulting',
+  edition,
+  isParent: edition === 'parent',
+  groupBasePath: process.env.NEXT_PUBLIC_GROUP_BASE_PATH || '',
+  parentHref: process.env.NEXT_PUBLIC_PARENT_URL || '/',
   legalName: null as string | null,
   tagline: 'Global expertise. Integrated solutions.',
   email: null as string | null,
@@ -28,15 +36,26 @@ export const site = {
     approvals.operationalReadiness,
 };
 
-export const nav = [
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Industries', href: '/industries' },
-  { label: 'Our approach', href: '/approach' },
-  { label: 'Leadership', href: '/leadership' },
-  { label: 'Insights', href: '/insights' },
-  { label: 'Contact', href: '/contact' },
-];
+export const nav = site.isParent
+  ? [
+      { label: 'About', href: '/about' },
+      { label: 'Our divisions', href: '/divisions' },
+      { label: 'Purpose & goals', href: '/purpose' },
+      { label: 'Our team', href: '/leadership' },
+      { label: 'Contact', href: '/contact' },
+    ]
+  : [
+      { label: 'Home', href: '/' },
+      { label: site.edition === 'healthcare' ? 'Planned services' : 'Services', href: '/services' },
+      {
+        label: site.edition === 'healthcare' ? 'Development roadmap' : 'Our approach',
+        href: '/approach',
+      },
+      ...(site.edition === 'construction'
+        ? [{ label: 'Request an estimate', href: '/request-quote' }]
+        : []),
+      { label: 'Contact', href: '/contact' },
+    ];
 export function asset(path: string): string {
   return `${site.basePath}${path}`;
 }
@@ -46,7 +65,7 @@ export const shareImages = site.origin
         url: `${new URL(site.origin).origin}${asset('/images/share.webp')}`,
         width: 1200,
         height: 630,
-        alt: 'Conceptual architecture — Rizvi Global',
+        alt: 'Conceptual architecture — Rizvi Global Consulting',
       },
     ]
   : [];

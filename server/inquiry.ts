@@ -112,8 +112,8 @@ export async function handleInquiry(
         reply_to: data.email,
         subject:
           data.kind === 'quote'
-            ? 'Rizvi Global — construction estimate inquiry'
-            : 'Rizvi Global — business inquiry',
+            ? 'Rizvi Global Consulting — construction estimate inquiry'
+            : 'Rizvi Global Consulting — business inquiry',
         text: details,
       }),
       signal: AbortSignal.timeout(10000),

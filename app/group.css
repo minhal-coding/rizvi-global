@@ -1,0 +1,109 @@
+/* All four sites extend the same approved enterprise design system. */
+.parent-principles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.parent-principles + .text-link {
+  margin-top: 28px;
+}
+.division-identity {
+  background: #f4f5f6;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.division-identity > .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 46px;
+}
+.division-identity span {
+  min-width: 0;
+}
+.division-identity a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.division-hero h1 {
+  max-width: 760px;
+}
+.division-hero:after {
+  background: linear-gradient(90deg, #07121ef5 0%, #07121ecf 38%, #07121e55 78%);
+}
+.division-hero .enterprise-hero-media img {
+  object-position: right center;
+}
+.division-section-link {
+  margin-top: 36px;
+}
+.division-status {
+  color: #41516a;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+.division-lead-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.division-lead-grid > img {
+  width: 100%;
+  height: auto;
+}
+.division-lead-grid > div {
+  max-width: 720px;
+}
+.division-lead-grid .section-heading {
+  margin-bottom: 28px;
+}
+.division-care-note {
+  margin-block: 22px;
+  font-size: 15px;
+  color: var(--slate);
+}
+@media (max-width: 800px) {
+  .parent-principles {
+    grid-template-columns: 1fr;
+  }
+  .division-lead-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .division-lead-grid > img {
+    max-width: 280px;
+  }
+}
+@media (max-width: 680px) {
+  .division-identity {
+    font-size: 12px;
+  }
+  .division-identity > .container {
+    gap: 12px;
+  }
+  .division-hero {
+    min-height: min(670px, calc(100svh - 132px - var(--safe-top)));
+  }
+  .division-hero h1 {
+    font-size: clamp(34px, 10.5vw, 48px);
+  }
+  .division-hero .enterprise-hero-copy {
+    padding-block: 45px;
+  }
+  .division-hero .enterprise-hero-copy > p {
+    margin-block: 24px;
+  }
+  .division-lead-grid > img {
+    max-width: 240px;
+  }
+}
+@media (max-width: 680px) and (max-height: 600px) {
+  .division-hero {
+    min-height: 420px;
+  }
+  .division-hero .enterprise-hero-copy {
+    padding-block: 32px;
+  }
+}

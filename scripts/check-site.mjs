@@ -4,24 +4,38 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 
 const root = resolve('out');
-const { basePath } = JSON.parse(readFileSync(join(root, 'build-config.json'), 'utf8'));
-const routes = [
-  '',
-  'about',
-  'services',
-  'services/construction',
-  'services/healthcare',
-  'services/technology',
-  'industries',
-  'approach',
-  'leadership',
-  'insights',
-  'contact',
-  'request-quote',
-  'privacy',
-  'terms',
-];
+const { basePath, routes, sites } = JSON.parse(
+  readFileSync(join(root, 'build-config.json'), 'utf8'),
+);
 const titles = new Set();
+if (sites?.length === 4) {
+  assert.deepEqual(
+    sites.map((site) => site.edition),
+    ['parent', 'construction', 'technology', 'healthcare'],
+  );
+  const required = [
+    '',
+    'about',
+    'divisions',
+    'purpose',
+    'leadership',
+    'contact',
+    'privacy',
+    'terms',
+    ...['construction', 'technology', 'healthcare'].flatMap((edition) => [
+      edition,
+      ...['services', 'approach', 'contact', 'privacy', 'terms'].map(
+        (route) => `${edition}/${route}`,
+      ),
+    ]),
+    'construction/request-quote',
+  ];
+  assert.deepEqual(
+    [...routes].sort(),
+    required.sort(),
+    'All required parent and division routes are present',
+  );
+}
 let links = 0;
 for (const route of routes) {
   const path = join(root, route, 'index.html');
@@ -52,6 +66,10 @@ for (const route of routes) {
   titles.add(title);
   assert.ok(html.includes('name="description"'), `Missing description: ${route}`);
   assert.ok(html.includes('noindex'), `Preview should be noindexed: ${route}`);
+  assert.ok(
+    !/href="https?:\/\/(?:www\.)?(?:yamestimation|yammtech)\.com/i.test(html),
+    `Reference company must not be a visitor destination: ${route}`,
+  );
   for (const match of html.matchAll(
     /<(?:a|link|script|img)\b[^>]*?(?:href|src)="([^"#]+)"[^>]*>/g,
   )) {
@@ -73,6 +91,21 @@ for (const route of routes) {
 assert.ok(existsSync(join(root, '404.html')));
 assert.ok(existsSync(join(root, '.nojekyll')));
 assert.ok(readFileSync(join(root, 'robots.txt'), 'utf8').includes('Disallow: /'));
+for (const site of sites || []) {
+  const html = readFileSync(join(root, site.prefix, 'index.html'), 'utf8');
+  assert.ok(html.includes('Rizvi Global Consulting'), `Full company name: ${site.edition}`);
+  assert.ok(!html.includes('Rizvi Global Consulting Consulting'));
+  if (site.edition === 'parent' && sites.length === 4) {
+    assert.ok(!html.includes('Discover, scope, execute'));
+    assert.ok(!html.includes('construction-pricing'));
+    for (const division of ['construction', 'technology', 'healthcare'])
+      assert.ok(
+        html.includes(`href="${basePath}/${division}/"`),
+        `Own division destination: ${division}`,
+      );
+  }
+  if (site.edition === 'healthcare') assert.ok(html.includes('In development'));
+}
 const files = readdirSync(root, { recursive: true }).map(String);
 assert.ok(
   !files.some((file) => /\.(pdf|docx|env)$/i.test(file)),

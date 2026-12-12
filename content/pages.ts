@@ -4,13 +4,15 @@ import {
   healthcareTechnologyAreas,
 } from './healthcare';
 import { technologySections } from './technology';
+import { site } from './site';
+import { divisionHref } from './divisions';
 
 export type EditorialSection = {
   label?: string;
   title: string;
   body?: string;
   items?: { title: string; body: string }[];
-  link?: { label: string; href: string };
+  link?: { label: string; href: string; global?: boolean };
 };
 export type PageContent = {
   title: string;
@@ -25,64 +27,11 @@ export type PageContent = {
     | 'technology'
     | 'approach'
     | 'leadership'
-    | 'insights'
     | 'legal';
   sections: EditorialSection[];
 };
-export const pages: Record<string, PageContent> = {
-  about: {
-    kind: 'about',
-    title: 'Specialist expertise. Shared accountability.',
-    description: 'The vision, values and remote-first delivery model behind Rizvi Global.',
-    label: 'About Rizvi Global',
-    intro:
-      'We are developing a multidisciplinary consulting firm that connects U.S.-focused client relationships with international specialist capabilities.',
-    sections: [
-      {
-        label: 'Our purpose',
-        title: 'Make complex work clearer.',
-        body: 'Our mission is to help organizations access specialist expertise through accountable delivery. Our services connect construction consulting with software, digital growth, data and managed IT. Clinic management and healthcare operations are in development under Dr. Mahin Tahir.',
-      },
-      {
-        title: 'Connected expertise, wherever the work happens.',
-        body: 'Our remote-first model brings client coordination and international specialists together around an agreed scope. The engagement defines responsibilities, communication, deliverables and review. Delivery resources may include independent specialists; arrangements and locations are discussed where relevant to the project.',
-      },
-      {
-        label: 'Our values',
-        title: 'A considered way to work.',
-        items: [
-          {
-            title: 'Accountability',
-            body: 'Clear ownership of scope, communication and follow-through.',
-          },
-          {
-            title: 'Integrity',
-            body: 'Accurate claims and transparent assumptions, limits and responsibilities.',
-          },
-          { title: 'Quality', body: 'Structured review suited to the work and its intended use.' },
-          {
-            title: 'Continuous improvement',
-            body: 'Feedback that informs the next project and the next process.',
-          },
-          {
-            title: 'Responsible innovation',
-            body: 'Technology with human oversight, validation and attention to data privacy.',
-          },
-        ],
-      },
-    ],
-  },
-  services: {
-    title: 'Specialist knowledge. A connected perspective.',
-    description:
-      'Explore construction consulting, technology and IT services, and clinic management in development at Rizvi Global.',
-    label: 'Our services',
-    kind: 'services',
-    intro:
-      'Start with the expertise your project needs. Connect it through clear coordination, agreed deliverables and a practical approach to technology.',
-    sections: [],
-  },
-  'services/construction': {
+const catalog: Record<string, PageContent> = {
+  construction: {
     title: 'Clarity before construction begins.',
     description:
       'Quantity takeoffs, construction cost estimation and bid preparation support for contractors and builders.',
@@ -102,10 +51,10 @@ export const pages: Record<string, PageContent> = {
       },
     ],
   },
-  'services/healthcare': {
+  healthcare: {
     title: 'Clinic management. Connected from front desk to follow-up.',
     description:
-      'Clinic management, virtual staff, billing support and care program operations in development at Rizvi Global, led by Dr. Mahin Tahir.',
+      'Clinic management, virtual staff, billing support and care program operations in development at Rizvi Global Consulting, led by Dr. Mahin Tahir.',
     label: 'Healthcare consulting · In development',
     kind: 'healthcare',
     intro:
@@ -132,7 +81,7 @@ export const pages: Record<string, PageContent> = {
       {
         label: 'Healthcare technology',
         title: 'Systems that support the practice.',
-        body: 'Mahin will coordinate clinical workflow requirements with Rizvi Global’s technology and IT team.',
+        body: 'Mahin will coordinate clinical workflow requirements with Rizvi Global Consulting’s technology and IT team.',
         items: healthcareTechnologyAreas,
         link: { label: 'Explore technology & IT', href: '/services/technology' },
       },
@@ -143,59 +92,20 @@ export const pages: Record<string, PageContent> = {
       },
     ],
   },
-  'services/technology': {
+  technology: {
     title: 'Build. Connect. Grow. Keep moving.',
     description:
-      'Digital marketing and SEO, software and web development, e-commerce, data and business intelligence, and managed IT services from Rizvi Global.',
+      'Digital marketing and SEO, software and web development, e-commerce, data and business intelligence, and managed IT services from Rizvi Global Consulting.',
     label: 'Technology & IT',
     kind: 'technology',
     intro:
       'Software, digital marketing, e-commerce, data and managed IT under one coordinated delivery model. Start with the service you need, then connect the work around it.',
     sections: technologySections,
   },
-  industries: {
-    title: 'Built around the work you do.',
-    description:
-      'Construction, digital businesses, enterprise teams and healthcare practices: specialist support around the work you do.',
-    label: 'Who we serve',
-    intro:
-      'Different organizations face different decisions. We begin with your context and define the specialist support around it.',
-    sections: [
-      {
-        title: 'Construction & the built environment',
-        items: [
-          {
-            title: 'General contractors',
-            body: 'Scope review, organized quantities and estimate information for bid preparation.',
-          },
-          {
-            title: 'Builders & developers',
-            body: 'Structured information to help evaluate residential and commercial project requirements.',
-          },
-          {
-            title: 'Specialty contractors',
-            body: 'Takeoffs and estimating support aligned to a confirmed trade scope and specialist availability.',
-          },
-        ],
-        link: { label: 'Explore construction consulting', href: '/services/construction' },
-      },
-      {
-        label: 'In development',
-        title: 'Clinics, healthcare groups & care organizations',
-        body: 'Planned clinic management support for physician practices, multi-location groups and healthcare organizations: virtual staff, patient access, documentation, billing coordination and care program operations under Dr. Mahin Tahir.',
-        link: { label: 'Explore healthcare consulting', href: '/services/healthcare' },
-      },
-      {
-        title: 'Digital businesses, retailers & enterprise teams',
-        body: 'Web and mobile applications, digital marketing, Shopify and e-commerce, analytics, cloud infrastructure and managed IT for organizations building and running their digital operations.',
-        link: { label: 'Explore technology & IT', href: '/services/technology' },
-      },
-    ],
-  },
   approach: {
     title: 'From first conversation to a clear deliverable.',
     description:
-      'Discover, scope, execute, review, deliver and improve: the Rizvi Global engagement approach.',
+      'Discover, scope, execute, review, deliver and improve: the Rizvi Global Consulting engagement approach.',
     label: 'Our approach',
     kind: 'approach',
     intro:
@@ -218,26 +128,16 @@ export const pages: Record<string, PageContent> = {
   leadership: {
     title: 'Different disciplines. Shared direction.',
     description:
-      'Meet Rizvi Global’s leadership and consulting team, including proposed roles in strategy, Middle Eastern market development, healthcare consulting, finance and operations.',
+      'Meet Rizvi Global Consulting’s leadership and consulting team, including proposed roles in strategy, Middle Eastern market development, healthcare consulting, finance and operations.',
     label: 'Our leadership',
     kind: 'leadership',
     intro:
       'Technology, healthcare insight, strategy and market development come together around a shared vision for accountable specialist consulting.',
     sections: [],
   },
-  insights: {
-    title: 'Useful perspectives. Carefully considered.',
-    description:
-      'The Rizvi Global resource hub for construction, healthcare and technology perspectives.',
-    label: 'Insights',
-    kind: 'insights',
-    intro:
-      'A place for practical resources on specialist consulting, project delivery and technology.',
-    sections: [],
-  },
   privacy: {
     title: 'Privacy notice',
-    description: 'Draft privacy notice for the Rizvi Global website.',
+    description: 'Draft privacy notice for the Rizvi Global Consulting website.',
     label: 'Draft · For review',
     kind: 'legal',
     intro:
@@ -263,7 +163,7 @@ export const pages: Record<string, PageContent> = {
   },
   terms: {
     title: 'Website terms',
-    description: 'Draft terms for using the Rizvi Global informational website.',
+    description: 'Draft terms for using the Rizvi Global Consulting informational website.',
     label: 'Draft · For review',
     kind: 'legal',
     intro:
@@ -288,3 +188,156 @@ export const pages: Record<string, PageContent> = {
     ],
   },
 };
+
+const parentPages: Record<string, PageContent> = {
+  about: {
+    kind: 'about',
+    label: 'About Rizvi Global Consulting',
+    title: 'One company. Connected expertise.',
+    description:
+      'Rizvi Global Consulting is the parent company for construction consulting, technology and IT, and a developing healthcare management division.',
+    intro:
+      'Rizvi Global Consulting brings construction, technology and healthcare management together under one shared vision.',
+    sections: [
+      {
+        title: 'The parent company',
+        body: 'We set the direction, connect our people and develop our consulting divisions. Each division has its own specialist focus and website.',
+      },
+      {
+        title: 'Our ambition',
+        body: 'Build a trusted consulting group that helps organizations make clearer decisions, strengthen operations and grow with purpose.',
+        link: { label: 'Our purpose & goals', href: '/purpose' },
+      },
+    ],
+  },
+  divisions: {
+    kind: 'services',
+    label: 'Our divisions',
+    title: 'Three disciplines. Room to grow.',
+    description:
+      'Explore the construction consulting, technology and IT, and healthcare management divisions of Rizvi Global Consulting.',
+    intro:
+      'Each division has a dedicated website for its services and specialist work. These are the first previews of our future division subdomains.',
+    sections: [],
+  },
+  purpose: {
+    label: 'Purpose & goals',
+    title: 'Expertise with a shared purpose.',
+    description:
+      'The purpose, values and goals guiding Rizvi Global Consulting and its specialist divisions.',
+    intro: 'Our goal is to connect specialist knowledge with meaningful business progress.',
+    sections: [
+      {
+        title: 'Our purpose',
+        body: 'Help organizations move forward with clarity, capable people and responsible use of technology.',
+      },
+      {
+        title: 'What we are building',
+        items: [
+          {
+            title: 'Strong specialist divisions',
+            body: 'Develop focused capabilities in construction, technology and healthcare management.',
+          },
+          {
+            title: 'Lasting relationships',
+            body: 'Earn trust through integrity, clear communication and accountability.',
+          },
+          {
+            title: 'A wider perspective',
+            body: 'Connect international experience with the needs of the markets we serve.',
+          },
+        ],
+      },
+    ],
+  },
+  leadership: {
+    ...catalog.leadership,
+    label: 'Our team',
+    intro: 'Meet the people shaping Rizvi Global Consulting and its specialist divisions.',
+  },
+  privacy: catalog.privacy,
+  terms: catalog.terms,
+};
+
+const divisionServices = catalog[site.edition];
+const divisionApproach: PageContent =
+  site.edition === 'construction'
+    ? catalog.approach
+    : {
+        label: site.edition === 'healthcare' ? 'Development roadmap' : 'Our approach',
+        title:
+          site.edition === 'healthcare'
+            ? 'A considered path to launch.'
+            : 'From a clear brief to a working solution.',
+        description:
+          site.edition === 'healthcare'
+            ? 'The planned development of clinic management and healthcare operations support.'
+            : 'How our technology division scopes, builds, reviews and supports digital work.',
+        intro:
+          site.edition === 'healthcare'
+            ? 'Healthcare management is in development. Business planning conversations help define the needs of future engagements.'
+            : 'Every engagement starts with the business need, then defines the scope, responsibilities and measures of success.',
+        sections:
+          site.edition === 'healthcare'
+            ? [
+                {
+                  title: 'Understand the practice',
+                  body: 'Identify operational priorities, workflow gaps and the support a practice needs, using business information only.',
+                },
+                {
+                  title: 'Establish readiness',
+                  body: 'Define staffing, clinical supervision where applicable, system access, data protection and contractual responsibilities before any service begins.',
+                },
+                {
+                  title: 'Agree the engagement',
+                  body: 'Confirm the scope, reporting and launch arrangements with the practice. No patient information should be submitted through this website.',
+                },
+              ]
+            : [
+                {
+                  title: 'Define & scope',
+                  body: 'Agree the requirements, deliverables, timeline, access needs and acceptance criteria.',
+                },
+                {
+                  title: 'Build & review',
+                  body: 'Develop the solution in reviewable stages, with testing and feedback suited to the project.',
+                },
+                {
+                  title: 'Launch & support',
+                  body: 'Plan the handover, documentation and any ongoing support responsibilities in the project agreement.',
+                },
+              ],
+      };
+
+export const pages: Record<string, PageContent> = site.isParent
+  ? parentPages
+  : {
+      services: {
+        ...divisionServices,
+        sections: divisionServices.sections.map((section) =>
+          section.link?.href === '/leadership'
+            ? {
+                ...section,
+                link: {
+                  ...section.link,
+                  href: `${site.parentHref.replace(/\/$/, '')}/leadership/`,
+                  global: true,
+                },
+              }
+            : section.link?.href === '/services/technology'
+              ? {
+                  ...section,
+                  link: { ...section.link, href: divisionHref('technology'), global: true },
+                }
+              : section,
+        ),
+      },
+      approach: divisionApproach,
+      privacy: catalog.privacy,
+      terms: catalog.terms,
+    };
+
+export const contactRoutes = [
+  'contact',
+  ...(site.edition === 'construction' ? ['request-quote'] : []),
+];

@@ -92,21 +92,6 @@ export function EditorialPage({ page }: { page: PageContent }) {
         )}
         {page.kind === 'approach' && <Process detailed />}
         {page.kind === 'leadership' && <Team detailed />}
-        {page.kind === 'insights' && (
-          <section className="empty-state">
-            <h2>Our resource library is taking shape.</h2>
-            <div>
-              <p>
-                No resources have been published yet. In the meantime, explore our construction
-                services and the way we approach project delivery.
-              </p>
-              <TextLink href="/services/construction">Explore construction consulting</TextLink>
-              <br />
-              <br />
-              <TextLink href="/approach">Our engagement approach</TextLink>
-            </div>
-          </section>
-        )}
         {page.sections.map((section) =>
           cardDivision && section.items ? (
             <section className="editorial-section catalog-section" key={section.title}>
@@ -117,7 +102,11 @@ export function EditorialPage({ page }: { page: PageContent }) {
                 division={cardDivision}
                 featured={section === firstCardSection}
               />
-              {section.link && <TextLink href={section.link.href}>{section.link.label}</TextLink>}
+              {section.link && (
+                <TextLink href={section.link.href} global={section.link.global}>
+                  {section.link.label}
+                </TextLink>
+              )}
             </section>
           ) : (
             <section className="editorial-section" key={section.title}>
@@ -137,7 +126,11 @@ export function EditorialPage({ page }: { page: PageContent }) {
                     ))}
                   </ul>
                 )}
-                {section.link && <TextLink href={section.link.href}>{section.link.label}</TextLink>}
+                {section.link && (
+                  <TextLink href={section.link.href} global={section.link.global}>
+                    {section.link.label}
+                  </TextLink>
+                )}
               </div>
             </section>
           ),
@@ -152,7 +145,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
               <Process detailed />
             </section>
             {approvals.sampleDeliverables && approvedSamples.length > 0 && (
-              <section className="section sample-section">
+              <section className="section sample-section" id="sample-work">
                 <SectionHeading
                   label="From our estimating work"
                   title="See how the detail comes together."

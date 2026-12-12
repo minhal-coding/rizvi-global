@@ -1,11 +1,9 @@
 import Image from 'next/image';
 import { SiteLink as Link } from './SiteLink';
 import { asset } from '@/content/site';
-import { CTA, Process, SectionHeading, Team, TextLink } from './Sections';
-import { GlowFrame } from './motion/GlowFrame';
-import { AmbientHills } from './motion/AmbientHills';
-import { TextScramble } from './motion/TextScramble';
+import { CTA, SectionHeading, Team, TextLink } from './Sections';
 import { DivisionCards } from './DivisionCards';
+
 export function HomePage() {
   return (
     <>
@@ -22,101 +20,34 @@ export function HomePage() {
         </div>
         <div className="container enterprise-hero-copy">
           <h1>
-            Specialized consulting.
+            Three disciplines.
             <br />
-            Connected by technology.
+            One shared vision.
           </h1>
           <p>
-            Construction expertise, healthcare insight and practical technology. Bringing clarity to
-            complex work.
+            Rizvi Global Consulting. The parent company connecting construction, technology and
+            healthcare management.
           </p>
           <div className="button-row">
-            <Link href="/contact" className="button shiny-link">
-              Discuss your project
+            <Link href="/divisions" className="button shiny-link">
+              Explore our divisions
             </Link>
-            <TextLink href="/services">Explore our expertise</TextLink>
+            <TextLink href="/about">Meet the company</TextLink>
           </div>
         </div>
       </section>
       <section className="section container expertise-section">
-        <SectionHeading label="Our expertise" title="The right expertise. A shared direction." />
+        <SectionHeading label="Our divisions" title="Specialist focus. Shared ambition." />
         <DivisionCards />
-      </section>
-      <section className="technology-band">
-        <AmbientHills />
-        <div className="container technology-content">
-          <p className="eyebrow">
-            <TextScramble text="Technology & IT" />
-          </p>
-          <h2>
-            Intelligence in the workflow.
-            <br />
-            People at the center.
-          </h2>
-          <p className="technology-description">
-            Software, digital growth, data and IT services connect the systems you build with the
-            way your business runs.
-          </p>
-          <TextLink href="/services/technology">Explore technology &amp; IT</TextLink>
-          <div className="capability-rail">
-            {[
-              [
-                'Build & connect',
-                'Websites, applications and commerce platforms built around your requirements.',
-              ],
-              [
-                'Reach & measure',
-                'SEO, campaigns and analytics that connect visibility with informed decisions.',
-              ],
-              [
-                'Operate & support',
-                'Cloud, workplace platforms and managed IT with clear support responsibilities.',
-              ],
-            ].map(([title, body]) => (
-              <GlowFrame className="capability" key={title}>
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </GlowFrame>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section container">
-        <SectionHeading label="Who we serve" title="Built around the work you do." />
-        <div className="audience-rows">
-          {[
-            ['General contractors', 'Scope clarity before the bid.'],
-            ['Builders & developers', 'Structured project information.'],
-            ['Specialty contractors', 'Quantities aligned to your trade.'],
-            ['Digital & enterprise teams', 'Software, growth, data and IT operations.'],
-            ['Healthcare organizations', 'Clinic management and care operations in development.'],
-          ].map(([title, body]) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </div>
-          ))}
-        </div>
-        <TextLink href="/industries">Explore industries</TextLink>
       </section>
       <section className="section why-section">
         <div className="container">
-          <SectionHeading
-            label="Why Rizvi Global"
-            title="Clear accountability. From scope to handoff."
-          />
-          <div className="principles">
+          <SectionHeading label="Our purpose" title="Build expertise. Create lasting value." />
+          <div className="principles parent-principles">
             {[
-              [
-                'Specialist perspective',
-                'Construction, estimation and delivery insight in one place.',
-              ],
-              ['Structured delivery', 'A clear, methodical process from scope to handoff.'],
-              [
-                'Accountable coordination',
-                'Aligned communication and follow-through across the work.',
-              ],
-              ['Flexible engagement', 'Support that fits your priorities, timeline and team.'],
+              ['Clear direction', 'A shared vision for our people and divisions.'],
+              ['Trusted relationships', 'Integrity and accountability at the center.'],
+              ['Sustainable growth', 'Specialist capabilities with an international outlook.'],
             ].map(([title, body]) => (
               <article key={title}>
                 <h3>{title}</h3>
@@ -124,15 +55,8 @@ export function HomePage() {
               </article>
             ))}
           </div>
+          <TextLink href="/purpose">Our purpose &amp; goals</TextLink>
         </div>
-      </section>
-      <section className="section container approach-section">
-        <SectionHeading
-          label="Our approach"
-          title="From first conversation to a clear deliverable."
-        />
-        <Process />
-        <TextLink href="/approach">Our engagement approach</TextLink>
       </section>
       <section className="section container leadership-section">
         <SectionHeading label="Our team" title="Different disciplines. Shared direction." />

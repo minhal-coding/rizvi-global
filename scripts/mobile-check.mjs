@@ -20,22 +20,8 @@ let browser;
 let page;
 const failures = [];
 const runtimeErrors = [];
-const routes = [
-  '',
-  'about',
-  'services',
-  'services/construction',
-  'services/healthcare',
-  'services/technology',
-  'industries',
-  'approach',
-  'leadership',
-  'insights',
-  'contact',
-  'request-quote',
-  'privacy',
-  'terms',
-];
+const routes = build.routes;
+const landings = ['', 'construction', 'technology', 'healthcare'];
 const sizes = [
   [320, 568],
   [360, 740],
@@ -138,11 +124,16 @@ try {
       if (route === '' && [375, 390, 440, 844].includes(width)) {
         await page.screenshot({ path: `${output}/home-${width}.png`, scale: 'css' });
       }
-      if (route === '' && height >= 568 && width <= 440) {
+      if (landings.includes(route) && width === 375)
+        await page.screenshot({
+          path: `${output}/${route || 'parent'}-home-375.png`,
+          scale: 'css',
+        });
+      if (landings.includes(route) && height >= 568 && width <= 440) {
         const openingLink = await page.locator('.enterprise-hero .text-link').boundingBox();
         assert.ok(
           openingLink && openingLink.y + openingLink.height <= height,
-          'Opening actions fit the portrait viewport',
+          `Opening actions fit the portrait viewport: ${route || 'parent'} ${width}x${height}`,
         );
       }
       checked++;
@@ -205,7 +196,7 @@ try {
       'Focused field remains reachable in short viewport',
     );
   }
-  await page.goto(`${base}/services/technology/`);
+  await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).tap();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
   assert.equal(await page.locator('#interest').inputValue(), 'Technology & IT');
@@ -213,12 +204,15 @@ try {
   await page.setViewportSize({ width: 375, height: 667 });
   for (const route of [
     '',
-    'services/construction',
-    'services/healthcare',
-    'services/technology',
+    'construction',
+    'technology',
+    'healthcare',
+    'construction/services',
+    'healthcare/services',
+    'technology/services',
     'leadership',
     'contact',
-    'request-quote',
+    'construction/request-quote',
   ]) {
     await page.goto(`${base}/${route}${route ? '/' : ''}`);
     await page.evaluate(() => {
@@ -276,7 +270,7 @@ try {
     };
   });
   motionPage.on('pageerror', (error) => runtimeErrors.push(error.message));
-  await motionPage.goto(`${base}/`);
+  await motionPage.goto(`${base}/technology/`);
   await motionPage.locator('.technology-band').scrollIntoViewIfNeeded();
   await motionPage.waitForFunction(
     () => document.querySelector('.ambient-hills').dataset.inView === 'true',

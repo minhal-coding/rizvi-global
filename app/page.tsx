@@ -1,17 +1,27 @@
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/HomePage';
+import { DivisionHome } from '@/components/DivisionHome';
 import { absoluteUrl, shareImages, site } from '@/content/site';
+import { divisions } from '@/content/divisions';
+
+const division = divisions.find((item) => item.id === site.edition);
+const title = division
+  ? `${division.title} | ${site.name}`
+  : `${site.name} | Three disciplines. One shared vision.`;
 
 export const metadata: Metadata = {
-  title: { absolute: 'Rizvi Global | Specialized Consulting & Technology' },
+  title: { absolute: title },
+  description:
+    division?.introduction ||
+    'The parent company connecting construction, technology and healthcare management. Meet our team, purpose and specialist divisions.',
   alternates: { canonical: site.indexable ? absoluteUrl('/') : undefined },
   openGraph: {
-    title: 'Specialized consulting. Connected by technology.',
-    description: 'Construction expertise, healthcare strategy and technology-enabled workflows.',
+    title,
+    description: division?.introduction || 'Three disciplines. One shared vision.',
     url: absoluteUrl('/'),
     images: shareImages,
   },
 };
 export default function Home() {
-  return <HomePage />;
+  return site.isParent ? <HomePage /> : <DivisionHome />;
 }

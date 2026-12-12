@@ -1,6 +1,6 @@
-# Rizvi Global
+# Rizvi Global Consulting
 
-A responsive, fourteen-page consulting website built with Next.js App Router, React and strict TypeScript. Construction is the primary offering; healthcare remains visibly in development. Public content is editable in typed modules.
+A parent-company website and three independently built division websites, with 27 public routes, built with Next.js App Router, React and strict TypeScript. The parent introduces the company, purpose, goals and team. Detailed services live in the construction, technology and healthcare sites. Healthcare remains visibly in development.
 
 - **Repository:** [minhal-coding/rizvi-global](https://github.com/minhal-coding/rizvi-global)
 - **Development preview:** [GitHub Pages](https://minhal-coding.github.io/rizvi-global/)
@@ -27,8 +27,9 @@ For local configuration, copy `.env.example` to `.env.local` for Next.js develop
 | ---------------------- | ------------------------------------------------------------------------------- |
 | `npm run dev`          | Local Next.js development server                                                |
 | `npm run check`        | ESLint, strict TypeScript and server/validation tests                           |
-| `npm run build`        | Root-path commercial/static export to `out/`                                    |
-| `npm run build:pages`  | Forced `/rizvi-global` preview build; forms off, noindex on                     |
+| `npm run build`        | Build all four websites into `out/` for one commercial host                     |
+| `npm run build:site`   | Export one selected edition for its own domain/subdomain                        |
+| `npm run build:pages`  | Build all four at `/rizvi-global`; forms off, noindex on                        |
 | `npm start`            | Serve the existing export and inquiry API with Node                             |
 | `npm run start:mock`   | Serve the existing export with a clearly labeled local mock adapter             |
 | `npm run test:site`    | Check exported routes, metadata and local asset/navigation links                |
@@ -43,7 +44,7 @@ npx playwright install chromium webkit
 
 Windows checks use the standard installed Edge executable when available. `PLAYWRIGHT_EXECUTABLE_PATH` can select an alternative installed Chromium executable. Linux CI uses the installed Playwright Chromium. Screenshots go to ignored `output/qa/`, or the directory specified by `QA_OUTPUT_DIR`.
 
-The mobile suite uses WebKit with an iPhone device profile and checks all 14 routes at 320, 360, 375, 390, 402, 430 and 440px portrait widths plus 844 × 390px landscape. It checks text rectangles as well as document width, 44px primary touch targets, menu scroll restoration, navigation, short viewports with a focused form field, 200% content text, simulated screen insets, user zoom and lightweight/reduced motion. These are browser-engine tests, not physical-device certification. If WebKit cannot launch on a Windows installation because its native libraries are unavailable, `$env:MOBILE_BROWSER='chromium'` runs the same layout suite in Chromium for local investigation. CI always runs the WebKit version on Linux; no fallback is automatic.
+The mobile suite uses WebKit with an iPhone device profile and checks all 27 routes at 320, 360, 375, 390, 402, 430 and 440px portrait widths plus 844 × 390px landscape. It checks text rectangles as well as document width, 44px primary touch targets, menu scroll restoration, navigation, short viewports with a focused form field, 200% content text, simulated screen insets, user zoom and lightweight/reduced motion. These are browser-engine tests, not physical-device certification. If WebKit cannot launch on a Windows installation because its native libraries are unavailable, `$env:MOBILE_BROWSER='chromium'` runs the same layout suite in Chromium for local investigation. CI always runs the WebKit version on Linux; no fallback is automatic.
 
 `app/mobile.css` owns the Safari safe-area tokens, fluid phone hero, content wrapping, touch targets and landscape adjustments. Keep `viewport-fit=cover` paired with the safe-area padding. User zoom remains enabled. The mobile menu locks and restores the background scroll position, while its own contents scroll independently. Reveals animate only transform/opacity after entering view and never depend on hidden content; touch devices use the light wireframe animation instead of creating a WebGL renderer. Pause and reduced-motion settings remain available.
 
@@ -52,7 +53,7 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 14 rou
 | File                    | Public content or responsibility                                                         |
 | ----------------------- | ---------------------------------------------------------------------------------------- |
 | `content/site.ts`       | Brand, verified contacts, public approval flags, base path and indexing gates            |
-| `content/pages.ts`      | About, service descriptions, industries, approach, insights and legal drafts             |
+| `content/pages.ts`      | Parent content, edition catalogs, approach and legal drafts                              |
 | `content/services.ts`   | Construction scope, trades, pricing guidance, FAQs and samples                           |
 | `content/healthcare.ts` | Planned clinic management, care program operations and healthcare technology scope       |
 | `content/technology.ts` | Digital marketing, software, e-commerce, data, managed IT and enterprise service catalog |
@@ -65,7 +66,7 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 14 rou
 | `api/inquiry.ts`        | Commercial Vercel Function adapter                                                       |
 | `server/index.ts`       | Portable static host plus the same inquiry handler                                       |
 
-Routes: `/`, `/about/`, `/services/`, `/services/construction/`, `/services/healthcare/`, `/services/technology/`, `/industries/`, `/approach/`, `/leadership/`, `/insights/`, `/contact/`, `/request-quote/`, `/privacy/`, `/terms/`.
+Parent routes: `/`, `/about/`, `/divisions/`, `/purpose/`, `/leadership/`, `/contact/`, `/privacy/`, `/terms/`. Each division has its own homepage, `/services/`, `/approach/`, `/contact/`, `/privacy/` and `/terms/`. Construction also has `/request-quote/`. Every route receives the corresponding edition's base path.
 
 The construction content, pricing guidance and six public sample images reuse the existing company website with the owner’s explicit authorization. See [ASSETS.md](ASSETS.md). Sample titles describe the visible takeoff rather than infer project outcomes. Contact details stay hidden while unset. No client results, testimonials, accuracy percentage or rating claims are introduced.
 
@@ -79,15 +80,51 @@ The owner-selected navy-and-gold RGC emblem supplies the public brand. `componen
 
 ## GitHub Actions and Pages
 
-[`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on pushes to `main`, pull requests and manual dispatches. Its two jobs in a matrix verify the Pages and commercial builds separately. Both run lint, types, unit tests, production build, exported-link checks and browser/accessibility checks. Only a successful `main` run can upload and deploy the **Pages** artifact. Pull requests do not publish. Deployment waits for both targets to pass. The job has read-only source permissions; only deployment receives Pages/OIDC write permissions.
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs on pushes to `main`, pull requests and manual dispatches. Its matrix verifies Pages and commercial aggregate builds separately, each containing all four sites. Both run lint, types, unit tests, production build, exported-link checks and browser/accessibility checks. Only a successful `main` run can upload and deploy the **Pages** artifact. Pull requests do not publish. Deployment waits for both targets to pass. The job has read-only source permissions; only deployment receives Pages/OIDC write permissions.
 
 Repository Settings → Pages → **Source: GitHub Actions** is required. Pages must be enabled before the first deployment. The exported `.nojekyll` preserves Next.js assets under `_next/`; `trailingSlash` creates a real directory/index file for each route, so direct loads and refreshes work without SPA rewrites.
 
 Both hosting targets also run the WebKit mobile suite before deployment. Install dependencies for both engines with `npx playwright install --with-deps chromium webkit` on a supported Linux CI host.
 
-The build script forces the correct base path, preview origin, noindex setting and disabled inquiry endpoint, even if a shell has commercial variables set. Use `next/link` for page links and `asset()` for public asset URLs. Never manually prefix `next/link` URLs. `out/404.html` also contains the repository-prefixed asset paths.
+A separate four-edition matrix verifies independent root exports for future subdomain hosting. It uses reserved example addresses for cross-site links and does not contact or configure a domain. Deployment waits for this matrix as well as both aggregate targets.
+
+The build script forces the correct base path, preview origin, noindex setting and disabled inquiry endpoint, even if a shell has commercial variables set. Use `SiteLink` for edition navigation, `asset()` for media, and native anchors with `divisionHref()` or `site.parentHref` to move between independently built editions. Never manually prefix `next/link` URLs. `out/404.html` also contains the repository-prefixed asset paths.
 
 For a different repository name, change the Pages base path/origin in `scripts/build-pages.mjs` and update repository/preview links. Rebuild after any base-path change.
+
+## Four websites and future subdomains
+
+The supplied reference websites inform service content only. Visitor navigation never points to YAM Estimation or YammTech. All four previews belong to this project:
+
+| Website        | GitHub Pages preview                                                                  | Commercial aggregate path |
+| -------------- | ------------------------------------------------------------------------------------- | ------------------------- |
+| Parent company | [Rizvi Global Consulting](https://minhal-coding.github.io/rizvi-global/)              | /                         |
+| Construction   | [Construction consulting](https://minhal-coding.github.io/rizvi-global/construction/) | /construction/            |
+| Technology     | [Technology & IT](https://minhal-coding.github.io/rizvi-global/technology/)           | /technology/              |
+| Healthcare     | [Healthcare management](https://minhal-coding.github.io/rizvi-global/healthcare/)     | /healthcare/              |
+
+These are previews for future owned subdomains; no domain or DNS record has been purchased or activated. Each division has its own landing page, navigation, service catalog and inquiry flow. Construction includes authorized estimating samples. Technology and healthcare do not invent completed projects; add verified case studies when available.
+
+`scripts/build-sites.mjs` builds each edition separately with its compile-time base path and CSP, then assembles the exports under one host. `out/build-config.json` records all edition roots and routes for QA. `.site-build/` is a temporary ignored directory removed after the build. Do not run concurrent Next.js development/build processes in this checkout.
+
+For separate subdomains later, create four static-host projects from this repository. Set each project's build command to `npm run build:site` and output directory to `out`. Configure these public build variables:
+
+| Variable                     | Purpose                                                    |
+| ---------------------------- | ---------------------------------------------------------- |
+| NEXT_PUBLIC_SITE_EDITION     | parent, construction, technology or healthcare             |
+| NEXT_PUBLIC_BASE_PATH        | Empty for a root-domain/subdomain deployment               |
+| NEXT_PUBLIC_SITE_URL         | That project's exact HTTPS origin                          |
+| NEXT_PUBLIC_PARENT_URL       | Full HTTPS parent-company URL, with trailing slash         |
+| NEXT_PUBLIC_CONSTRUCTION_URL | Full HTTPS construction subdomain URL                      |
+| NEXT_PUBLIC_TECHNOLOGY_URL   | Full HTTPS technology subdomain URL                        |
+| NEXT_PUBLIC_HEALTHCARE_URL   | Full HTTPS healthcare subdomain URL                        |
+| NEXT_PUBLIC_GROUP_BASE_PATH  | Empty for separate subdomains; used for aggregate previews |
+
+Configure all division destinations on **every** project, including the parent, then rebuild. Each project exports its own root routes and assets. For Vercel, override the project's build command to `npm run build:site`; the repository's default `vercel.json` builds the aggregate. Connect approved DNS records and HTTPS certificates through the chosen host. Actual addresses are undecided; no CNAME file is committed.
+
+The Node server can serve either an aggregate or a single edition. Inquiry endpoints stay same-origin. For separate subdomains, deploy the API adapter on each host with its authorized origin and private server settings. Leave delivery disabled until the business inbox is ready.
+
+To develop a division, set `NEXT_PUBLIC_SITE_EDITION` before `npm run dev`; for example, `$env:NEXT_PUBLIC_SITE_EDITION='construction'` in PowerShell. Set it to `parent` for the corporate site. Development renders one edition at a time. `npm run build` followed by `npm start` serves all four interconnected previews. `npm run build:site` exports just the selected edition. Aggregate QA commands check all four together.
 
 ## Inquiry and quotation forms
 
@@ -173,7 +210,7 @@ Do not commit `.env*`, keys, credentials, private founder details, planning docu
 
 The site uses self-hosted Geist, semantic headings, visible focus, native disclosures, a modal mobile menu with native focus trapping/Escape handling, error announcements, appropriately sized controls and reduced-motion support. The palette and editorial layouts follow coordinated design references; the architectural hero is conceptual, not a client project. See [docs/design.md](docs/design.md) for the implementation and fidelity record.
 
-The enterprise redesign uses open photographic service sections, broad desktop navigation and restrained adaptations of the owner-supplied React effects. Motion components are isolated in `components/motion/`. The technology terrain loads Three.js only when needed, uses a static fallback, suppresses rendering when offscreen or hidden, caps pixel ratio/render frequency and disposes GPU resources on unmount. Visitors can pause background motion. Reduced-motion preferences disable the animated terrain and decorative transitions. No third-party scene, animation CDN or analytics requests are required.
+The sites extend the existing enterprise design and owner-supplied React effects. The parent contains concise division introductions, purpose and team sections; detailed services, process, pricing and samples live in the divisions. The animated terrain lives in the technology edition. Motion components are isolated in `components/motion/`. The technology terrain loads Three.js only when needed, uses a static fallback, suppresses rendering when offscreen or hidden, caps pixel ratio/render frequency and disposes GPU resources on unmount. Visitors can pause background motion. Reduced-motion preferences disable the animated terrain and decorative transitions. No third-party scene, animation CDN or analytics requests are required.
 
 Automated accessibility checks are evidence of tested rules, not a certification. Verify actual assistive-technology behavior and review final business/legal copy before launch. No performance score or compliance certification is claimed.
 
