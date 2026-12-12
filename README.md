@@ -1,6 +1,6 @@
 # Rizvi Global Consulting
 
-A parent-company website and three independently built division websites, with 27 public routes, built with Next.js App Router, React and strict TypeScript. The parent introduces the company, purpose, goals and team. Detailed services live in the construction, technology and healthcare sites. Healthcare remains visibly in development.
+A parent-company website and three independently built division websites, with 39 public routes, built with Next.js App Router, React and strict TypeScript. The parent introduces the company, purpose, goals and team. Detailed services live in the construction, technology and healthcare sites. Healthcare remains visibly in development.
 
 - **Repository:** [minhal-coding/rizvi-global](https://github.com/minhal-coding/rizvi-global)
 - **Development preview:** [GitHub Pages](https://minhal-coding.github.io/rizvi-global/)
@@ -44,7 +44,7 @@ npx playwright install chromium webkit
 
 Windows checks use the standard installed Edge executable when available. `PLAYWRIGHT_EXECUTABLE_PATH` can select an alternative installed Chromium executable. Linux CI uses the installed Playwright Chromium. Screenshots go to ignored `output/qa/`, or the directory specified by `QA_OUTPUT_DIR`.
 
-The mobile suite uses WebKit with an iPhone device profile and checks all 27 routes at 320, 360, 375, 390, 402, 430 and 440px portrait widths plus 844 × 390px landscape. It checks text rectangles as well as document width, 44px primary touch targets, menu scroll restoration, navigation, short viewports with a focused form field, 200% content text, simulated screen insets, user zoom and lightweight/reduced motion. These are browser-engine tests, not physical-device certification. If WebKit cannot launch on a Windows installation because its native libraries are unavailable, `$env:MOBILE_BROWSER='chromium'` runs the same layout suite in Chromium for local investigation. CI always runs the WebKit version on Linux; no fallback is automatic.
+The mobile suite uses WebKit with an iPhone device profile and checks all 39 routes at 320, 360, 375, 390, 402, 430 and 440px portrait widths plus 844 × 390px landscape. It checks text rectangles as well as document width, 44px primary touch targets, menu scroll restoration, navigation, short viewports with a focused form field, 200% content text, simulated screen insets, user zoom and lightweight/reduced motion. These are browser-engine tests, not physical-device certification. If WebKit cannot launch on a Windows installation because its native libraries are unavailable, `$env:MOBILE_BROWSER='chromium'` runs the same layout suite in Chromium for local investigation. CI always runs the WebKit version on Linux; no fallback is automatic.
 
 `app/mobile.css` owns the Safari safe-area tokens, fluid phone hero, content wrapping, touch targets and landscape adjustments. Keep `viewport-fit=cover` paired with the safe-area padding. User zoom remains enabled. The mobile menu locks and restores the background scroll position, while its own contents scroll independently. Reveals animate only transform/opacity after entering view and never depend on hidden content; touch devices use the light wireframe animation instead of creating a WebGL renderer. Pause and reduced-motion settings remain available.
 
@@ -57,7 +57,7 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 27 rou
 | `content/services.ts`   | Construction scope, trades, pricing guidance, FAQs and samples                           |
 | `content/healthcare.ts` | Planned clinic management, care program operations and healthcare technology scope       |
 | `content/technology.ts` | Digital marketing, software, e-commerce, data, managed IT and enterprise service catalog |
-| `content/leadership.ts` | Public professional biographies and initials                                             |
+| `content/leadership.ts` | Centralized professional profiles, portraits, departments and confirmed locations        |
 | `lib/validation.ts`     | Shared form schema and allowed selections                                                |
 | `components/`           | Shared navigation, page layouts, sections and form UI                                    |
 | `app/`                  | Static routes, metadata, sitemap, robots and branded 404                                 |
@@ -66,7 +66,7 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 27 rou
 | `api/inquiry.ts`        | Commercial Vercel Function adapter                                                       |
 | `server/index.ts`       | Portable static host plus the same inquiry handler                                       |
 
-Parent routes: `/`, `/about/`, `/divisions/`, `/purpose/`, `/leadership/`, `/contact/`, `/privacy/`, `/terms/`. Each division has its own homepage, `/services/`, `/approach/`, `/contact/`, `/privacy/` and `/terms/`. Construction also has `/request-quote/`. Every route receives the corresponding edition's base path.
+Parent routes: `/`, `/about/`, `/divisions/`, `/purpose/`, `/leadership/`, `/contact/`, `/privacy/`, `/terms/`. Each division has its own homepage, `/services/`, `/approach/`, `/contact/`, `/privacy/` and `/terms/`. Construction also has `/request-quote/`. Parent profiles also export `/leadership/{slug}/index.html`, supporting direct links, sharing, refresh and browser navigation on GitHub Pages. Every route receives the corresponding edition's base path.
 
 The construction content, pricing guidance and six public sample images reuse the existing company website with the owner’s explicit authorization. See [ASSETS.md](ASSETS.md). Sample titles describe the visible takeoff rather than infer project outcomes. Contact details stay hidden while unset. No client results, testimonials, accuracy percentage or rating claims are introduced.
 
@@ -76,7 +76,7 @@ RGC Technology and IT reproduces the scope of the owner’s YammTech service cat
 
 The owner-selected navy-and-gold RGC emblem supplies the public brand. `components/BrandLogo.tsx` shares a compact globe mark and readable company-name lockup across the header, mobile navigation and footer. The complete supplied artwork appears on `/about/`. Base-aware browser and Apple icons live with the optimized brand images in `public/images/brand/`. The public-brand flag is enabled following that selection; the remaining indexing and launch gates still apply. Source details and the compact-mark extraction prompt are in [docs/brand.md](docs/brand.md).
 
-`content/leadership.ts` separates the leadership group from consulting associates. Profiles use the owner-supplied portraits and condensed biographies: one short paragraph and one focus line per person. Names, titles, locations and proposed status stay visible. Hussain's education remains final-year MBBS student and Kazim's remains current BBA studies; the healthcare division retains its existing developing status.
+`content/leadership.ts` supplies the responsive team directory, twelve dedicated static profile pages and global talent network. Cards show identity and location; detailed pages contain capability-focused biographies, expertise, documented projects and responsibilities. Proposed appointments remain labeled, academic timelines are omitted and unfinished degrees are never presented as completed. Department/country filters and network statistics derive from the same data. The Philippines is planned expansion only. See [the directory maintenance guide](docs/team-directory.md) and [map licensing](THIRD-PARTY-NOTICES.md).
 
 ## GitHub Actions and Pages
 

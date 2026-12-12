@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { teamMembers } from '../content/leadership.ts';
 
 const root = resolve('out');
 const { basePath, routes, sites } = JSON.parse(
@@ -19,6 +20,7 @@ if (sites?.length === 4) {
     'divisions',
     'purpose',
     'leadership',
+    ...teamMembers.map((person) => `leadership/${person.slug}`),
     'contact',
     'privacy',
     'terms',

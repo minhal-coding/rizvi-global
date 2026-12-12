@@ -127,10 +127,10 @@ const catalog: Record<string, PageContent> = {
     ],
   },
   leadership: {
-    title: 'Different disciplines. Shared direction.',
+    title: 'Our Team',
     description:
       'Meet Rizvi Global Consulting’s leadership and consulting team, including proposed roles in strategy, Middle Eastern market development, healthcare consulting, finance and operations.',
-    label: 'Our leadership',
+    label: 'Our team',
     kind: 'leadership',
     intro:
       'Technology, healthcare insight, strategy and market development come together around a shared vision for accountable specialist consulting.',
@@ -254,7 +254,7 @@ const parentPages: Record<string, PageContent> = {
   leadership: {
     ...catalog.leadership,
     label: 'Our team',
-    intro: 'Meet the people shaping Rizvi Global Consulting and its specialist divisions.',
+    intro: 'Meet the people behind our consulting and technology capabilities.',
   },
   privacy: catalog.privacy,
   terms: catalog.terms,

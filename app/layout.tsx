@@ -10,6 +10,7 @@ import './leadership.css';
 import './brand.css';
 import './mobile.css';
 import './group.css';
+import './team-network.css';
 
 export const viewport: Viewport = {
   width: 'device-width',

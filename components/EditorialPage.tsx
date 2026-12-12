@@ -10,7 +10,10 @@ import {
 } from '@/content/services';
 import { approvals, asset } from '@/content/site';
 import { Arrow } from './Arrow';
-import { CTA, Process, SectionHeading, Team, TextLink } from './Sections';
+import { CTA, Process, SectionHeading, TextLink } from './Sections';
+import { TeamDirectory } from './TeamDirectory';
+import { GlobalNetwork } from './GlobalNetwork';
+import { InternationalCollaboration } from './InternationalCollaboration';
 import { ServiceCards } from './ServiceCards';
 import { DivisionCards } from './DivisionCards';
 
@@ -91,7 +94,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
           </>
         )}
         {page.kind === 'approach' && <Process detailed />}
-        {page.kind === 'leadership' && <Team detailed />}
+        {page.kind === 'leadership' && <TeamDirectory />}
         {page.sections.map((section) =>
           cardDivision && section.items ? (
             <section className="editorial-section catalog-section" key={section.title}>
@@ -207,6 +210,12 @@ export function EditorialPage({ page }: { page: PageContent }) {
           </>
         )}
       </div>
+      {page.kind === 'leadership' && (
+        <>
+          <GlobalNetwork />
+          <InternationalCollaboration />
+        </>
+      )}
       {!legal && <CTA />}
     </>
   );

@@ -3,6 +3,8 @@ import { SiteLink as Link } from './SiteLink';
 import { asset } from '@/content/site';
 import { CTA, SectionHeading, Team, TextLink } from './Sections';
 import { DivisionCards } from './DivisionCards';
+import { GlobalNetwork } from './GlobalNetwork';
+import { InternationalCollaboration } from './InternationalCollaboration';
 
 export function HomePage() {
   return (
@@ -63,6 +65,8 @@ export function HomePage() {
         <Team />
         <TextLink href="/leadership">Meet the team</TextLink>
       </section>
+      <GlobalNetwork />
+      <InternationalCollaboration />
       <CTA />
     </>
   );

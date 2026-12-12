@@ -1,8 +1,8 @@
 import { SiteLink as Link } from './SiteLink';
-import Image from 'next/image';
-import { approvals, asset, site } from '@/content/site';
+import { site } from '@/content/site';
 import { Arrow } from './Arrow';
-import { consultingTeam, leadership, type TeamMember } from '@/content/leadership';
+import { leadership } from '@/content/leadership';
+import { TeamCard } from './TeamCard';
 import { processSteps } from '@/content/services';
 import { Reveal } from './motion/Reveal';
 
@@ -45,90 +45,13 @@ export function Process({ detailed = false }: { detailed?: boolean }) {
     </ol>
   );
 }
-function TeamPerson({
-  person,
-  detailed,
-  associate = false,
-}: {
-  person: TeamMember;
-  detailed: boolean;
-  associate?: boolean;
-}) {
-  const Name = associate && !detailed ? 'h4' : 'h3';
+export function Team() {
   return (
-    <article className={associate && !detailed ? 'team-consulting-card' : undefined}>
-      {approvals.photos ? (
-        <div className="team-portrait">
-          <Image
-            src={asset(person.photo)}
-            alt={person.name}
-            width={720}
-            height={892}
-            loading="lazy"
-            sizes={
-              detailed
-                ? '(max-width: 680px) 90vw, 280px'
-                : associate
-                  ? '110px'
-                  : '(max-width: 800px) 110px, (max-width: 1100px) 50vw, 25vw'
-            }
-          />
-        </div>
-      ) : (
-        <span className="initials" aria-hidden="true">
-          {person.initials}
-        </span>
-      )}
-      <div className="leader-details">
-        <Name className="leader-name">{person.name}</Name>
-        <p className="team-role">{person.role}</p>
-        {person.status && <span className="leader-status">{person.status}</span>}
-        {person.location && <p className="leader-location">{person.location}</p>}
-        {detailed && (
-          <>
-            <p>{person.bio}</p>
-            <p className="focus-line">{person.focus}</p>
-            {person.profile && (
-              <a
-                className="text-link profile-link"
-                href={person.profile.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  {person.profile.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </span>
-                <Arrow />
-              </a>
-            )}
-          </>
-        )}
-      </div>
-    </article>
-  );
-}
-
-export function Team({ detailed = false }: { detailed?: boolean }) {
-  const GroupHeading = detailed ? 'h2' : 'h3';
-  return (
-    <>
-      <div className={detailed ? 'team-detailed' : 'team-grid'}>
-        {leadership.map((person) => (
-          <TeamPerson key={person.name} person={person} detailed={detailed} />
-        ))}
-      </div>
-      <section
-        className={`consulting-team ${detailed ? 'consulting-team-detailed' : 'consulting-team-compact'}`}
-      >
-        <GroupHeading className="consulting-team-heading">Our consulting team</GroupHeading>
-        <div className={detailed ? 'team-detailed' : 'consulting-team-cards'}>
-          {consultingTeam.map((person) => (
-            <TeamPerson key={person.name} person={person} detailed={detailed} associate />
-          ))}
-        </div>
-      </section>
-    </>
+    <div className="team-directory-grid">
+      {leadership.map((person) => (
+        <TeamCard key={person.id} person={person} />
+      ))}
+    </div>
   );
 }
 export function CTA() {

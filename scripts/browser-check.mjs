@@ -4,6 +4,8 @@ import { readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
+import { teamMembers, memberLocation, profileHref } from '../content/leadership.ts';
+import { getNetworkStats } from '../content/network.ts';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.QA_PORT || 4173);
@@ -147,6 +149,38 @@ try {
         await page.getByRole('heading', { level: 1 }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${output}/leadership-${width}.png`, fullPage: true });
       }
+      if (route === 'leadership') {
+        assert.equal(
+          await page
+            .locator('.team-directory-grid')
+            .first()
+            .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length),
+          { 1440: 4, 1024: 3, 768: 2, 375: 1 }[width],
+          'Responsive directory columns',
+        );
+        for (const group of await page.locator('.team-directory-grid').all()) {
+          const heights = await group
+            .locator('.team-card')
+            .evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().height));
+          assert.ok(
+            Math.max(...heights) - Math.min(...heights) < 1,
+            'Cards within each department have equal heights',
+          );
+        }
+      }
+      if (
+        [
+          'leadership/muhammad-irteza',
+          'leadership/muhammad-raza',
+          'leadership/mishaal-fatima-naqvi',
+        ].includes(route) &&
+        [1440, 375].includes(width)
+      ) {
+        await page.screenshot({
+          path: `${output}/${route.split('/')[1]}-${width}.png`,
+          fullPage: true,
+        });
+      }
     }
   }
   for (const edition of ['construction', 'technology', 'healthcare']) {
@@ -209,6 +243,73 @@ try {
     .click();
   await page.waitForURL('**/leadership/');
   assert.equal(await page.getByRole('link', { name: /LinkedIn/i }).count(), 0);
+  assert.equal(await page.locator('.team-card').count(), teamMembers.length);
+  for (const person of teamMembers) {
+    await page
+      .getByRole('link', { name: `View profile: ${person.name}, ${person.role}`, exact: true })
+      .click();
+    await page.waitForURL(`**${profileHref(person)}`);
+    assert.equal(await page.locator('h1').textContent(), person.name);
+    assert.equal(
+      await page.locator('.profile-portrait img').getAttribute('src'),
+      `${build.basePath}${person.photo}`,
+    );
+    assert.ok(
+      (await page.locator('.profile-identity').textContent()).includes(memberLocation(person)),
+    );
+    await page.reload();
+    assert.equal(
+      await page.locator('h1').textContent(),
+      person.name,
+      'Direct refresh preserves profile',
+    );
+    await page.getByRole('link', { name: 'Back to Our Team', exact: true }).click();
+    await page.waitForURL('**/leadership/');
+  }
+  await page.getByLabel('Country', { exact: true }).selectOption('Germany');
+  assert.equal(await page.locator('.team-card').count(), 1);
+  assert.ok((await page.locator('.team-card').textContent()).includes('Muhammad Kashan'));
+  await page.getByLabel('Department', { exact: true }).selectOption('Healthcare Consulting');
+  assert.equal(await page.locator('.team-card').count(), 0);
+  assert.equal(await page.getByRole('status').textContent(), '0 professionals');
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  assert.equal(await page.locator('.team-card').count(), teamMembers.length);
+  const global = page.locator('.global-network');
+  const statistics = getNetworkStats();
+  await global.screenshot({ path: `${output}/global-network.png` });
+  assert.deepEqual(
+    await global.locator('.network-stats dd').allTextContents(),
+    Object.values(statistics).map(String),
+  );
+  await global.getByRole('button', { name: 'Philippines Planned Expansion', exact: true }).click();
+  assert.equal(await global.locator('.network-location-panel h3').textContent(), 'Philippines');
+  assert.equal(
+    await global.locator('.network-location-panel .planned-label').textContent(),
+    'Planned Expansion',
+  );
+  assert.equal(await global.locator('.network-people a').count(), 0);
+  await global.getByRole('button', { name: 'Pakistan', exact: true }).click();
+  assert.equal(
+    await global.locator('.network-people a').count(),
+    teamMembers.filter((person) => person.country === 'Pakistan').length,
+  );
+  const mapLink = global.locator('.network-people a').first();
+  await mapLink.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/leadership/*/');
+  await page.goBack();
+  await page.waitForURL('**/leadership/');
+  assert.equal(
+    await global
+      .locator('.network-connection')
+      .evaluateAll((paths) =>
+        paths.every((path) => getComputedStyle(path).animationName === 'none'),
+      ),
+    true,
+    'Reduced motion disables map animation',
+  );
+  await page.getByRole('link', { name: 'Join Our Global Network', exact: true }).click();
+  await page.waitForURL('**/contact/');
   await page.goto(`${base}/construction/services/`);
   const faq = page.getByText('Is an estimate a guaranteed construction cost?', { exact: true });
   await faq.click();

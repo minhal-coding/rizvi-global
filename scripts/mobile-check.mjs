@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium, devices, webkit } from 'playwright';
+import { teamMembers } from '../content/leadership.ts';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.MOBILE_QA_PORT || 4175);
@@ -197,6 +198,29 @@ try {
     );
   }
   await page.goto(`${base}/technology/services/`);
+  await page.goto(`${base}/leadership/`);
+  await page.getByLabel('Country', { exact: true }).selectOption('Pakistan');
+  assert.equal(
+    await page.locator('.team-card').count(),
+    teamMembers.filter((person) => person.country === 'Pakistan').length,
+    'Mobile country filter includes the construction project manager',
+  );
+  const networkControls = page.locator('.network-country-controls');
+  await networkControls
+    .getByRole('button', { name: 'Philippines Planned Expansion', exact: true })
+    .tap();
+  const controlsBounds = await networkControls.boundingBox();
+  const panelBounds = await page.locator('.network-location-panel').boundingBox();
+  assert.ok(
+    controlsBounds.y < panelBounds.y,
+    'Mobile location controls precede the changing panel',
+  );
+  assert.equal(await page.locator('.network-location-panel h3').textContent(), 'Philippines');
+  await networkControls.getByRole('button', { name: 'Germany', exact: true }).tap();
+  await page.locator('.network-people a').tap();
+  await page.waitForURL('**/leadership/muhammad-kashan/');
+  assert.equal(await page.locator('h1').textContent(), 'Muhammad Kashan');
+  await page.goto(`${base}/technology/services/`);
   await page.getByRole('link', { name: 'Discuss this service: Google Ads', exact: true }).tap();
   await page.waitForURL('**/contact/?interest=technology&service=Google+Ads');
   assert.equal(await page.locator('#interest').inputValue(), 'RGC Technology and IT');
@@ -211,6 +235,8 @@ try {
     'healthcare/services',
     'technology/services',
     'leadership',
+    'leadership/muhammad-shahmeer-adnan',
+    'leadership/muhammad-raza',
     'contact',
     'construction/request-quote',
   ]) {
