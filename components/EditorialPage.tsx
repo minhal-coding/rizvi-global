@@ -17,6 +17,7 @@ import { InternationalCollaboration } from './InternationalCollaboration';
 import { TeamDelivery } from './TeamDelivery';
 import { ServiceCards } from './ServiceCards';
 import { DivisionCards } from './DivisionCards';
+import { teamEditorial } from '@/content/team-editorial';
 
 export function EditorialPage({ page }: { page: PageContent }) {
   const legal = page.kind === 'legal';
@@ -35,6 +36,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
         <p className="eyebrow">{page.label}</p>
         <h1>{page.title}</h1>
         <p className="intro-text">{page.intro}</p>
+        {page.kind === 'leadership' && <p>{teamEditorial.locationNote}</p>}
         {page.kind === 'construction' && (
           <div className="button-row">
             <Link href="/request-quote" className="button">

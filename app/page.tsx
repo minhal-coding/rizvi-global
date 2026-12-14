@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description:
     division?.introduction ||
-    'The parent company connecting construction, technology and healthcare management. Meet our team, purpose and specialist divisions.',
+    'One international consulting firm connecting construction, technology and healthcare management. Meet our team, purpose and specialist divisions.',
   alternates: { canonical: site.indexable ? absoluteUrl('/') : undefined },
   openGraph: {
     title,

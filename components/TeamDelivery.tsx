@@ -6,19 +6,18 @@ export function TeamDelivery() {
           <h2 id="team-delivery-heading">Specialized Teams. Coordinated Delivery.</h2>
           <div>
             <p>
-              Beyond our leadership and consulting professionals, Rizvi Global Consulting is
-              supported by a multidisciplinary technical delivery network comprising construction
-              estimators, quantity takeoff specialists, software developers, engineering
-              professionals, healthcare specialists, and operational support teams.
+              Rizvi Global Consulting is developing a multidisciplinary technical delivery network
+              comprising construction estimators, quantity takeoff specialists, software developers,
+              engineering professionals, healthcare specialists, and operational support teams.
             </p>
             <p>
-              Our coordinated delivery model enables us to allocate specialized resources according
-              to project requirements while maintaining consistent quality standards, operational
-              efficiency, and professional oversight.
+              Our coordinated delivery model is designed to allocate specialist resources according
+              to project requirements, with agreed quality review, operational coordination and
+              professional oversight.
             </p>
             <p>
-              Every engagement is supported by dedicated project management, technical coordination,
-              and quality assurance processes.
+              Engagement planning would define project management, technical coordination and
+              quality review responsibilities.
             </p>
           </div>
         </div>
@@ -26,14 +25,13 @@ export function TeamDelivery() {
           <h3>Dedicated Construction Estimation Team</h3>
           <div>
             <p>
-              Our construction consulting division is supported by an established team of estimators
-              and quantity takeoff specialists covering multiple commercial and residential
-              construction trades.
+              Construction estimation expertise covers commercial and residential trades, detailed
+              cost estimation, material takeoffs, bid preparation and scope analysis.
             </p>
             <p>
-              Under experienced project management, our technical delivery team supports detailed
-              cost estimation, material takeoffs, bid preparation, scope analysis, and quality
-              control.
+              Estimators and quantity takeoff specialists would coordinate with project management
+              and client-facing teams to review assumptions, clarify requirements and support agreed
+              technical deliverables.
             </p>
           </div>
         </div>

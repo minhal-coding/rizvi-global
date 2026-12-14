@@ -13,9 +13,8 @@ const locations: readonly LocationDefinition[] = [
     country: 'United States',
     coordinates: [-98, 38],
     capabilities: [
-      'Corporate leadership, business development and strategic management',
-      'Client engagement and healthcare management',
-      'Healthcare operations, analytics and performance reporting',
+      'Executive coordination and client engagement',
+      'Healthcare management and operational analytics',
     ],
   },
   {
@@ -23,8 +22,8 @@ const locations: readonly LocationDefinition[] = [
     city: 'Riyadh',
     coordinates: [46.675, 24.714],
     capabilities: [
-      'Business strategy and management consulting',
-      'Technology and regional expertise',
+      'Middle Eastern market development, strategy and management consulting',
+      'Supervised AI and software development',
     ],
   },
   {
@@ -32,27 +31,22 @@ const locations: readonly LocationDefinition[] = [
     city: 'Karachi',
     coordinates: [67.01, 24.86],
     capabilities: [
-      'Healthcare consulting, software engineering and financial operations',
-      'Construction estimation and technical delivery',
-      'Business development, client relationships and project delivery',
+      'Construction estimation, software and healthcare consulting',
+      'Finance, business development and project delivery',
     ],
   },
   {
     country: 'Germany',
     coordinates: [10.45, 51.16],
     capabilities: [
-      'Robotics, intelligent systems and machine learning',
-      'Advanced engineering capabilities',
-      'Business transformation, process optimization and enterprise systems integration',
+      'European market development, digital transformation and enterprise integration',
+      'Robotics and intelligent systems',
     ],
   },
   {
     country: 'Kazakhstan',
     coordinates: [68, 48],
-    capabilities: [
-      'International team representation',
-      'Multidisciplinary collaboration and healthcare research',
-    ],
+    capabilities: ['Healthcare research and documentation', 'Market analysis and workflow support'],
   },
   {
     country: 'Philippines',

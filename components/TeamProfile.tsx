@@ -3,6 +3,7 @@ import { memberLocation, profileHref, teamMembers, type TeamMember } from '@/con
 import { asset } from '@/content/site';
 import { SiteLink as Link } from './SiteLink';
 import { Arrow } from './Arrow';
+import { teamEditorial } from '@/content/team-editorial';
 
 function ProfileList({ title, items }: { title: string; items: readonly string[] }) {
   return (
@@ -49,7 +50,7 @@ export function TeamProfile({ person }: { person: TeamMember }) {
               <dd>{person.department}</dd>
             </div>
             <div>
-              <dt>Location</dt>
+              <dt>Based in</dt>
               <dd>{memberLocation(person)}</dd>
             </div>
             {managers.length > 0 && (
@@ -70,8 +71,11 @@ export function TeamProfile({ person }: { person: TeamMember }) {
             )}
           </dl>
           <section className="profile-overview">
-            <h2>Role & Contribution</h2>
+            <h2>Professional Overview</h2>
             <p>{person.bio}</p>
+            {person.department === 'Healthcare Management & Consulting' && (
+              <p>{teamEditorial.healthcareScope}</p>
+            )}
           </section>
           <Link className="button" href="/contact/">
             Contact Our Team <Arrow />
@@ -87,7 +91,12 @@ export function TeamProfile({ person }: { person: TeamMember }) {
             ))}
           </ul>
         </section>
-        <ProfileList title="Responsibilities & Delivery" items={person.responsibilities} />
+        <ProfileList
+          title={
+            person.status ? 'Intended Responsibilities & Delivery' : 'Responsibilities & Delivery'
+          }
+          items={person.responsibilities}
+        />
         <ProfileList title="Qualifications & Affiliations" items={person.qualifications} />
         {person.software && (
           <section>

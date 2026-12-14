@@ -5,6 +5,7 @@ import { memberLocation, profileHref } from '@/content/leadership';
 import world from '@/content/world-map.json';
 import { SiteLink as Link } from './SiteLink';
 import { Arrow } from './Arrow';
+import { teamEditorial } from '@/content/team-editorial';
 
 const network = getNetwork(),
   stats = getNetworkStats();
@@ -35,12 +36,9 @@ export function GlobalNetwork() {
       aria-labelledby={`${id}-heading`}
     >
       <div className="container">
-        <p className="eyebrow">Global talent network</p>
-        <h2 id={`${id}-heading`}>Global Expertise. One Unified Vision.</h2>
-        <p className="network-intro">
-          Across borders, disciplines, and cultures, Rizvi Global Consulting brings together
-          international talent to deliver integrated consulting and technology solutions.
-        </p>
+        <p className="eyebrow">International professional network</p>
+        <h2 id={`${id}-heading`}>{teamEditorial.heading}</h2>
+        <p className="network-intro">{teamEditorial.networkIntroduction}</p>
         <dl className="network-stats">
           {[
             [stats.countries, 'Countries represented'],
@@ -54,10 +52,7 @@ export function GlobalNetwork() {
             </div>
           ))}
         </dl>
-        <p className="network-note">
-          Includes proposed appointments. Locations represent our professional network, rather than
-          registered offices.
-        </p>
+        <p className="network-note">{teamEditorial.locationNote}</p>
         <div className="network-layout">
           <div className="network-map" aria-label="World map of the international talent network">
             <svg viewBox="0 0 1000 460" aria-hidden="true" focusable="false">
@@ -138,7 +133,7 @@ export function GlobalNetwork() {
               </p>
             )}
             {location.planned && <p className="planned-label">Planned Expansion</p>}
-            <h4>Capabilities</h4>
+            <h4>Intended RGC contribution</h4>
             <ul className="network-capabilities">
               {location.capabilities.map((capability) => (
                 <li key={capability}>{capability}</li>

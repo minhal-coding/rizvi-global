@@ -304,11 +304,30 @@ try {
   assert.equal(await page.getByRole('link', { name: /LinkedIn/i }).count(), 0);
   assert.equal(await page.locator('.team-card').count(), teamMembers.length);
   for (const person of teamMembers) {
-    await page
-      .getByRole('link', { name: `View profile: ${person.name}, ${person.role}`, exact: true })
-      .click();
+    const card = page.getByRole('link', {
+      name: `View profile: ${person.name}, ${person.role}`,
+      exact: true,
+    });
+    assert.equal(await card.locator('.team-proposed').count(), person.status ? 1 : 0);
+    if (person.status) assert.equal(await card.locator('.team-proposed').isVisible(), true);
+    await card.click();
     await page.waitForURL(`**${profileHref(person)}`);
     assert.equal(await page.locator('h1').textContent(), person.name);
+    assert.equal(
+      await page.locator('.profile-identity .team-proposed').count(),
+      person.status ? 1 : 0,
+      'Each profile preserves its appointment status',
+    );
+    if (person.status) {
+      assert.equal(await page.locator('.profile-identity .team-proposed').isVisible(), true);
+      assert.equal(
+        await page
+          .getByRole('heading', { name: 'Intended Responsibilities & Delivery', exact: true })
+          .count(),
+        1,
+        'Unconfirmed responsibilities are explicitly intended duties',
+      );
+    }
     assert.equal(
       await page.locator('.profile-portrait img').getAttribute('src'),
       `${build.basePath}${person.photo}`,
@@ -351,6 +370,20 @@ try {
     'Planned Expansion',
   );
   assert.equal(await global.locator('.network-people a').count(), 0);
+  for (const country of [...new Set(teamMembers.map((person) => person.country))]) {
+    await global.getByRole('button', { name: country, exact: true }).click();
+    const people = teamMembers.filter((person) => person.country === country);
+    assert.equal(await global.locator('.network-people a').count(), people.length);
+    for (const person of people) {
+      const link = global.locator(
+        `.network-people a[href="${build.basePath}${profileHref(person)}"]`,
+      );
+      assert.equal(
+        await link.getByText('Proposed role', { exact: true }).count(),
+        person.status ? 1 : 0,
+      );
+    }
+  }
   await global.getByRole('button', { name: 'Pakistan', exact: true }).click();
   assert.equal(
     await global.locator('.network-people a').count(),

@@ -7,6 +7,7 @@ import { technologySections } from './technology';
 import { site } from './site';
 import { divisionHref } from './divisions';
 import { divisionNames } from './division-names';
+import { teamEditorial } from './team-editorial';
 
 export type EditorialSection = {
   label?: string;
@@ -128,12 +129,10 @@ const catalog: Record<string, PageContent> = {
   },
   leadership: {
     title: 'Our Team',
-    description:
-      'Meet Rizvi Global Consulting’s leadership and consulting team, including proposed roles in strategy, Middle Eastern market development, healthcare consulting, finance and operations.',
+    description: teamEditorial.description,
     label: 'Our team',
     kind: 'leadership',
-    intro:
-      'Technology, healthcare insight, strategy and market development come together around a shared vision for accountable specialist consulting.',
+    intro: teamEditorial.introduction,
     sections: [],
   },
   privacy: {
@@ -196,13 +195,13 @@ const parentPages: Record<string, PageContent> = {
     label: 'About Rizvi Global Consulting',
     title: 'One company. Connected expertise.',
     description:
-      'Rizvi Global Consulting is the parent company for construction consulting, technology and IT, and a developing healthcare management division.',
+      'Rizvi Global Consulting connects construction, technology and a developing healthcare management division within one international consulting firm.',
     intro:
-      'Rizvi Global Consulting brings construction, technology and healthcare management together under one shared vision.',
+      'Rizvi Global Consulting brings construction, technology and healthcare management together within one international consulting firm.',
     sections: [
       {
-        title: 'The parent company',
-        body: 'We set the direction, connect our people and develop our consulting divisions. Each division has its own specialist focus and website.',
+        title: 'One consulting firm',
+        body: 'We set shared direction and develop a coordinated international delivery model. Each division has a specialist focus and website within one firm.',
       },
       {
         title: 'Our ambition',
@@ -254,7 +253,7 @@ const parentPages: Record<string, PageContent> = {
   leadership: {
     ...catalog.leadership,
     label: 'Our team',
-    intro: 'Meet the people behind our consulting and technology capabilities.',
+    intro: teamEditorial.introduction,
   },
   privacy: catalog.privacy,
   terms: catalog.terms,

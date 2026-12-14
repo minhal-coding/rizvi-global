@@ -27,8 +27,8 @@ export function HomePage() {
             One shared vision.
           </h1>
           <p>
-            Rizvi Global Consulting. The parent company connecting construction, technology and
-            healthcare management.
+            Rizvi Global Consulting brings construction, technology and healthcare management
+            together within one international consulting firm.
           </p>
           <div className="button-row">
             <Link href="/divisions" className="button shiny-link">

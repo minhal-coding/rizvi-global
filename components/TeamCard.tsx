@@ -16,6 +16,7 @@ export function TeamCard({
       href={profileHref(person)}
       className="team-card"
       aria-label={`View profile: ${person.name}, ${person.role}`}
+      aria-describedby={person.status ? `team-status-${person.id}` : undefined}
     >
       <div className="team-card-portrait team-portrait">
         <Image
@@ -30,8 +31,15 @@ export function TeamCard({
       <div className="team-card-copy">
         <Heading className="team-card-name">{person.name}</Heading>
         <p className="team-card-role">{person.role}</p>
-        <p className="team-card-location">{memberLocation(person)}</p>
-        {person.status && <span className="team-proposed">{person.status}</span>}
+        <p className="team-card-location">
+          <span className="sr-only">Based in: </span>
+          {memberLocation(person)}
+        </p>
+        {person.status && (
+          <span className="team-proposed" id={`team-status-${person.id}`}>
+            {person.status}
+          </span>
+        )}
         <span className="team-card-action">
           View Profile <Arrow />
         </span>

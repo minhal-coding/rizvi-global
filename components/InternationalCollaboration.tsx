@@ -1,5 +1,6 @@
 import { SiteLink as Link } from './SiteLink';
 import { Arrow } from './Arrow';
+import { teamEditorial } from '@/content/team-editorial';
 
 export function InternationalCollaboration() {
   return (
@@ -13,8 +14,8 @@ export function InternationalCollaboration() {
             within a unified consulting framework.
           </p>
           <p>
-            Our distributed collaboration model allows us to approach business challenges with
-            cross-cultural understanding, specialized expertise, and coordinated project delivery.
+            Our operating model is designed to combine cross-cultural understanding, specialist
+            expertise and coordinated project delivery. {teamEditorial.assignmentScope}
           </p>
         </div>
       </section>
