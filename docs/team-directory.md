@@ -16,9 +16,9 @@ Network: navy band, requested headline/subtitle, four calculated statistics, loc
 
 ## Evidence and boundaries
 
-Information comes from owner-supplied descriptions. Public profiles focus on company roles, expertise and expected contributions. Personal project histories, former-employer sections and external portfolio links are omitted. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Eleven proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. No healthcare profile claims U.S. clinical licensure.
+Information comes from owner-supplied descriptions. Public profiles focus on company roles, expertise and expected contributions. Personal project histories, former-employer sections and external portfolio links are omitted. No private contacts, CV files or immigration information are copied. Mahin’s LinkedIn is not published. Only Minhal is identified as founder. Twelve proposed appointments retain their status; junior/intern titles remain accurate. Ongoing degrees and academic timelines are omitted, never presented as completed. No healthcare profile claims U.S. clinical licensure.
 
-Confirmed locations: Minhal and Mahin in Newark, Delaware; Maaz in Virginia; Adnan and Shahmeer in Riyadh; Irteza, Raza, Mishaal and Areeba in Karachi; Kashan in Kleve; Danyal in Hamburg; Hussain in Kazakhstan; Kazim and Aliza in Pakistan. Country-only profiles do not acquire invented cities. Pins indicate representative cities or countries, not office addresses.
+Confirmed locations: Minhal and Mahin in Newark, Delaware; Maaz in Virginia; Mohsin in Oklahoma; Adnan and Shahmeer in Riyadh; Irteza, Raza, Mishaal and Areeba in Karachi; Kashan in Kleve; Danyal in Hamburg; Hussain in Kazakhstan; Kazim and Aliza in Pakistan. Country-only profiles do not acquire invented cities. Pins indicate representative cities or countries, not office addresses.
 
 Team links use real static-document navigation, matching the existing inquiry-route handling. Repeated client-side catch-all navigation in the installed Next.js export could otherwise leave an empty main element. Every profile has a physical HTML file; back/forward, direct links and refresh require no server rewrites.
 
@@ -32,7 +32,7 @@ Add a unique ID/slug and typed fields in `content/leadership.ts`, an approved po
 
 ## Missing or unconfirmed information
 
-- Appointment confirmation for eleven proposed roles, including M. Raza and S. Mishaal Fatima Naqvi.
+- Appointment confirmation for twelve proposed roles, including M. Raza and S. Mishaal Fatima Naqvi.
 - Cities for Kazim, Aliza and Hussain; Maaz’s city within Virginia.
 - Credential issuers/dates and independent verification of supplied medical/aesthetic qualifications. No U.S. license is asserted.
 - Additional relevant qualification details where not supplied.
@@ -43,3 +43,5 @@ The owner confirmed Mishaal’s Business Administration / Supply Chain Managemen
 Syeda Areeba Hassan joins the proposed healthcare consulting roster with the owner-supplied Psychology BS qualification. Her profile follows the role/expertise/delivery format; personal research and publication histories are omitted. The healthcare group uses the shared Healthcare Management & Consulting department label. No clinical licensure or patient-care availability is implied.
 
 Syed M. Danyal Hasan is listed as proposed Director of Digital Transformation & Business Process Consulting, Hamburg, Germany, for the European market. His owner-confirmed responsibilities and completed Hochschule Harz and NED University qualifications inform the profile. Prior-employer history remains outside the public role-focused profile. Germany’s map overview lists both confirmed cities, Kleve and Hamburg, at a country-level marker; individual member links retain their precise confirmed cities.
+
+Mohsin Raza is listed as proposed Healthcare Operations & Analytics Manager in Oklahoma, United States, within Healthcare Management & Consulting. He appears directly after Dr. Mahin in that department. His reporting line references Mahin’s central team ID and displays her established Director of Healthcare Management title, with a link to her profile. His MBA, Medical Technology bachelor’s qualification, analytics tools and proposed responsibilities follow the owner’s supplied text. The ongoing Data Analytics program is not presented as a completed qualification, and the public profile retains the company role/expertise format without a former-employer history. No city, clinical license or credentialing authority is inferred. Optional reportsTo fields store a central team-member ID rather than duplicate names or titles.

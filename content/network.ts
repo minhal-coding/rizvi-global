@@ -15,6 +15,7 @@ const locations: readonly LocationDefinition[] = [
     capabilities: [
       'Corporate leadership, business development and strategic management',
       'Client engagement and healthcare management',
+      'Healthcare operations, analytics and performance reporting',
     ],
   },
   {

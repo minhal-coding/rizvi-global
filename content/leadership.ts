@@ -16,6 +16,7 @@ export type TeamMember = {
   software?: readonly string[];
   order: number;
   status?: 'Proposed role';
+  reportsTo?: string;
 };
 
 const profiles: readonly TeamMember[] = [
@@ -460,6 +461,42 @@ export const teamMembers: readonly TeamMember[] = [
       'Master’s in Technology and Innovation Management, Hochschule Harz, Germany',
       'Bachelor’s in Industrial and Manufacturing Engineering, NED University',
     ],
+  },
+  {
+    id: 'mohsin-raza',
+    slug: 'mohsin-raza',
+    name: 'Mohsin Raza',
+    role: 'Healthcare Operations & Analytics Manager',
+    department: 'Healthcare Management & Consulting',
+    country: 'United States',
+    region: 'Oklahoma',
+    photo: '/images/leadership/mohsin-raza-rgc.webp',
+    order: 4.5,
+    status: 'Proposed role' as const,
+    reportsTo: 'mahin-tahir',
+    bio: 'Mohsin Raza’s proposed role connects healthcare administration with data analytics and operational improvement. His work will focus on dashboards, performance reporting, clinical laboratory workflows and healthcare automation to support informed decisions and U.S. client development.',
+    expertise: [
+      'Healthcare administration',
+      'Healthcare operations & data analytics',
+      'Business intelligence',
+      'Dashboard development & KPI reporting',
+      'Clinical laboratory operations',
+      'Data management',
+      'Healthcare workflow optimization',
+    ],
+    responsibilities: [
+      'Support healthcare administration, operational consulting and clinical laboratory management.',
+      'Develop healthcare dashboards, KPIs and performance reports.',
+      'Improve healthcare workflows and collaborate with the technology team on automation solutions.',
+      'Support provider onboarding and credential tracking.',
+      'Support U.S. healthcare client acquisition.',
+      'Assist Dr. Mahin Tahir with strategic planning and healthcare service development.',
+    ],
+    qualifications: [
+      'MBA in Healthcare Administration, Oklahoma City University',
+      'Bachelor’s in Medical Technology, University of Karachi',
+    ],
+    software: ['Power BI', 'Tableau', 'Microsoft Excel', 'SQL'],
   },
 ].sort((a, b) => a.order - b.order) satisfies readonly TeamMember[];
 const departmentOrder = [

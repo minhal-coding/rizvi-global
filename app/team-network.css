@@ -221,6 +221,17 @@
 .profile-identity dd {
   margin: 0;
 }
+.profile-reporting-row dt {
+  align-self: center;
+}
+.profile-reporting-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .profile-overview {
   margin-block: 28px;
 }
