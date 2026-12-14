@@ -16,7 +16,7 @@ export type TeamMember = {
   software?: readonly string[];
   order: number;
   status?: 'Proposed role';
-  reportsTo?: string;
+  reportsTo?: readonly string[];
 };
 
 const profiles: readonly TeamMember[] = [
@@ -473,7 +473,7 @@ export const teamMembers: readonly TeamMember[] = [
     photo: '/images/leadership/mohsin-raza-rgc.webp',
     order: 4.5,
     status: 'Proposed role' as const,
-    reportsTo: 'mahin-tahir',
+    reportsTo: ['mahin-tahir'],
     bio: 'Mohsin Raza’s proposed role connects healthcare administration with data analytics and operational improvement. His work will focus on dashboards, performance reporting, clinical laboratory workflows and healthcare automation to support informed decisions and U.S. client development.',
     expertise: [
       'Healthcare administration',
@@ -498,10 +498,43 @@ export const teamMembers: readonly TeamMember[] = [
     ],
     software: ['Power BI', 'Tableau', 'Microsoft Excel', 'SQL'],
   },
+  {
+    id: 'syed-abuzar',
+    slug: 'syed-abuzar',
+    name: 'Syed Abuzar',
+    role: 'Business Development & Project Delivery Manager',
+    department: 'Business Development & Operations',
+    country: 'Pakistan',
+    city: 'Karachi',
+    photo: '/images/leadership/syed-abuzar-rgc.webp',
+    order: 16,
+    reportsTo: ['minhal-rizvi', 'maaz-khujla'],
+    bio: 'Syed Abuzar leads business development and project delivery at Rizvi Global Consulting. His role connects client acquisition, commercial proposals, strategic bidding, contract negotiation and cross-functional delivery with sustainable revenue growth, client retention and international market development.',
+    expertise: [
+      'International business development',
+      'Client acquisition & strategic sales',
+      'Commercial proposals & strategic bidding',
+      'Contract negotiation',
+      'Project planning & delivery',
+      'Client relationships & retention',
+      'Cross-functional team coordination',
+      'E-commerce & digital business solutions',
+    ],
+    responsibilities: [
+      'Lead client acquisition and international business development.',
+      'Develop sales strategies and support sustainable revenue growth.',
+      'Prepare commercial proposals, coordinate strategic bidding and support contract negotiations.',
+      'Plan and coordinate project execution and delivery across specialist teams.',
+      'Manage client relationships, retention and ongoing communication.',
+      'Develop e-commerce and digital business opportunities and support international expansion.',
+    ],
+    qualifications: ['Bachelor’s degree in Computer Science'],
+  },
 ].sort((a, b) => a.order - b.order) satisfies readonly TeamMember[];
 const departmentOrder = [
   'Executive Leadership',
   'Business & Management Consulting',
+  'Business Development & Operations',
   'Healthcare Management & Consulting',
   'Construction & Engineering Consulting',
   'Technology & Artificial Intelligence',

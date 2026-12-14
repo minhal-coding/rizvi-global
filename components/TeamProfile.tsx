@@ -20,7 +20,7 @@ function ProfileList({ title, items }: { title: string; items: readonly string[]
 }
 export function TeamProfile({ person }: { person: TeamMember }) {
   const index = teamMembers.findIndex((member) => member.id === person.id);
-  const manager = teamMembers.find((member) => member.id === person.reportsTo);
+  const managers = teamMembers.filter((member) => person.reportsTo?.includes(member.id));
   const previous = teamMembers[index - 1],
     next = teamMembers[index + 1];
   return (
@@ -52,13 +52,19 @@ export function TeamProfile({ person }: { person: TeamMember }) {
               <dt>Location</dt>
               <dd>{memberLocation(person)}</dd>
             </div>
-            {manager && (
+            {managers.length > 0 && (
               <div className="profile-reporting-row">
                 <dt>Reports to</dt>
                 <dd>
-                  <Link className="profile-reporting-link" href={profileHref(manager)}>
-                    {manager.name} · {manager.role}
-                  </Link>
+                  <ul className="profile-reporting-list">
+                    {managers.map((manager) => (
+                      <li key={manager.id}>
+                        <Link className="profile-reporting-link" href={profileHref(manager)}>
+                          {manager.name} · {manager.role}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </dd>
               </div>
             )}

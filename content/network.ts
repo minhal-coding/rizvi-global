@@ -34,6 +34,7 @@ const locations: readonly LocationDefinition[] = [
     capabilities: [
       'Healthcare consulting, software engineering and financial operations',
       'Construction estimation and technical delivery',
+      'Business development, client relationships and project delivery',
     ],
   },
   {
