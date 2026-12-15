@@ -1,0 +1,118 @@
+.healthcare-lifecycle {
+  padding-block: 32px 56px;
+}
+.healthcare-lifecycle ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 28px 0;
+  list-style: none;
+}
+.healthcare-lifecycle li a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid #cfdae7;
+  border-radius: 12px;
+  background: #f7f9fc;
+  color: #19394d;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.healthcare-step {
+  color: var(--teal-dark);
+  font-variant-numeric: tabular-nums;
+}
+.healthcare-lifecycle li svg {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.healthcare-category {
+  padding: clamp(24px, 4vw, 48px);
+  margin-bottom: 28px;
+  border: 1px solid #cfdae7;
+  border-radius: 16px;
+  scroll-margin-top: 130px;
+}
+.healthcare-category-first {
+  border-top: 5px solid var(--teal-dark);
+  background: #f3f8f8;
+}
+.healthcare-category h2 {
+  max-width: 1000px;
+  font-size: clamp(29px, 3.3vw, 46px);
+  line-height: 1.18;
+  margin-block: 12px 22px;
+}
+.healthcare-category .eyebrow {
+  color: var(--teal-dark);
+}
+.healthcare-service-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  padding: 0;
+  margin: 0;
+}
+.healthcare-service-list li {
+  border-top: 1px solid #cfdae7;
+}
+.healthcare-service-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  min-height: 56px;
+  color: #19394d;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.healthcare-service-list svg {
+  flex-shrink: 0;
+  width: 18px;
+}
+.healthcare-service-list a:hover span,
+.healthcare-lifecycle a:hover span:last-of-type {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.healthcare-scope-note {
+  font-size: 16px;
+  line-height: 1.7;
+  padding-block: 18px;
+  color: #465b6c;
+}
+.healthcare-audiences ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin-block: 28px;
+}
+.healthcare-audiences li {
+  border: 1px solid #cfdae7;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 17px;
+}
+#practice-packages {
+  scroll-margin-top: 130px;
+}
+@media (max-width: 760px) {
+  .healthcare-lifecycle ol,
+  .healthcare-service-list {
+    grid-template-columns: 1fr;
+  }
+  .healthcare-lifecycle li svg {
+    transform: rotate(90deg);
+  }
+  .healthcare-category {
+    padding: 24px 20px;
+  }
+}

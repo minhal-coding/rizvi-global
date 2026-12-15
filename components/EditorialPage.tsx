@@ -18,6 +18,7 @@ import { TeamDelivery } from './TeamDelivery';
 import { ServiceCards } from './ServiceCards';
 import { DivisionCards } from './DivisionCards';
 import { teamEditorial } from '@/content/team-editorial';
+import { HealthcarePortfolio } from './HealthcarePortfolio';
 
 export function EditorialPage({ page }: { page: PageContent }) {
   const legal = page.kind === 'legal';
@@ -49,6 +50,7 @@ export function EditorialPage({ page }: { page: PageContent }) {
         )}
       </div>
       <div className={`container ${legal ? 'legal-content' : ''}`}>
+        {page.kind === 'healthcare' && <HealthcarePortfolio />}
         {page.kind === 'about' && (
           <figure className="brand-artwork">
             <Image

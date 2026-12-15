@@ -342,8 +342,9 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
         <input id="website" name="website" autoComplete="off" tabIndex={-1} />
       </div>
       <p className="sensitive-notice">
-        Please do not include confidential drawings, health records, patient information or other
-        sensitive information. Secure document transfer can be arranged after initial contact.
+        Business information only. Do not include confidential drawings, patient records, protected
+        health information (PHI), provider credentials or other sensitive information. Secure
+        document transfer can be arranged after initial contact.
       </p>
       <div className="consent">
         <label className="checkbox-label" htmlFor="consent">

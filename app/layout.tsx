@@ -13,6 +13,7 @@ import './mobile.css';
 import './group.css';
 import './team-network.css';
 import './division-brand.css';
+import './healthcare.css';
 
 const iconPrefix = getDivisionBranding(site.edition)?.iconPrefix || '/images/brand/rgc';
 

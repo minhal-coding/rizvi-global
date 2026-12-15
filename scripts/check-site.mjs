@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { teamMembers } from '../content/leadership.ts';
+import { healthcareCategories, healthcarePackages } from '../content/healthcare.ts';
 
 const root = resolve('out');
 const { basePath, routes, sites } = JSON.parse(
@@ -67,6 +68,27 @@ for (const route of routes) {
   assert.ok(!titles.has(title), `Duplicate title: ${title}`);
   titles.add(title);
   assert.ok(html.includes('name="description"'), `Missing description: ${route}`);
+  if (
+    route === 'healthcare/services' ||
+    (sites?.[0]?.edition === 'healthcare' && route === 'services')
+  ) {
+    const escape = (text) => text.replaceAll('&', '&amp;').replaceAll("'", '&#x27;');
+    for (const category of healthcareCategories) {
+      assert.ok(html.includes(`id="${category.id}"`), `Healthcare category anchor: ${category.id}`);
+      assert.ok(html.includes(escape(category.title)), `Healthcare category: ${category.title}`);
+      for (const service of category.services) {
+        const query = new URLSearchParams({ interest: 'healthcare', service });
+        assert.ok(
+          html.includes(escape(query.toString())),
+          `Healthcare service inquiry: ${service}`,
+        );
+      }
+    }
+    for (const item of healthcarePackages)
+      assert.ok(html.includes(item.title), `Healthcare package: ${item.title}`);
+    assert.ok(html.includes('practice-packages'));
+    assert.ok(!/\$1,500|\$3,000|4[–-]6%/.test(html), 'No internal healthcare pricing in export');
+  }
   assert.ok(html.includes('noindex'), `Preview should be noindexed: ${route}`);
   assert.ok(
     !/href="https?:\/\/(?:www\.)?(?:yamestimation|yammtech)\.com/i.test(html),

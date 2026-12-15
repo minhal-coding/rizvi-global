@@ -1,8 +1,4 @@
-import {
-  plannedClinicServices,
-  plannedCarePrograms,
-  healthcareTechnologyAreas,
-} from './healthcare';
+import { healthcarePositioning, healthcareAvailability } from './healthcare';
 import { technologySections } from './technology';
 import { site } from './site';
 import { divisionHref } from './divisions';
@@ -54,43 +50,28 @@ const catalog: Record<string, PageContent> = {
     ],
   },
   healthcare: {
-    title: 'Clinic management. Connected from front desk to follow-up.',
+    title: healthcarePositioning.title,
     description:
-      'Clinic management, virtual staff, billing support and care program operations in development at Rizvi Global Consulting, led by Dr. Mahin Tahir.',
+      'Credentialing-first physician practice management for independent U.S. practices: enrollment, RCM, administration, care programs, quality and technology. In development.',
     label: `${divisionNames.healthcare} · In development`,
     kind: 'healthcare',
-    intro:
-      'Led by Dr. Mahin Tahir, our developing healthcare division brings clinic administration, virtual support and care coordination into one operational plan.',
+    intro: `${healthcarePositioning.summary} ${healthcarePositioning.audience}`,
     sections: [
       {
         label: 'Leadership & direction',
         title: 'Clinical insight. Operational leadership.',
-        body: 'As Director of Healthcare Management, Dr. Mahin Tahir will lead clinic management and healthcare operations, coordinating practice workflows, virtual staff, documentation, revenue operations and care program support. The division remains in development; services will be scoped with each practice before launch.',
+        body: 'As Director of Healthcare Management, Dr. Mahin Tahir will lead the developing physician practice management division, connecting credentialing, practice operations, revenue cycle management, care program administration, quality and technology within Rizvi Global Consulting.',
         link: { label: 'Meet Dr. Mahin Tahir', href: '/leadership' },
       },
       {
-        label: 'Planned service areas',
-        title: 'Clinic operations, coordinated.',
-        body: 'Planned support spans the front office, documentation, revenue cycle and ongoing practice coordination.',
-        items: plannedClinicServices,
-      },
-      {
-        label: 'Care program operations',
-        title: 'Support between visits.',
-        body: 'Planned administrative and coordination support for enrollment, outreach, scheduling, task queues and program reporting. Clinical assessment, care-plan approval and treatment remain with the practice’s licensed clinical team.',
-        items: plannedCarePrograms,
-      },
-      {
-        label: 'Healthcare technology',
-        title: 'Systems that support the practice.',
-        body: 'Mahin will coordinate clinical workflow requirements with Rizvi Global Consulting’s technology and IT team.',
-        items: healthcareTechnologyAreas,
-        link: { label: `Explore ${divisionNames.technology}`, href: '/services/technology' },
+        title: 'A considered path to launch.',
+        body: healthcareAvailability,
+        link: { label: 'Our development roadmap', href: '/approach' },
       },
       {
         title: 'Start with a planning inquiry.',
-        body: 'Tell us about your practice, systems and operational priorities using business information only. Staffing, responsibilities, system access, data handling and reporting will be agreed for the engagement. Do not submit patient information or health records through this website; it does not provide medical advice, treatment or clinical appointment booking.',
-        link: { label: 'Discuss clinic management', href: '/contact?interest=healthcare' },
+        body: 'Tell us about your practice and operational priorities using business information only. Do not submit patient records, protected health information (PHI) or provider credentials through public inquiry forms. This website does not provide medical advice, treatment or clinical appointment booking.',
+        link: { label: 'Discuss Your Practice', href: '/contact?interest=healthcare' },
       },
     ],
   },

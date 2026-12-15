@@ -447,7 +447,7 @@ try {
   await page.waitForURL('**/contact/?interest=technology');
   assert.equal(await page.locator('#interest').inputValue(), 'RGC Tech and AI');
   await page.goto(`${base}/healthcare/services/`);
-  await page.getByRole('link', { name: 'Discuss clinic management', exact: true }).click();
+  await page.getByRole('link', { name: 'Discuss Your Practice', exact: true }).last().click();
   await page.waitForURL('**/contact/?interest=healthcare');
   assert.equal(
     await page.locator('#interest').inputValue(),
@@ -504,6 +504,32 @@ try {
       .getByRole('alert')
       .filter({ hasText: 'Your information has not been sent.' })
       .waitFor();
+  await page.goto(`${base}/construction/request-quote/`);
+  // Verify service and package links reach a form with the correct planning inquiry.
+  for (const service of [
+    'Medicare PECOS enrollment',
+    'Kidney Disease Education (KDE) administrative support',
+    'Practice 360',
+  ]) {
+    await page.goto(`${base}/healthcare/services/`);
+    const query = new URLSearchParams({ interest: 'healthcare', service });
+    await page.locator(`main a[href$="?${query}"]`).first().click();
+    await page.waitForURL(/healthcare\/contact/);
+    await page.waitForFunction(
+      (title) =>
+        document.querySelector('textarea[name="message"]')?.value ===
+        `I would like to discuss ${title}.`,
+      service,
+    );
+    assert.ok(
+      (await page.locator('.sensitive-notice').innerText()).includes('provider credentials'),
+    );
+    assert.equal(
+      await page.locator('input[type="file"]').count(),
+      0,
+      'Public form accepts no files',
+    );
+  }
   await page.goto(`${base}/construction/request-quote/`);
   await page.getByRole('button', { name: 'Request an estimate', exact: true }).click();
   assert.ok((await page.locator('.error-summary').innerText()).includes('services'));

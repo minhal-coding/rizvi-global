@@ -1,9 +1,5 @@
 import { constructionServices, constructionPricing, tradeCoverage } from '../content/services';
-import {
-  plannedClinicServices,
-  plannedCarePrograms,
-  healthcareTechnologyAreas,
-} from '../content/healthcare';
+import { healthcareCategories, healthcarePackages } from '../content/healthcare';
 import { technologySections } from '../content/technology';
 
 export type ServiceDivision = 'construction' | 'healthcare' | 'technology';
@@ -18,9 +14,9 @@ const publicServices = new Set(
     ...constructionServices,
     ...constructionPricing,
     ...tradeCoverage,
-    ...plannedClinicServices,
-    ...plannedCarePrograms,
-    ...healthcareTechnologyAreas,
+    ...healthcareCategories,
+    ...healthcareCategories.flatMap((category) => category.services.map((title) => ({ title }))),
+    ...healthcarePackages,
     ...technologySections.flatMap((section) => section.items || []),
   ].map((service) => service.title),
 );

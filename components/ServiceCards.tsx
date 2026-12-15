@@ -12,11 +12,13 @@ export function ServiceCards({
   division,
   featured = false,
   pricing = false,
+  inquiryLabel,
 }: {
   items: readonly ServiceItem[];
   division: ServiceDivision;
   featured?: boolean;
   pricing?: boolean;
+  inquiryLabel?: string;
 }) {
   return (
     <ul className={`service-card-grid ${pricing ? 'pricing-cards' : ''}`} data-count={items.length}>
@@ -41,9 +43,11 @@ export function ServiceCards({
                 <a
                   href={asset(serviceInquiryHref(division, item.title))}
                   className={pricing ? 'button shiny-link' : 'text-link service-card-link'}
-                  aria-label={`${pricing ? 'Request a quote for' : 'Discuss this service:'} ${item.title}`}
+                  aria-label={`${inquiryLabel || (pricing ? 'Request a quote for' : 'Discuss this service:')} ${item.title}`}
                 >
-                  <span>{pricing ? 'Request a quote' : 'Discuss this service'}</span>
+                  <span>
+                    {inquiryLabel || (pricing ? 'Request a quote' : 'Discuss this service')}
+                  </span>
                   <Arrow />
                 </a>
               </article>

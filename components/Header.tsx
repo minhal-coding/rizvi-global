@@ -45,6 +45,15 @@ const panels: Record<
                 ? 'A considered path to launch'
                 : 'Scope, delivery and handover',
           },
+          ...(site.edition === 'healthcare'
+            ? [
+                {
+                  label: 'Practice packages',
+                  href: '/services#practice-packages',
+                  detail: 'Launch, revenue or integrated practice support',
+                },
+              ]
+            : []),
           {
             label: 'Contact the division',
             href: '/contact',
@@ -234,7 +243,11 @@ export function Header() {
           Contact us
         </Link>
         <Link className="button header-cta shiny-link" href="/contact" onClick={close}>
-          {site.isParent ? 'Get in touch' : 'Discuss your project'}
+          {site.isParent
+            ? 'Get in touch'
+            : site.edition === 'healthcare'
+              ? 'Discuss your practice'
+              : 'Discuss your project'}
         </Link>
         <button
           className="menu-toggle"
@@ -322,7 +335,11 @@ export function Header() {
             )}
           </nav>
           <Link className="button shiny-link" href="/contact" onClick={close}>
-            {site.isParent ? 'Get in touch' : 'Discuss your project'}
+            {site.isParent
+              ? 'Get in touch'
+              : site.edition === 'healthcare'
+                ? 'Discuss your practice'
+                : 'Discuss your project'}
           </Link>
         </div>
       </dialog>

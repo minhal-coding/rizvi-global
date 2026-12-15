@@ -1,5 +1,6 @@
 import { site } from './site';
 import { divisionNames } from './division-names';
+import { healthcarePositioning } from './healthcare';
 
 export const divisions = [
   {
@@ -27,10 +28,9 @@ export const divisions = [
     title: divisionNames.healthcare,
     image: 'healthcare.webp',
     alt: 'Conceptual healthcare facility interior with no patients or records',
-    body: 'Clinic management and practice operations, led by Dr. Mahin Tahir.',
-    headline: 'Better connected practice operations.',
-    introduction:
-      'Developing clinic management and healthcare operations support under Dr. Mahin Tahir.',
+    body: 'Credentialing-first physician practice management and healthcare technology · In development.',
+    headline: healthcarePositioning.title,
+    introduction: healthcarePositioning.summary,
     development: true,
   },
 ] as const;

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { divisions } from '@/content/divisions';
 import { asset, site } from '@/content/site';
 import { constructionServices } from '@/content/services';
-import { plannedClinicServices } from '@/content/healthcare';
+import { healthcareHighlights, healthcarePositioning } from '@/content/healthcare';
 import { technologySections } from '@/content/technology';
 import { leadership } from '@/content/leadership';
 import { SiteLink as Link } from './SiteLink';
@@ -19,7 +19,7 @@ export function DivisionHome() {
     division.id === 'construction'
       ? constructionServices.slice(0, 3)
       : healthcare
-        ? plannedClinicServices.slice(0, 3)
+        ? healthcareHighlights
         : technologySections.flatMap((section) => (section.items || []).slice(0, 1));
   const lead = leadership.find((person) => person.name === 'Dr. Mahin Tahir')!;
   return (
@@ -62,12 +62,15 @@ export function DivisionHome() {
       </section>
       <section className="section container">
         {healthcare && (
-          <p className="division-status">In development · Business planning inquiries only</p>
+          <>
+            <p className="division-status">In development · Business planning inquiries only</p>
+            <p className="catalog-description">{healthcarePositioning.audience}</p>
+          </>
         )}
         <SectionHeading
           title={
             healthcare
-              ? 'Support for the business of care.'
+              ? 'One practice lifecycle. Six connected capabilities.'
               : technology
                 ? 'The right capability for your next step.'
                 : 'The detail behind better project decisions.'

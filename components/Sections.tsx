@@ -59,7 +59,11 @@ export function CTA() {
     <section className="cta-band">
       <div className="container">
         <h2>
-          {site.isParent ? 'Let’s move forward, together.' : 'Bring your next project into focus.'}
+          {site.isParent
+            ? 'Let’s move forward, together.'
+            : site.edition === 'healthcare'
+              ? 'Plan the next chapter of your practice.'
+              : 'Bring your next project into focus.'}
         </h2>
         <p>
           {site.isParent
