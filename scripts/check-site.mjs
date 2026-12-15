@@ -87,7 +87,11 @@ for (const route of routes) {
     for (const item of healthcarePackages)
       assert.ok(html.includes(item.title), `Healthcare package: ${item.title}`);
     assert.ok(html.includes('practice-packages'));
-    assert.ok(!/\$1,500|\$3,000|4[–-]6%/.test(html), 'No internal healthcare pricing in export');
+    const publicCopy = html
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '')
+      .replace(/<[^>]+>/g, '');
+    assert.ok(!/\$\s*\d|\d+(?:[–-]\d+)?%/.test(publicCopy), 'Healthcare pricing requires approval');
   }
   assert.ok(html.includes('noindex'), `Preview should be noindexed: ${route}`);
   assert.ok(
