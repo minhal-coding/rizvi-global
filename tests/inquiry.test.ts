@@ -2,13 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handleInquiry } from '../server/inquiry.ts';
 import { MemoryLimiter, allowRequest, limiterConfigured } from '../server/rate-limit.ts';
+import { divisionNames } from '../content/division-names.ts';
 
 const general = {
   kind: 'general',
   name: 'Example Contact',
   email: 'contact@example.com',
   organization: 'Example Company',
-  interest: 'RGC Construction',
+  interest: divisionNames.construction,
   message: 'Please discuss a construction estimating scope.',
   consent: true,
 };
@@ -141,7 +142,7 @@ test('provider success uses fixed subject, validated reply-to, text body and a r
   });
   assert.equal(response.status, 200);
   assert.equal(sent.reply_to, general.email);
-  assert.equal(sent.subject, 'Rizvi Global Consulting — business inquiry');
+  assert.equal(sent.subject, 'YAM Estimation — business inquiry');
   assert.ok(typeof sent.text === 'string');
   assert.equal('html' in sent, false);
 });

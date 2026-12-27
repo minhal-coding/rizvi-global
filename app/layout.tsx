@@ -26,11 +26,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Rizvi Global Consulting',
-    template: `%s | ${site.name}${site.isParent ? '' : ` · ${divisions.find((division) => division.id === site.edition)?.title}`}`,
+    default: site.name,
+    template: `%s | ${site.name}${site.isParent || site.edition === 'construction' ? '' : ` · ${divisions.find((division) => division.id === site.edition)?.title}`}`,
   },
   description:
-    'Rizvi Global Consulting connects construction consulting, technology and IT, and healthcare management under one shared vision.',
+    site.edition === 'construction'
+      ? 'YAM Estimation provides construction estimating, quantity takeoffs, material costing and bid support for contractors and builders.'
+      : 'Rizvi Global Consulting connects construction consulting, technology and IT, and healthcare management under one shared vision.',
   robots: { index: site.indexable, follow: site.indexable },
   icons: {
     icon: [
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body>
+      <body data-site-edition={site.edition}>
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

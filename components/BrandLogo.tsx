@@ -6,6 +6,20 @@ import { getDivisionBranding } from '@/content/division-branding';
 export function BrandLogo({ footer = false }: { footer?: boolean }) {
   const division = divisions.find((item) => item.id === site.edition);
   const branding = getDivisionBranding(site.edition);
+  if (!footer && division?.id === 'construction' && branding)
+    return (
+      <span className="yam-brand-lockup" data-brand-edition="construction">
+        <Image
+          className="brand-symbol"
+          src={asset(branding.logo)}
+          alt="YAM Estimation logo"
+          width={1552}
+          height={453}
+          loading="eager"
+          sizes="(max-width: 360px) 170px, 200px"
+        />
+      </span>
+    );
   if (footer && division && branding)
     return (
       <span className="division-brand-artwork" data-brand-edition={division.id}>

@@ -1,5 +1,5 @@
 export const divisionNames = {
-  construction: 'RGC Construction',
+  construction: 'YAM Estimation',
   technology: 'RGC Tech and AI',
   healthcare: 'RGC Healthcare Management',
 } as const;

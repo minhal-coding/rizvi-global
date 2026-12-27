@@ -6,7 +6,9 @@ import { divisions } from '@/content/divisions';
 
 const division = divisions.find((item) => item.id === site.edition);
 const title = division
-  ? `${division.title} | ${site.name}`
+  ? site.edition === 'construction'
+    ? `${division.title} | Construction Estimating & Takeoffs`
+    : `${division.title} | ${site.name}`
   : `${site.name} | Three disciplines. One shared vision.`;
 
 export const metadata: Metadata = {

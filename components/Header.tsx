@@ -55,7 +55,8 @@ const panels: Record<
               ]
             : []),
           {
-            label: 'Contact the division',
+            label:
+              site.edition === 'construction' ? 'Contact YAM Estimation' : 'Contact the division',
             href: '/contact',
             detail: 'Start a business conversation',
           },

@@ -67,6 +67,20 @@ for (const route of routes) {
   assert.ok(title, `Missing title: ${route}`);
   assert.ok(!titles.has(title), `Duplicate title: ${title}`);
   titles.add(title);
+  const construction = sites?.some(
+    (website) =>
+      website.edition === 'construction' &&
+      (!website.prefix || route === website.prefix || route.startsWith(`${website.prefix}/`)),
+  );
+  if (construction) {
+    assert.ok(title.includes('YAM Estimation'), `YAM page title: ${route}`);
+    assert.ok(!html.includes('RGC Construction'), `Retired construction brand: ${route}`);
+    if (route === 'services' || route === 'construction/services') {
+      assert.ok(html.includes('Starting at $50'), 'Basic takeoff starting price');
+      assert.ok(html.includes('Starting at $120'), 'Standard takeoff starting price');
+      assert.ok(html.includes('not fixed project fees'), 'Starting prices are qualified');
+    }
+  }
   assert.ok(html.includes('name="description"'), `Missing description: ${route}`);
   if (
     route === 'healthcare/services' ||
@@ -121,7 +135,10 @@ assert.ok(existsSync(join(root, '.nojekyll')));
 assert.ok(readFileSync(join(root, 'robots.txt'), 'utf8').includes('Disallow: /'));
 for (const site of sites || []) {
   const html = readFileSync(join(root, site.prefix, 'index.html'), 'utf8');
-  assert.ok(html.includes('Rizvi Global Consulting'), `Full company name: ${site.edition}`);
+  assert.ok(
+    html.includes(site.edition === 'construction' ? 'YAM Estimation' : 'Rizvi Global Consulting'),
+    `Website brand: ${site.edition}`,
+  );
   assert.ok(!html.includes('Rizvi Global Consulting Consulting'));
   if (site.edition === 'parent' && sites.length === 4) {
     assert.ok(!html.includes('Discover, scope, execute'));

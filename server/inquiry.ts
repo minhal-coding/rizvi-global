@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { EMAIL, validateInquiry } from '../lib/validation.ts';
+import { divisionNames } from '../content/division-names.ts';
 import { allowRequest, limiterConfigured } from './rate-limit.ts';
 
 type Dependencies = {
@@ -110,10 +111,7 @@ export async function handleInquiry(
         from: env.INQUIRY_FROM,
         to: [env.INQUIRY_TO],
         reply_to: data.email,
-        subject:
-          data.kind === 'quote'
-            ? 'Rizvi Global Consulting — construction estimate inquiry'
-            : 'Rizvi Global Consulting — business inquiry',
+        subject: `${data.kind === 'quote' || data.interest === divisionNames.construction ? divisionNames.construction : 'Rizvi Global Consulting'} — ${data.kind === 'quote' ? 'construction estimate' : 'business'} inquiry`,
         text: details,
       }),
       signal: AbortSignal.timeout(10000),

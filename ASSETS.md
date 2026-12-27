@@ -1,5 +1,9 @@
 # Asset sources
 
+## YAM Estimation identity
+
+The owner supplied `Untitled design (1).png` (white/gold) and `Untitled design.png` (black/gold) and requested the existing YAM logo only. The header uses the matching previously cropped YAM PNG from the owner's local YAM website project; the footer preserves the supplied black/gold PNG. The matching previously prepared transparent YAM monogram is used for division cards and proportional browser/Apple icon encodings. No new or generated YAM logo is published. Assets use `public/images/brand/yam-estimation-*`; originals and temporary review files stay outside Git.
+
 ## Existing company construction content
 
 The owner explicitly authorized reuse of content and images from [yamestimation.com](https://yamestimation.com/) for this website. Construction trade coverage, indicative USD pricing, typical turnaround and six already-public takeoff samples were reused on that basis. Contact links are routed to Rizvi Global Consulting’s forms. No private business source documents were added.

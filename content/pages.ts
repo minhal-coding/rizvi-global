@@ -32,11 +32,11 @@ const catalog: Record<string, PageContent> = {
   construction: {
     title: 'Clarity before construction begins.',
     description:
-      'Quantity takeoffs, construction cost estimation and bid preparation support for contractors and builders.',
+      'YAM Estimation provides quantity takeoffs, construction cost estimation and bid preparation support for contractors and builders.',
     label: divisionNames.construction,
     kind: 'construction',
     intro:
-      'Organized quantities, structured estimates and bid support help contractors and builders evaluate scope and prepare commercial decisions.',
+      'YAM Estimation helps contractors, builders and specialty trades turn drawings into organized quantities, structured estimates and informed bidding decisions.',
     sections: [
       {
         label: 'Delivery',
@@ -118,7 +118,7 @@ const catalog: Record<string, PageContent> = {
   },
   privacy: {
     title: 'Privacy notice',
-    description: 'Draft privacy notice for the Rizvi Global Consulting website.',
+    description: `Draft privacy notice for the ${site.name} website.`,
     label: 'Draft · For review',
     kind: 'legal',
     intro:
@@ -144,7 +144,7 @@ const catalog: Record<string, PageContent> = {
   },
   terms: {
     title: 'Website terms',
-    description: 'Draft terms for using the Rizvi Global Consulting informational website.',
+    description: `Draft terms for using the ${site.name} informational website.`,
     label: 'Draft · For review',
     kind: 'legal',
     intro:
@@ -243,7 +243,13 @@ const parentPages: Record<string, PageContent> = {
 const divisionServices = catalog[site.edition];
 const divisionApproach: PageContent =
   site.edition === 'construction'
-    ? catalog.approach
+    ? {
+        ...catalog.approach,
+        description:
+          'How YAM Estimation reviews drawings, agrees scope, prepares takeoffs and delivers construction estimates.',
+        intro:
+          'YAM Estimation starts with your drawings, scope and bid priorities. We agree the deliverables, pricing basis and requested schedule before preparing and reviewing the estimate.',
+      }
     : {
         label: site.edition === 'healthcare' ? 'Development roadmap' : 'Our approach',
         title:
@@ -315,7 +321,22 @@ export const pages: Record<string, PageContent> = site.isParent
       },
       approach: divisionApproach,
       privacy: catalog.privacy,
-      terms: catalog.terms,
+      terms:
+        site.edition === 'construction'
+          ? {
+              ...catalog.terms,
+              sections: catalog.terms.sections
+                .filter((section) => section.title !== 'Healthcare division')
+                .map((section) =>
+                  section.title === 'Informational use'
+                    ? {
+                        ...section,
+                        body: 'This website introduces YAM Estimation’s construction estimating services. Its content is general information and does not constitute a quotation, a project agreement or professional engineering advice.',
+                      }
+                    : section,
+                ),
+            }
+          : catalog.terms,
     };
 
 export const contactRoutes = [

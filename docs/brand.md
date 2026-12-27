@@ -2,6 +2,12 @@
 
 All published company and division logo assets are PNG. Photographs remain separately optimized as WebP.
 
+## YAM Estimation rebrand
+
+The owner replaced RGC Construction with YAM Estimation and explicitly chose the existing gold YAM identity. The supplied `Untitled design (1).png` and `Untitled design.png` are the approved white and black artwork. The matching existing YAM project assets provide the previously cropped light wordmark and transparent gold monogram. No replacement symbol or regenerated logo is used.
+
+`public/images/brand/yam-estimation-logo.png` uses that existing cropped light artwork. The full black/gold supplied PNG appears in the footer as `yam-estimation-logo-on-dark.png`. The original transparent monogram supplies the parent division cards and size-specific browser and Apple icons. The header and mobile navigation use the complete gold wordmark on white; the YAM footer uses the supplied black artwork on a black surface. All adaptations preserve the original lettering, gold finish and symbol proportions. RGC's parent, technology, healthcare and portrait assets remain unchanged. The retired `rgc-construction-*` files are retained as historical assets but are no longer referenced by the active brand mapping.
+
 ## Parent identity
 
 The owner selected the navy-and-gold **RGC Global Consulting Emblem**. The company retains that identity and its existing corporate palette.

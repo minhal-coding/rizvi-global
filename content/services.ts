@@ -51,12 +51,12 @@ export const tradeCoverage = [
 export const constructionPricing = [
   {
     title: 'Basic takeoff',
-    price: 'From $50',
+    price: 'Starting at $50',
     body: 'Small residential scopes, standard measurements, and PDF and Excel deliverables.',
   },
   {
     title: 'Standard takeoff',
-    price: '$100–$250',
+    price: 'Starting at $120',
     body: 'Residential and commercial takeoffs, detailed breakdowns and editable Excel sheets.',
   },
   {

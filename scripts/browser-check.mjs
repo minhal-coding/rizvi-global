@@ -7,6 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { teamMembers, memberLocation, profileHref } from '../content/leadership.ts';
 import { getNetworkStats } from '../content/network.ts';
 import { divisionBranding } from '../content/division-branding.ts';
+import { divisionNames } from '../content/division-names.ts';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.QA_PORT || 4173);
@@ -92,7 +93,7 @@ try {
           const prefix = `${build.basePath}/${route}`;
           assert.equal(
             await page.locator('.header-inner .brand-symbol').getAttribute('src'),
-            `${prefix}${branding.markOnDark}`,
+            `${prefix}${route === 'construction' ? branding.logo : branding.markOnDark}`,
             'Each division has its own navigation logo',
           );
           assert.equal(
@@ -288,7 +289,7 @@ try {
   await expertiseMenu.click();
   await page
     .getByRole('navigation', { name: 'Expertise navigation', exact: true })
-    .getByRole('link', { name: /^RGC Construction/ })
+    .getByRole('link', { name: new RegExp(`^${divisionNames.construction}`) })
     .click();
   await page.waitForURL('**/construction/');
   await page
@@ -475,7 +476,7 @@ try {
     await page.getByLabel('Name *', { exact: true }).fill('Example Contact');
     await page.getByLabel('Work email *', { exact: true }).fill('contact@example.com');
     await page.getByLabel('Organization *', { exact: true }).fill('Example Company');
-    await page.locator('#interest').selectOption('RGC Construction');
+    await page.locator('#interest').selectOption(divisionNames.construction);
     await page
       .getByLabel('Message *', { exact: true })
       .fill('Retain this test message on delivery failure.');

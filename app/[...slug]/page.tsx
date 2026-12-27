@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
               : page?.title;
   const description =
     key === 'contact'
-      ? 'Start a business conversation with Rizvi Global Consulting. Share your project priorities and specialist consulting needs.'
+      ? `Start a business conversation with ${site.name}. Share your project priorities and specialist consulting needs.`
       : key === 'request-quote'
         ? 'Request a customized quotation for construction takeoffs, estimating and bid support.'
         : person
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: { index: indexable, follow: indexable },
     alternates: { canonical: indexable ? absoluteUrl(`/${key}`) : undefined },
     openGraph: {
-      title: `${title} | Rizvi Global Consulting`,
+      title: `${title} | ${site.name}`,
       description,
       url: absoluteUrl(`/${key}`),
       images: shareImages,

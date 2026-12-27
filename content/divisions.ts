@@ -11,7 +11,7 @@ export const divisions = [
     body: 'Estimating, quantity takeoffs and construction consulting.',
     headline: 'Clarity before construction begins.',
     introduction:
-      'Organized quantities, considered estimates and bid support for contractors and builders.',
+      'YAM Estimation provides detailed quantity takeoffs, cost estimates and bid support for contractors, builders and specialty trades.',
   },
   {
     id: 'technology',

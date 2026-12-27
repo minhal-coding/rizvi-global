@@ -243,7 +243,7 @@ export function InquiryForm({ kind }: { kind: InquiryKind }) {
             label="Area of interest"
             full
             required
-            options={interestOptions}
+            options={site.edition === 'construction' ? [interestOptions[0]] : interestOptions}
             defaultValue={
               (params.get('interest') || site.edition) === 'healthcare'
                 ? interestOptions[1]

@@ -96,16 +96,18 @@ For a different repository name, change the Pages base path/origin in `scripts/b
 
 ## Four websites and future subdomains
 
-The supplied reference websites inform service content only. Visitor navigation never points to YAM Estimation or YammTech. All four previews belong to this project:
+The construction edition now trades as YAM Estimation, replacing RGC Construction. It stays in this repository at the existing construction preview path. Visitor links open our GitHub-hosted YAM preview rather than the existing external domain. The technology reference continues to inform content only. All four previews belong to this project:
 
 | Website        | GitHub Pages preview                                                                  | Commercial aggregate path |
 | -------------- | ------------------------------------------------------------------------------------- | ------------------------- |
 | Parent company | [Rizvi Global Consulting](https://minhal-coding.github.io/rizvi-global/)              | /                         |
-| Construction   | [RGC Construction](https://minhal-coding.github.io/rizvi-global/construction/)        | /construction/            |
+| Construction   | [YAM Estimation](https://minhal-coding.github.io/rizvi-global/construction/)          | /construction/            |
 | Technology     | [RGC Tech and AI](https://minhal-coding.github.io/rizvi-global/technology/)           | /technology/              |
 | Healthcare     | [RGC Healthcare Management](https://minhal-coding.github.io/rizvi-global/healthcare/) | /healthcare/              |
 
-These are previews for future owned subdomains; no domain or DNS record has been purchased or activated. Each division has its own landing page, navigation, service catalog and inquiry flow. Construction includes authorized estimating samples. Technology and healthcare do not invent completed projects; add verified case studies when available.
+The YAM Estimation preview is ready for a later transfer to yamestimation.com; the owner will provide domain and hosting control separately. No DNS, registrar, current production website or paid service is changed by this rebrand. Each division has its own landing page, navigation, service catalog and inquiry flow. Construction includes authorized estimating samples. Technology and healthcare do not invent completed projects; add verified case studies when available.
+
+YAM's owner-approved starting prices are **Starting at $50** for basic takeoffs and **Starting at $120** for standard takeoffs. Premium estimates require a custom quotation. These are minimum prices, with final fees based on drawings, trade coverage, complexity and deadline. Inquiry delivery stays disabled until an authorized business inbox is configured; the rebrand does not activate previous third-party booking or contact details.
 
 `scripts/build-sites.mjs` builds each edition separately with its compile-time base path and CSP, then assembles the exports under one host. `out/build-config.json` records all edition roots and routes for QA. `.site-build/` is a temporary ignored directory removed after the build. Do not run concurrent Next.js development/build processes in this checkout.
 
@@ -218,7 +220,7 @@ Automated accessibility checks are evidence of tested rules, not a certification
 
 ## Service cards and portraits
 
-The RGC Construction, RGC Healthcare Management and RGC Tech and AI catalogs use the shared `ServiceCards` component, with spotlight borders, subtle hover lift and staggered reveals. Responsive grids balance incomplete rows and become single-column on mobile. Homepage and overview entries share `DivisionCards`. Each card opens the correct form and prefills a message only for a recognized public catalog title; the backend still validates submissions independently. The owner-supplied leadership portraits are optimized locally without EXIF metadata and rendered through base-aware asset URLs. See [docs/service-cards.md](docs/service-cards.md) for reference, fidelity and verification details.
+The YAM Estimation, RGC Healthcare Management and RGC Tech and AI catalogs use the shared `ServiceCards` component, with spotlight borders, subtle hover lift and staggered reveals. Responsive grids balance incomplete rows and become single-column on mobile. Homepage and overview entries share `DivisionCards`. Each card opens the correct form and prefills a message only for a recognized public catalog title; the backend still validates submissions independently. The owner-supplied leadership portraits are optimized locally without EXIF metadata and rendered through base-aware asset URLs. See [docs/service-cards.md](docs/service-cards.md) for reference, fidelity and verification details.
 
 ## Content security policy
 

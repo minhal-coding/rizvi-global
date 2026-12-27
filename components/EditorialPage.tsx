@@ -91,9 +91,10 @@ export function EditorialPage({ page }: { page: PageContent }) {
               />
               <ServiceCards items={constructionPricing} division="construction" pricing />
               <p className="note-band">
-                Pricing is in USD and depends on the agreed scope. Typical turnaround is 24–48 hours
-                for suitable projects after receipt of the required information. Fees, deliverables
-                and timing are confirmed in your quotation.
+                Starting prices are in USD and are minimums, not fixed project fees. Final pricing
+                depends on the drawings, trade coverage, complexity and deadline. Typical turnaround
+                is 24–48 hours for suitable projects after receipt of the required information.
+                Fees, deliverables and timing are confirmed in your quotation.
               </p>
             </section>
           </>

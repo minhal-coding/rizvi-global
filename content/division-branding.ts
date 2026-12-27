@@ -1,13 +1,13 @@
-// Owner-supplied division artwork. The parent company retains its selected emblem.
+// Public brand assets. Construction trades as YAM Estimation; the other identities stay distinct.
 export const divisionBranding = {
   construction: {
-    logo: '/images/brand/rgc-construction-logo.png',
-    logoOnDark: '/images/brand/rgc-construction-logo-on-dark.png',
-    width: 890,
-    height: 680,
-    mark: '/images/brand/rgc-construction-mark.png',
-    markOnDark: '/images/brand/rgc-construction-mark-on-dark.png',
-    iconPrefix: '/images/brand/rgc-construction',
+    logo: '/images/brand/yam-estimation-logo.png',
+    logoOnDark: '/images/brand/yam-estimation-logo-on-dark.png',
+    width: 1125,
+    height: 675,
+    mark: '/images/brand/yam-estimation-mark.png',
+    markOnDark: '/images/brand/yam-estimation-mark-on-dark.png',
+    iconPrefix: '/images/brand/yam-estimation',
   },
   technology: {
     logo: '/images/brand/rgc-technology-logo.png',

@@ -8,7 +8,15 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
   return (
     <div className="container contact-layout">
       <div className="contact-copy">
-        <p className="eyebrow">{quote ? 'Construction project inquiry' : 'Get in touch'}</p>
+        <p className="eyebrow">
+          {site.edition === 'construction'
+            ? quote
+              ? 'YAM Estimation · Estimate request'
+              : 'Contact YAM Estimation'
+            : quote
+              ? 'Construction project inquiry'
+              : 'Get in touch'}
+        </p>
         <h1>
           {quote
             ? 'Let’s bring clarity to your project scope.'
@@ -21,7 +29,9 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
               ? 'Connect with the Rizvi Global Consulting team about our company, divisions or business opportunities.'
               : site.edition === 'healthcare'
                 ? 'Discuss your practice’s operational priorities with our developing healthcare management division. Share business information only.'
-                : 'Tell us what you are working on and where specialist support could help.'}
+                : site.edition === 'construction'
+                  ? 'Tell YAM Estimation about your drawings, trades and bid requirements. We will review the scope and prepare a project-specific quotation.'
+                  : 'Tell us what you are working on and where specialist support could help.'}
         </p>
         <p>
           {quote
