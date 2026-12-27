@@ -131,7 +131,14 @@ try {
           scale: 'css',
         });
       if (landings.includes(route) && height >= 568 && width <= 440) {
-        const openingLink = await page.locator('.enterprise-hero .text-link').boundingBox();
+        const openingLink = await page
+          .locator(
+            route === 'construction'
+              ? '.yam-hero .button-row .button'
+              : '.enterprise-hero .text-link',
+          )
+          .last()
+          .boundingBox();
         assert.ok(
           openingLink && openingLink.y + openingLink.height <= height,
           `Opening actions fit the portrait viewport: ${route || 'parent'} ${width}x${height}`,

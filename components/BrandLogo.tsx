@@ -11,10 +11,10 @@ export function BrandLogo({ footer = false }: { footer?: boolean }) {
       <span className="yam-brand-lockup" data-brand-edition="construction">
         <Image
           className="brand-symbol"
-          src={asset(branding.logo)}
+          src={asset(branding.logoOnDark)}
           alt="YAM Estimation logo"
-          width={1552}
-          height={453}
+          width={1125}
+          height={675}
           loading="eager"
           sizes="(max-width: 360px) 170px, 200px"
         />

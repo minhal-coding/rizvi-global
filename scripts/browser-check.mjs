@@ -93,7 +93,7 @@ try {
           const prefix = `${build.basePath}/${route}`;
           assert.equal(
             await page.locator('.header-inner .brand-symbol').getAttribute('src'),
-            `${prefix}${route === 'construction' ? branding.logo : branding.markOnDark}`,
+            `${prefix}${route === 'construction' ? branding.logoOnDark : branding.markOnDark}`,
             'Each division has its own navigation logo',
           );
           assert.equal(
@@ -108,6 +108,21 @@ try {
           );
         }
         await page.locator('.hero-image img').evaluate((image) => image.decode());
+        if (route === 'construction') {
+          assert.ok(
+            await page.locator('.yam-drawing-sheet').evaluate((frame) => {
+              const sheet = frame.getBoundingClientRect();
+              const image = frame.querySelector('img').getBoundingClientRect();
+              return (
+                image.left >= sheet.left &&
+                image.top >= sheet.top &&
+                image.right <= sheet.right + 1 &&
+                image.bottom <= sheet.bottom + 1
+              );
+            }),
+            `YAM drawing stays inside its paper frame at ${width}px`,
+          );
+        }
         if (route) await page.screenshot({ path: `${output}/${route}-home-${width}.png` });
         if (!route) {
           assert.equal(
@@ -626,6 +641,49 @@ try {
     'none',
     'Reduced motion disables card lift',
   );
+  await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
+  await motionPage.goto(`${base}/construction/`);
+  await motionPage.evaluate(() => document.fonts.ready);
+  assert.match(
+    await motionPage.locator('h1').evaluate((element) => getComputedStyle(element).fontFamily),
+    /Bebas Neue/,
+    'YAM uses its independent display typography',
+  );
+  assert.match(
+    await motionPage.locator('body').evaluate((element) => getComputedStyle(element).fontFamily),
+    /Manrope/,
+    'YAM body typography is locally served Manrope',
+  );
+  await motionPage.getByRole('button', { name: 'Replay drawing animation' }).click();
+  await motionPage.waitForFunction(() =>
+    [...document.querySelectorAll('.yam-measure-path')].some((path) =>
+      path
+        .getAnimations()
+        .some((animation) => animation.playState === 'running' && animation.currentTime > 100),
+    ),
+  );
+  await motionPage.waitForFunction(() =>
+    document
+      .querySelector('.yam-drawing-sheet')
+      .getAnimations({ subtree: true })
+      .every((animation) => animation.playState !== 'running'),
+  );
+  await motionPage.getByRole('button', { name: 'Replay drawing animation' }).click();
+  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
+  await motionPage.waitForFunction(
+    () =>
+      document.querySelector('.yam-drawing-sheet').getAnimations({ subtree: true }).length === 0,
+  );
+  await motionPage.getByRole('button', { name: 'Replay drawing animation' }).click();
+  assert.equal(
+    await motionPage
+      .locator('.yam-drawing-sheet')
+      .evaluate((element) => element.getAnimations({ subtree: true }).length),
+    0,
+    'Reduced motion prevents drawing replay',
+  );
+  await motionPage.screenshot({ path: `${output}/yam-home-1440.png`, fullPage: true });
+  assert.deepEqual(motionErrors, [], 'YAM animation runtime errors');
   await motionContext.close();
   await page.setViewportSize({ width: 1036, height: 1518 });
   await page.goto(`${base}/`);

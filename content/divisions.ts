@@ -9,7 +9,7 @@ export const divisions = [
     image: 'architecture.webp',
     alt: 'Conceptual white architectural facade',
     body: 'Estimating, quantity takeoffs and construction consulting.',
-    headline: 'Clarity before construction begins.',
+    headline: 'Every detail. A better bid.',
     introduction:
       'YAM Estimation provides detailed quantity takeoffs, cost estimates and bid support for contractors, builders and specialty trades.',
   },

@@ -18,9 +18,13 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
               : 'Get in touch'}
         </p>
         <h1>
-          {quote
-            ? 'Let’s bring clarity to your project scope.'
-            : 'A conversation is a good place to start.'}
+          {site.edition === 'construction'
+            ? quote
+              ? 'Your next bid. Starts here.'
+              : 'Let’s talk about the scope.'
+            : quote
+              ? 'Let’s bring clarity to your project scope.'
+              : 'A conversation is a good place to start.'}
         </h1>
         <p>
           {quote

@@ -1,0 +1,1015 @@
+@import '@fontsource/bebas-neue/latin-400.css';
+@import '@fontsource-variable/manrope';
+
+/* YAM has its own editorial identity; these tokens never style another edition. */
+[data-site-edition='construction'] {
+  --yam-charcoal: #151713;
+  --yam-black: #0b0d0a;
+  --yam-ivory: #f2efe6;
+  --yam-gold: #d6b66e;
+  --yam-gold-ink: #795820;
+  --ink: #151713;
+  --slate: #55594f;
+  --navy: #151713;
+  --paper: #f2efe6;
+  --line: #ccc8bb;
+  --teal: #795820;
+  --teal-dark: #795820;
+  --brand-gold: #d6b66e;
+  color: var(--ink);
+  background: var(--yam-ivory);
+  font-family: 'Manrope Variable', Arial, sans-serif;
+}
+[data-site-edition='construction'] :is(h1, h2, h3) {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+[data-site-edition='construction'] :is(button, input, select, textarea) {
+  font-family: 'Manrope Variable', Arial, sans-serif;
+}
+[data-site-edition='construction'] .button {
+  border-radius: 2px;
+  background: var(--yam-gold);
+  border: 1px solid var(--yam-gold);
+  color: var(--yam-black);
+  font:
+    400 22px/1.1 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.045em;
+  min-height: 54px;
+  padding: 17px 25px;
+  gap: 16px;
+}
+[data-site-edition='construction'] .button:hover {
+  background: #e7ca87;
+  border-color: #e7ca87;
+  transform: translateY(-3px);
+}
+[data-site-edition='construction'] .button svg {
+  transition: transform 0.25s;
+}
+[data-site-edition='construction'] .button:hover svg {
+  transform: translateX(4px);
+}
+[data-site-edition='construction'] .button-outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction'] .button-outline:hover {
+  background: var(--yam-ivory);
+  border-color: var(--yam-ivory);
+  color: var(--yam-black);
+}
+[data-site-edition='construction'] .text-link {
+  font:
+    400 24px/1.2 'Bebas Neue',
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  color: var(--yam-gold-ink);
+  min-height: 44px;
+}
+[data-site-edition='construction'] .text-link:hover {
+  color: var(--ink);
+}
+[data-site-edition='construction'] .section {
+  padding-block: clamp(64px, 7.2vw, 110px);
+}
+[data-site-edition='construction'] :focus-visible {
+  outline-color: var(--yam-gold-ink);
+}
+[data-site-edition='construction'] ::selection {
+  color: #0b0d0a;
+  background: #d6b66e;
+}
+
+/* The original supplied black artwork is framed to show its complete gold logo. */
+[data-site-edition='construction'] .enterprise-header {
+  background: #000;
+  color: var(--yam-ivory);
+  border-bottom: 1px solid #d6b66e35;
+}
+[data-site-edition='construction'] .enterprise-header .header-inner {
+  min-height: 92px;
+  padding-block: 7px;
+  gap: 28px;
+}
+[data-site-edition='construction'] .yam-brand-lockup,
+[data-site-edition='construction'] .division-brand-artwork {
+  display: block;
+  position: relative;
+  width: 205px;
+  aspect-ratio: 660 / 250;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+[data-site-edition='construction'] .yam-brand-lockup .brand-symbol,
+[data-site-edition='construction'] .division-brand-artwork img {
+  position: absolute;
+  display: block;
+  width: 170.45455%;
+  height: auto;
+  max-width: none;
+  left: -34.84849%;
+  top: -82.4%;
+  object-fit: initial;
+}
+[data-site-edition='construction']
+  .enterprise-header
+  :is(.desktop-nav > a, .nav-trigger, .header-contact, .menu-toggle) {
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction']
+  .enterprise-header
+  :is(.desktop-nav > a, .nav-trigger, .header-contact) {
+  font:
+    400 22px/1.15 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+[data-site-edition='construction'] .enterprise-header .header-cta {
+  font-size: 22px;
+  padding: 15px 24px;
+}
+[data-site-edition='construction'] .enterprise-header :is(a, button):focus-visible {
+  outline-color: var(--yam-gold);
+}
+[data-site-edition='construction'] .enterprise-header .menu-toggle {
+  border-color: #777a6e;
+}
+[data-site-edition='construction'] .nav-limelight {
+  box-shadow: none;
+}
+[data-site-edition='construction'] .mega-panel,
+[data-site-edition='construction'] .mobile-dialog {
+  background: var(--yam-black);
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction'] .mega-intro h2 {
+  font-size: 48px;
+}
+[data-site-edition='construction'] .mega-links > a {
+  border-color: #484c40;
+}
+[data-site-edition='construction'] .mega-panel .text-link,
+[data-site-edition='construction'] .mega-links > a:hover {
+  color: var(--yam-gold);
+}
+[data-site-edition='construction'] :is(.mega-intro > p, .mega-links small) {
+  color: #c1c4b8;
+}
+[data-site-edition='construction'] .mobile-dialog .icon-button,
+[data-site-edition='construction'] .mobile-dialog nav a {
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction'] .mobile-dialog nav > a {
+  font:
+    400 32px/1.25 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.03em;
+}
+[data-site-edition='construction'] .mobile-dialog [aria-current] {
+  color: var(--yam-gold);
+}
+
+/* First viewport: real takeoff documentation, not a stock architecture backdrop. */
+.yam-hero {
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+}
+.yam-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-block: 68px 60px;
+  min-height: 680px;
+}
+.yam-hero-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+.yam-hero-copy h1 {
+  font-size: clamp(76px, 9.3vw, 142px);
+  line-height: 0.96;
+  margin: 0 0 30px;
+  max-width: none;
+}
+.yam-hero-copy h1 span {
+  display: block;
+  animation: yam-word-arrive 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.yam-hero-copy h1 span + span {
+  color: var(--yam-gold);
+  animation-delay: 140ms;
+}
+.yam-hero-copy > p {
+  max-width: 530px;
+  color: #d2d4c9;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.7;
+  margin-bottom: 34px;
+}
+.yam-hero-copy .button-row {
+  gap: 14px;
+}
+.yam-hero-art {
+  margin: 0;
+  min-width: 0;
+  padding: 30px 28px 12px;
+  perspective: 1200px;
+}
+.yam-drawing-sheet {
+  position: relative;
+  background: #eeece5;
+  border: 13px solid #eeece5;
+  transform: rotateX(var(--drawing-x, 0deg)) rotateY(var(--drawing-y, 0deg)) rotate(-5deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    15px 20px 0 -5px #aca99b,
+    24px 42px 50px #0008;
+}
+.yam-plan-image {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1.02;
+}
+.yam-plan-image img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+}
+.yam-measure-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ac771d;
+  stroke-width: 2;
+  pointer-events: none;
+}
+.yam-measure-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.yam-measure-dashed {
+  stroke-width: 2.5;
+}
+.yam-scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10%;
+  border-bottom: 2px solid #b28632;
+  background: #d6b66e30;
+  opacity: 0;
+  pointer-events: none;
+}
+.yam-hero-art figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 36px;
+  color: var(--yam-ivory);
+}
+.yam-hero-art figcaption strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+}
+.yam-hero-art figcaption > span > span {
+  display: block;
+  font-size: 12px;
+  color: #c2c6b8;
+  margin-top: 4px;
+}
+.yam-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 88px;
+  border: 1px solid #888c7d;
+  background: transparent;
+  color: var(--yam-ivory);
+  padding: 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.yam-replay:hover {
+  color: var(--yam-black);
+  background: var(--yam-gold);
+}
+.yam-trade-rail {
+  display: flex;
+  list-style: none;
+  margin: 0 auto;
+  padding-block: 27px;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #d6b66e80;
+  flex-wrap: wrap;
+}
+.yam-trade-rail li {
+  font:
+    400 22px/1.3 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.07em;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.yam-trade-rail li:not(:last-child)::after {
+  content: '/';
+  color: var(--yam-gold);
+}
+
+.yam-capabilities-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.3fr;
+  gap: clamp(36px, 6vw, 88px);
+}
+.yam-section-lead {
+  border-right: 1px solid var(--yam-gold);
+  padding-right: 34px;
+}
+.yam-section-lead h2 {
+  font-size: clamp(64px, 7vw, 102px);
+  margin-bottom: 28px;
+}
+.yam-section-lead > p {
+  max-width: 320px;
+  font-size: 19px;
+  margin-bottom: 28px;
+}
+.yam-service-frame {
+  border-bottom: 1px solid #65695b;
+  transition: background 0.25s;
+}
+.yam-service-frame:hover,
+.yam-service-frame:focus-within {
+  background: var(--yam-gold);
+}
+.yam-service-frame::before {
+  background: radial-gradient(
+    220px at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    #b18c3b,
+    transparent 70%
+  );
+}
+.yam-service-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) 24px;
+  gap: 25px;
+  align-items: center;
+  padding: 35px 15px;
+  color: var(--ink);
+}
+.yam-row-number {
+  font:
+    400 78px/1 'Bebas Neue',
+    Impact,
+    sans-serif;
+}
+.yam-row-copy {
+  border-left: 1px solid #9d9e92;
+  padding-left: 26px;
+  min-width: 0;
+}
+.yam-row-copy h3 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+.yam-row-copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  color: #383e30;
+}
+.yam-service-row > svg {
+  transform: rotate(-35deg);
+  transition: transform 0.25s;
+}
+.yam-service-row:hover > svg {
+  transform: translate(3px, -3px) rotate(-35deg);
+}
+
+.yam-work {
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+}
+.yam-work-heading {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr;
+  gap: 50px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.yam-work h2 {
+  font-size: clamp(56px, 6.2vw, 90px);
+}
+.yam-work-heading > p {
+  border-left: 1px solid var(--yam-gold);
+  padding-left: 30px;
+  color: #d0d2c6;
+  font-size: 19px;
+}
+.yam-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+.yam-work-link {
+  display: block;
+  color: var(--yam-ivory);
+}
+.yam-work-image {
+  background: #f5f3eb;
+  aspect-ratio: 1.35;
+  padding: 18px;
+  border: 1px solid #646853;
+}
+.yam-work-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.yam-work-link:hover img {
+  transform: scale(1.025);
+}
+.yam-work-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  font:
+    400 29px/1.2 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.yam-work-caption svg {
+  color: var(--yam-gold);
+  flex-shrink: 0;
+  transform: rotate(-35deg);
+}
+.yam-work-more {
+  display: flex;
+  justify-content: flex-end;
+  margin-block: 15px 45px;
+}
+.yam-work .text-link,
+.yam-work .text-link:hover {
+  color: var(--yam-gold);
+}
+.yam-process {
+  border-top: 1px solid var(--yam-gold);
+  padding-top: 45px;
+}
+.yam-process h2 {
+  font-size: clamp(46px, 4.5vw, 65px);
+  margin-bottom: 30px;
+}
+.yam-process ol {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 24px;
+}
+.yam-step-number {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font:
+    400 31px/1.2 'Bebas Neue',
+    Impact,
+    sans-serif;
+  color: var(--yam-gold);
+  margin-bottom: 20px;
+}
+.yam-step-number::after {
+  content: '';
+  height: 1px;
+  background: #d6b66e80;
+  flex: 1;
+}
+.yam-process h3 {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+.yam-process p {
+  color: #bdc1b4;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.yam-prices h2 {
+  font-size: clamp(58px, 6.2vw, 90px);
+  margin-bottom: 40px;
+}
+.yam-price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #64695b;
+  padding-block: 28px;
+}
+.yam-price-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline: 30px;
+  min-width: 0;
+}
+.yam-price-column:first-child {
+  padding-left: 0;
+}
+.yam-price-column:last-child {
+  padding-right: 0;
+}
+.yam-price-column + .yam-price-column {
+  border-left: 1px solid #8d9183;
+}
+.yam-price-column h3 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+.yam-price-column .yam-price {
+  font:
+    400 38px/1.1 'Bebas Neue',
+    Impact,
+    sans-serif;
+  color: var(--yam-gold-ink);
+  margin-bottom: 24px;
+}
+.yam-price-column > p:not(.yam-price) {
+  color: #444a3c;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.yam-price-column .text-link {
+  margin-top: auto;
+  color: var(--ink);
+  border-bottom: 2px solid var(--yam-gold);
+}
+.yam-pricing-note {
+  font-size: 15px;
+  margin-top: 24px;
+}
+[data-site-edition='construction'] .yam-cta {
+  background: var(--yam-gold);
+  color: var(--yam-black);
+  padding-block: 60px;
+}
+.yam-cta-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 45px;
+  align-items: center;
+}
+.yam-cta h2 {
+  color: var(--yam-black);
+  font-size: clamp(48px, 5.6vw, 82px);
+  max-width: none;
+  margin: 0 0 16px;
+}
+.yam-cta p {
+  color: #25291e;
+  margin: 0;
+  font-size: 18px;
+}
+[data-site-edition='construction'] .yam-cta .yam-button-dark {
+  background: #11140e;
+  border-color: #11140e;
+  color: var(--yam-ivory);
+}
+
+/* The same typography and palette continue through catalogs, legal pages and forms. */
+[data-site-edition='construction'] main > .page-intro {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - 1312px) / 2));
+  padding-block: 66px 70px;
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction'] .page-intro h1 {
+  font-size: clamp(64px, 7vw, 102px);
+  max-width: 1000px;
+}
+[data-site-edition='construction'] .page-intro :is(.intro-text, .breadcrumb) {
+  color: #c7ccbb;
+}
+[data-site-edition='construction'] .page-intro .eyebrow {
+  color: var(--yam-gold);
+}
+[data-site-edition='construction'] .page-intro .button-row {
+  margin-top: 30px;
+}
+[data-site-edition='construction'] .section-heading h2 {
+  font-size: clamp(45px, 4.7vw, 68px);
+}
+[data-site-edition='construction'] .service-card {
+  border-radius: 2px;
+  border-color: #b8baab;
+  background: #faf8f1;
+  box-shadow: none;
+}
+[data-site-edition='construction'] .service-card:hover {
+  border-color: #9a793b;
+  transform: translateY(-5px);
+}
+[data-site-edition='construction'] .service-card h3 {
+  font-size: 36px;
+}
+[data-site-edition='construction'] .service-card .service-card-price {
+  font:
+    400 38px/1.2 'Bebas Neue',
+    Impact,
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: var(--yam-gold-ink);
+}
+[data-site-edition='construction'] .service-card :is(.service-card-head, .service-card-index) {
+  color: var(--yam-gold-ink);
+}
+[data-site-edition='construction'] .service-card-index {
+  font:
+    400 40px/1 'Bebas Neue',
+    Impact,
+    sans-serif;
+}
+[data-site-edition='construction'] .service-card-dark {
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+  border-color: #515644;
+}
+[data-site-edition='construction']
+  .service-card-dark
+  :is(h3, .service-card-description, .service-card-head, .service-card-index, .text-link) {
+  color: var(--yam-ivory);
+}
+[data-site-edition='construction'] .glow-frame::before {
+  background: radial-gradient(
+    230px at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    #cba85c,
+    transparent 70%
+  );
+}
+[data-site-edition='construction'] .note-band {
+  background: #e5dfce;
+  border-color: var(--yam-gold-ink);
+  color: #444936;
+}
+[data-site-edition='construction'] .process-detailed :is(h3, .step-number) {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 33px;
+}
+[data-site-edition='construction'] .faq-list summary {
+  font-size: 18px;
+}
+[data-site-edition='construction'] .sample-grid article {
+  border-color: var(--line);
+}
+[data-site-edition='construction'] .sample-grid h3 {
+  font-size: 30px;
+}
+[data-site-edition='construction'] .contact-layout {
+  padding-block: 70px 90px;
+}
+[data-site-edition='construction'] .contact-copy h1 {
+  font-size: clamp(62px, 6.1vw, 90px);
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+[data-site-edition='construction'] .inquiry-form {
+  background: #faf8f1;
+  border: 1px solid #c5c6b6;
+  border-top: 4px solid var(--yam-gold);
+  border-radius: 2px;
+  padding: clamp(22px, 3vw, 42px);
+}
+[data-site-edition='construction']
+  .inquiry-form
+  :is(input:not([type='checkbox']), select, textarea) {
+  border-radius: 1px;
+  border-color: #999f8b;
+  background: #fffefa;
+  color: #171a13;
+  font-size: 16px;
+}
+[data-site-edition='construction'] .inquiry-form :is(label, legend) {
+  color: #282d20;
+}
+[data-site-edition='construction'] .form-notice {
+  border-color: #a58a50;
+  background: #e7dfcd;
+  color: #403823;
+}
+[data-site-edition='construction'] .enterprise-footer {
+  background: #000;
+}
+[data-site-edition='construction'] .footer-main {
+  padding-block: 56px 45px;
+}
+[data-site-edition='construction'] .footer-main h2 {
+  font-size: 24px;
+  color: var(--yam-gold);
+}
+[data-site-edition='construction'] .footer-main :is(p, a),
+[data-site-edition='construction'] .footer-bottom {
+  color: #c4c7ba;
+}
+[data-site-edition='construction'] .footer-brand .brand-home {
+  margin-bottom: 16px;
+}
+[data-site-edition='construction'] .enterprise-footer a:hover {
+  color: var(--yam-gold);
+}
+
+@keyframes yam-word-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1100px) {
+  .yam-hero-grid {
+    gap: 16px;
+    min-height: 590px;
+  }
+  .yam-hero-copy h1 {
+    font-size: clamp(70px, 9vw, 112px);
+  }
+  .yam-hero-art {
+    padding-inline: 20px;
+  }
+  .yam-service-row {
+    grid-template-columns: 42px minmax(0, 1fr) 20px;
+    gap: 18px;
+    padding-inline: 0;
+  }
+  .yam-row-number {
+    font-size: 61px;
+  }
+  .yam-row-copy {
+    padding-left: 18px;
+  }
+  .yam-row-copy h3 {
+    font-size: 30px;
+  }
+  .yam-process ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+@media (max-width: 900px) {
+  .yam-hero-grid {
+    grid-template-columns: 1fr;
+    padding-block: 55px 35px;
+  }
+  .yam-hero-copy h1 {
+    font-size: clamp(82px, 14vw, 125px);
+  }
+  .yam-hero-copy > p {
+    max-width: 650px;
+  }
+  .yam-hero-art {
+    max-width: 610px;
+    width: 100%;
+    justify-self: center;
+    padding-top: 40px;
+  }
+  .yam-trade-rail {
+    justify-content: flex-start;
+    gap: 18px 28px;
+  }
+  .yam-capabilities-grid {
+    grid-template-columns: 0.75fr 1.1fr;
+    gap: 35px;
+  }
+  .yam-section-lead h2 {
+    font-size: 69px;
+  }
+  .yam-work-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .yam-work-heading > p {
+    max-width: 460px;
+  }
+  .yam-price-column {
+    padding-inline: 22px;
+  }
+  .yam-price-column h3 {
+    font-size: 31px;
+  }
+  .yam-cta-inner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .yam-cta-inner .button {
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  [data-site-edition='construction'] .enterprise-header .header-inner {
+    min-height: 82px;
+    padding-block: 8px;
+  }
+  [data-site-edition='construction'] .yam-brand-lockup {
+    width: 165px;
+  }
+  .yam-hero-grid {
+    padding-top: 42px;
+  }
+  .yam-hero-copy h1 {
+    font-size: clamp(56px, 17.5vw, 115px);
+    margin-bottom: 22px;
+  }
+  .yam-hero-copy > p {
+    font-size: 17px;
+    margin-bottom: 28px;
+  }
+  .yam-hero-copy .button-row {
+    align-items: stretch;
+  }
+  [data-site-edition='construction'] .yam-hero .button {
+    font-size: 20px;
+    padding: 15px 18px;
+  }
+  .yam-hero-art {
+    padding: 35px 24px 10px;
+  }
+  .yam-drawing-sheet {
+    border-width: 9px;
+  }
+  .yam-trade-rail {
+    padding-block: 22px;
+    gap: 13px 22px;
+  }
+  .yam-trade-rail li {
+    font-size: 18px;
+    gap: 20px;
+  }
+  .yam-capabilities-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .yam-section-lead {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .yam-section-lead h2 {
+    font-size: clamp(62px, 14vw, 94px);
+  }
+  .yam-section-lead h2 {
+    max-width: 550px;
+  }
+  .yam-service-row {
+    grid-template-columns: 40px minmax(0, 1fr) 20px;
+    padding-block: 28px;
+  }
+  .yam-row-number {
+    font-size: 57px;
+  }
+  .yam-row-copy h3 {
+    font-size: 31px;
+  }
+  .yam-row-copy p {
+    font-size: 15px;
+  }
+  .yam-work-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .yam-work-heading h2 {
+    font-size: clamp(52px, 11.5vw, 76px);
+  }
+  .yam-work-heading > p {
+    font-size: 17px;
+  }
+  .yam-work-caption {
+    font-size: 25px;
+  }
+  .yam-work-image {
+    padding: 12px;
+  }
+  .yam-work-more {
+    justify-content: flex-start;
+  }
+  .yam-process ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .yam-process p {
+    font-size: 13px;
+  }
+  .yam-price-grid {
+    grid-template-columns: 1fr;
+    padding-block: 0;
+  }
+  .yam-price-column,
+  .yam-price-column:first-child,
+  .yam-price-column:last-child {
+    padding: 27px 0;
+  }
+  .yam-price-column + .yam-price-column {
+    border-left: 0;
+    border-top: 1px solid #b2b5a4;
+  }
+  .yam-price-column h3 {
+    font-size: 35px;
+  }
+  .yam-price-column .yam-price {
+    font-size: 38px;
+    margin-bottom: 14px;
+  }
+  .yam-price-column > p:not(.yam-price) {
+    margin-bottom: 18px;
+  }
+  [data-site-edition='construction'] .yam-cta {
+    padding-block: 44px;
+  }
+  .yam-cta h2 {
+    font-size: clamp(47px, 11.4vw, 70px);
+  }
+  .yam-cta p {
+    font-size: 16px;
+  }
+  [data-site-edition='construction'] .page-intro h1 {
+    font-size: 62px;
+  }
+  [data-site-edition='construction'] .section-heading h2 {
+    font-size: 46px;
+  }
+  [data-site-edition='construction'] .contact-copy h1 {
+    font-size: 63px;
+  }
+  [data-site-edition='construction'] .contact-layout {
+    padding-block: 46px 60px;
+  }
+}
+@media (max-width: 360px) {
+  [data-site-edition='construction'] .yam-brand-lockup {
+    width: 145px;
+  }
+  .yam-hero-copy .button-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .yam-service-row {
+    grid-template-columns: 30px minmax(0, 1fr) 20px;
+    gap: 12px;
+  }
+  .yam-row-copy {
+    padding-left: 12px;
+  }
+  .yam-row-number {
+    font-size: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yam-home *,
+  [data-site-edition='construction'] .yam-brand-lockup * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .yam-drawing-sheet {
+    transform: none;
+  }
+}

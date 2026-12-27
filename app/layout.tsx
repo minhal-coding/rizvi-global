@@ -14,6 +14,7 @@ import './group.css';
 import './team-network.css';
 import './division-brand.css';
 import './healthcare.css';
+import './yam.css';
 
 const iconPrefix = getDivisionBranding(site.edition)?.iconPrefix || '/images/brand/rgc';
 
@@ -21,7 +22,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0d1723',
+  themeColor: site.edition === 'construction' ? '#151713' : '#0d1723',
 };
 
 export const metadata: Metadata = {

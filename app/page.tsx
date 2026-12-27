@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { HomePage } from '@/components/HomePage';
 import { DivisionHome } from '@/components/DivisionHome';
+import { YamHome } from '@/components/YamHome';
 import { absoluteUrl, shareImages, site } from '@/content/site';
 import { divisions } from '@/content/divisions';
 
@@ -25,5 +26,11 @@ export const metadata: Metadata = {
   },
 };
 export default function Home() {
-  return site.isParent ? <HomePage /> : <DivisionHome />;
+  return site.isParent ? (
+    <HomePage />
+  ) : site.edition === 'construction' ? (
+    <YamHome />
+  ) : (
+    <DivisionHome />
+  );
 }

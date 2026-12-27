@@ -241,14 +241,20 @@ export function Header() {
           <span ref={indicator} className="nav-limelight" aria-hidden="true" />
         </nav>
         <Link className="header-contact" href="/contact" onClick={close}>
-          Contact us
+          {site.edition === 'construction' ? 'Contact' : 'Contact us'}
         </Link>
-        <Link className="button header-cta shiny-link" href="/contact" onClick={close}>
+        <Link
+          className="button header-cta shiny-link"
+          href={site.edition === 'construction' ? '/request-quote' : '/contact'}
+          onClick={close}
+        >
           {site.isParent
             ? 'Get in touch'
-            : site.edition === 'healthcare'
-              ? 'Discuss your practice'
-              : 'Discuss your project'}
+            : site.edition === 'construction'
+              ? 'Request an estimate'
+              : site.edition === 'healthcare'
+                ? 'Discuss your practice'
+                : 'Discuss your project'}
         </Link>
         <button
           className="menu-toggle"
@@ -335,12 +341,18 @@ export function Header() {
               </div>
             )}
           </nav>
-          <Link className="button shiny-link" href="/contact" onClick={close}>
+          <Link
+            className="button shiny-link"
+            href={site.edition === 'construction' ? '/request-quote' : '/contact'}
+            onClick={close}
+          >
             {site.isParent
               ? 'Get in touch'
-              : site.edition === 'healthcare'
-                ? 'Discuss your practice'
-                : 'Discuss your project'}
+              : site.edition === 'construction'
+                ? 'Request an estimate'
+                : site.edition === 'healthcare'
+                  ? 'Discuss your practice'
+                  : 'Discuss your project'}
           </Link>
         </div>
       </dialog>

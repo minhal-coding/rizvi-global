@@ -51,7 +51,11 @@ export function Footer() {
         <span>
           © {new Date().getUTCFullYear()} {site.name}. All rights reserved.
         </span>
-        <span>Development preview · Public launch pending</span>
+        <span>
+          {site.edition === 'construction'
+            ? 'Construction estimating & takeoffs'
+            : 'Development preview · Public launch pending'}
+        </span>
       </div>
     </footer>
   );

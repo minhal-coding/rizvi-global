@@ -109,6 +109,8 @@ The YAM Estimation preview is ready for a later transfer to yamestimation.com; t
 
 YAM's owner-approved starting prices are **Starting at $50** for basic takeoffs and **Starting at $120** for standard takeoffs. Premium estimates require a custom quotation. These are minimum prices, with final fees based on drawings, trade coverage, complexity and deadline. Inquiry delivery stays disabled until an authorized business inbox is configured; the rebrand does not activate previous third-party booking or contact details.
 
+YAM has its own charcoal, gold and ivory identity, Bebas Neue/Manrope typography, editorial service rows and real estimating samples. Its React drawing animation is finite, replayable and respects reduced-motion preferences. The original supplied gold logo remains intact. See [the YAM design system](docs/yam-design.md). Other editions keep their existing visual systems.
+
 `scripts/build-sites.mjs` builds each edition separately with its compile-time base path and CSP, then assembles the exports under one host. `out/build-config.json` records all edition roots and routes for QA. `.site-build/` is a temporary ignored directory removed after the build. Do not run concurrent Next.js development/build processes in this checkout.
 
 For separate subdomains later, create four static-host projects from this repository. Set each project's build command to `npm run build:site` and output directory to `out`. Configure these public build variables:

@@ -5,6 +5,7 @@ import { leadership } from '@/content/leadership';
 import { TeamCard } from './TeamCard';
 import { processSteps } from '@/content/services';
 import { Reveal } from './motion/Reveal';
+import { YamCTA } from './YamCTA';
 
 export function TextLink({
   href,
@@ -55,6 +56,7 @@ export function Team() {
   );
 }
 export function CTA() {
+  if (site.edition === 'construction') return <YamCTA />;
   return (
     <section className="cta-band">
       <div className="container">

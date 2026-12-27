@@ -1,38 +1,5 @@
 /* Transparent PNG knockout marks sit directly on the navy brand surfaces. */
-/* YAM uses the owner's supplied gold-on-white header and black/gold footer artwork. */
-[data-site-edition='construction'] .enterprise-header {
-  color: var(--ink);
-  background: #fff;
-  border-bottom-color: var(--line);
-}
-[data-site-edition='construction'] .enterprise-header .desktop-nav > a,
-[data-site-edition='construction'] .enterprise-header .nav-trigger,
-[data-site-edition='construction'] .enterprise-header .header-contact,
-[data-site-edition='construction'] .enterprise-header .menu-toggle {
-  color: var(--ink);
-}
-[data-site-edition='construction'] .enterprise-header .menu-toggle {
-  border-color: var(--line);
-}
-[data-site-edition='construction'] .mega-panel {
-  color: #fff;
-}
-.yam-brand-lockup .brand-symbol {
-  width: 200px;
-  height: auto;
-  object-fit: contain;
-}
-[data-site-edition='construction'] .mobile-dialog {
-  background: #fff;
-  color: var(--ink);
-}
-[data-site-edition='construction'] .mobile-dialog .icon-button,
-[data-site-edition='construction'] .mobile-dialog nav a {
-  color: var(--ink);
-}
-[data-site-edition='construction'] .enterprise-footer {
-  background: #000;
-}
+/* YAM's independent visual system is scoped in yam.css. */
 .brand-lockup--division .brand-symbol {
   width: 64px;
   height: 64px;
@@ -80,9 +47,6 @@
   }
 }
 @media (max-width: 360px) {
-  .yam-brand-lockup .brand-symbol {
-    width: 170px;
-  }
   .brand-lockup--division .brand-symbol {
     width: 50px;
     height: 50px;

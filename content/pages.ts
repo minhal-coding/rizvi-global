@@ -30,7 +30,7 @@ export type PageContent = {
 };
 const catalog: Record<string, PageContent> = {
   construction: {
-    title: 'Clarity before construction begins.',
+    title: 'Built around your next bid.',
     description:
       'YAM Estimation provides quantity takeoffs, construction cost estimation and bid preparation support for contractors and builders.',
     label: divisionNames.construction,
