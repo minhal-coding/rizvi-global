@@ -52,6 +52,7 @@ export const nav = site.isParent
     ]
   : [
       { label: 'Home', href: '/' },
+      ...(edition === 'construction' ? [{ label: 'Portfolio', href: '/portfolio' }] : []),
       { label: site.edition === 'healthcare' ? 'Planned services' : 'Services', href: '/services' },
       ...(site.edition === 'healthcare'
         ? [{ label: 'Practice packages', href: '/services#practice-packages' }]

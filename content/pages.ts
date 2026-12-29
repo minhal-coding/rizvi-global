@@ -300,6 +300,18 @@ const divisionApproach: PageContent =
 export const pages: Record<string, PageContent> = site.isParent
   ? parentPages
   : {
+      ...(site.edition === 'construction'
+        ? {
+            portfolio: {
+              title: 'Our portfolio',
+              description:
+                'Explore YAM Estimation’s residential, commercial, hospitality, multi-family, industrial and retail takeoff galleries.',
+              label: 'Portfolio',
+              intro: 'Original takeoff drawings from YAM Estimation’s existing portfolio.',
+              sections: [],
+            },
+          }
+        : {}),
       services: {
         ...divisionServices,
         sections: divisionServices.sections.map((section) =>

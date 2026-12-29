@@ -1,0 +1,403 @@
+/* Original YAM brand assets and takeoff galleries. Only the construction edition uses these classes. */
+.yam-brands {
+  background: var(--yam-black);
+  color: var(--yam-ivory);
+  padding-block: 58px;
+  overflow: hidden;
+}
+.yam-brands-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: end;
+  margin-bottom: 30px;
+}
+.yam-brands h2 {
+  font-size: clamp(37px, 4vw, 58px);
+  margin-bottom: 14px;
+}
+.yam-brands .eyebrow {
+  color: var(--yam-gold);
+}
+.yam-brands-header p:last-child {
+  margin-bottom: 0;
+  color: #d0d2c6;
+}
+.yam-brand-viewport {
+  overflow: hidden;
+  padding-block: 5px;
+}
+.yam-brand-viewport[data-paused='true'] {
+  overflow-x: auto;
+}
+.yam-brand-track {
+  display: flex;
+  width: max-content;
+  animation: yam-brands-scroll 42s linear infinite;
+  animation-play-state: paused;
+}
+.yam-brand-track[data-running='true'] {
+  animation-play-state: running;
+}
+.yam-brand-viewport:hover .yam-brand-track,
+.yam-brand-viewport:focus-within .yam-brand-track {
+  animation-play-state: paused;
+}
+.yam-brand-group {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 0 18px 0 0;
+  margin: 0;
+  flex-shrink: 0;
+}
+.yam-brand-group li {
+  width: 205px;
+  height: 120px;
+  background: #20241b;
+  padding: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 3px solid var(--yam-gold);
+}
+.yam-brand-group img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  max-height: 100%;
+}
+@keyframes yam-brands-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.yam-delivery-highlights {
+  padding-block: 52px;
+  border-bottom: 1px solid var(--line);
+}
+.yam-delivery-highlights > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.yam-delivery-highlights h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+.yam-delivery-highlights p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--slate);
+  margin-bottom: 0;
+}
+.yam-portfolio-intro h1 {
+  font-size: clamp(70px, 10vw, 140px);
+}
+.yam-portfolio-section {
+  padding-bottom: 80px;
+}
+.yam-portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.yam-portfolio-filters button {
+  min-height: 44px;
+  padding: 10px 17px;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #8a8b7d;
+  font-size: 14px;
+}
+.yam-portfolio-filters button[aria-pressed='true'] {
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+  border-color: var(--yam-charcoal);
+}
+.yam-portfolio-count,
+.yam-portfolio-note {
+  font-size: 14px;
+  color: var(--slate);
+}
+.yam-portfolio-note {
+  margin-top: 28px;
+  max-width: 760px;
+  line-height: 1.7;
+}
+.yam-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.yam-project-grid > div {
+  height: 100%;
+  min-width: 0;
+}
+[data-site-edition='construction'] .yam-project-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 1px solid #8b8b7b;
+  border-radius: 0;
+  color: inherit;
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.yam-project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--yam-gold);
+}
+.yam-project-cover {
+  display: block;
+  aspect-ratio: 1.2;
+  width: 100%;
+  background: #fff;
+  padding: 14px;
+  overflow: hidden;
+}
+.yam-project-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s;
+}
+.yam-project-card:hover img {
+  transform: scale(1.025);
+}
+.yam-project-description {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 24px;
+  flex: 1;
+  width: 100%;
+}
+.yam-project-description .eyebrow {
+  color: var(--yam-gold-ink);
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.yam-work .yam-project-description .eyebrow {
+  color: var(--yam-gold);
+}
+.yam-project-title {
+  display: block;
+  font:
+    400 33px/1.1 'Bebas Neue',
+    Impact,
+    sans-serif;
+  margin-bottom: 23px;
+}
+.yam-project-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  margin-top: auto;
+  font-size: 13px;
+}
+.yam-project-action svg {
+  color: var(--yam-gold-ink);
+}
+.yam-work .yam-project-action svg {
+  color: var(--yam-gold);
+}
+dialog.yam-gallery-dialog {
+  width: min(1120px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100svh - 24px);
+  padding: 0;
+  border: 1px solid #727565;
+  border-radius: 0;
+  background: var(--yam-charcoal);
+  color: var(--yam-ivory);
+  overflow-y: auto;
+}
+.yam-gallery-dialog::backdrop {
+  background: #060806e8;
+}
+.yam-gallery-content {
+  padding: 22px;
+}
+.yam-gallery-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+.yam-gallery-header h2 {
+  font-size: clamp(30px, 4vw, 45px);
+  margin: 0;
+}
+.yam-gallery-header .eyebrow {
+  color: var(--yam-gold);
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+.yam-gallery-dialog button {
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--yam-ivory);
+  background: transparent;
+  border: 1px solid #a3a591;
+}
+.yam-gallery-dialog button:hover {
+  border-color: var(--yam-gold);
+  color: var(--yam-gold);
+}
+.yam-gallery-dialog :focus-visible,
+.yam-brands :focus-visible,
+.yam-work :focus-visible {
+  outline: 2px solid var(--yam-gold);
+  outline-offset: 4px;
+}
+.yam-gallery-close {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.yam-gallery-drawing {
+  height: min(58svh, 650px);
+  background: #fff;
+  padding: 8px;
+  touch-action: pan-y pinch-zoom;
+}
+.yam-gallery-drawing img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: yam-drawing-fade 0.18s ease-out;
+}
+@keyframes yam-drawing-fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.yam-gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.yam-gallery-controls p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--yam-ivory);
+}
+.yam-gallery-controls button {
+  font-size: 22px;
+}
+.yam-gallery-controls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--yam-gold);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.yam-gallery-thumbnails {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.yam-gallery-thumbnails button {
+  padding: 3px;
+  width: 64px;
+  height: 56px;
+  background: #fff;
+}
+.yam-gallery-thumbnails button[aria-pressed='true'] {
+  outline: 2px solid var(--yam-gold);
+  outline-offset: 2px;
+}
+.yam-gallery-thumbnails img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 1000px) {
+  .yam-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .yam-brands-header {
+    display: block;
+  }
+  .yam-brand-group li {
+    width: 165px;
+    height: 100px;
+    padding: 16px;
+  }
+  .yam-delivery-highlights > div {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .yam-delivery-highlights > div > div + div {
+    border-top: 1px solid var(--line);
+    padding-top: 25px;
+  }
+  .yam-gallery-content {
+    padding: 14px;
+  }
+  .yam-gallery-header {
+    gap: 14px;
+  }
+  .yam-gallery-controls {
+    gap: 10px;
+  }
+  .yam-gallery-controls a {
+    width: 100%;
+    margin-left: 0;
+  }
+  .yam-gallery-drawing {
+    height: 46svh;
+  }
+}
+@media (max-width: 600px) {
+  .yam-project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yam-project-title {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yam-brand-track {
+    animation: none !important;
+  }
+  .yam-brand-viewport {
+    overflow-x: auto;
+  }
+  .yam-brand-duplicate {
+    display: none;
+  }
+  .yam-gallery-drawing img {
+    animation: none;
+  }
+  .yam-project-card,
+  .yam-project-cover img {
+    transition: none !important;
+    transform: none !important;
+  }
+}

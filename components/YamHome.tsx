@@ -1,11 +1,4 @@
-import Image from 'next/image';
-import { asset } from '@/content/site';
-import {
-  approvedTrades,
-  approvedSamples,
-  constructionPricing,
-  processSteps,
-} from '@/content/services';
+import { approvedTrades, constructionPricing, processSteps } from '@/content/services';
 import { serviceInquiryHref } from '@/lib/service-inquiry';
 import { yamTrackRecord } from '@/content/yam';
 import { SiteLink as Link } from './SiteLink';
@@ -15,6 +8,9 @@ import { CountUp } from './motion/CountUp';
 import { GlowFrame } from './motion/GlowFrame';
 import { YamHeroArt } from './YamHeroArt';
 import { YamCTA } from './YamCTA';
+import { YamBrandStrip } from './YamBrandStrip';
+import { YamProjectGallery } from './YamProjectGallery';
+import { yamDeliveryHighlights } from '@/content/yam-portfolio';
 
 const services = [
   {
@@ -102,6 +98,17 @@ export function YamHome() {
         </div>
       </section>
 
+      <YamBrandStrip />
+      <section className="yam-delivery-highlights" aria-label="Why YAM Estimation">
+        <div className="container">
+          {yamDeliveryHighlights.map((item) => (
+            <Reveal key={item.title}>
+              <h2>{item.title}</h2>
+              <p>{item.detail}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
       <section className="yam-capabilities section" aria-labelledby="yam-services-heading">
         <div className="container yam-capabilities-grid">
           <Reveal className="yam-section-lead">
@@ -150,39 +157,12 @@ export function YamHome() {
               <br />
               the difference.
             </h2>
-            <p>Explore examples of our takeoff documentation.</p>
+            <p>Commercial, residential and retail. Explore the drawings behind the estimate.</p>
           </Reveal>
-          <div className="yam-work-grid">
-            {[approvedSamples[0], approvedSamples[2]].map((sample, index) => (
-              <Reveal key={sample.href} delay={index * 100}>
-                <a
-                  className="yam-work-link"
-                  href={asset(sample.href)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${sample.title.toLowerCase()} (opens image in a new tab)`}
-                >
-                  <div className="yam-work-image">
-                    <Image
-                      src={asset(sample.href)}
-                      alt={sample.title}
-                      width={1080}
-                      height={1080}
-                      loading="lazy"
-                      sizes="(max-width: 760px) 90vw, 45vw"
-                    />
-                  </div>
-                  <span className="yam-work-caption">
-                    <span>{sample.title}</span>
-                    <Arrow />
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </div>
+          <YamProjectGallery featured />
           <div className="yam-work-more">
-            <Link className="text-link" href="/services#sample-work">
-              Explore estimating samples <Arrow />
+            <Link className="text-link" href="/portfolio">
+              Explore all projects <Arrow />
             </Link>
           </div>
           <div className="yam-process">

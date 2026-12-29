@@ -6,6 +6,7 @@ import { ContactPage } from '@/components/ContactPage';
 import { EditorialPage } from '@/components/EditorialPage';
 import { teamMembers } from '@/content/leadership';
 import { TeamProfile } from '@/components/TeamProfile';
+import { YamPortfolioPage } from '@/components/YamPortfolioPage';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const key = (await params).slug.join('/');
   if (contactRoutes.includes(key)) return <ContactPage quote={key === 'request-quote'} />;
+  if (site.edition === 'construction' && key === 'portfolio') return <YamPortfolioPage />;
   const person = site.isParent
     ? teamMembers.find((member) => key === `leadership/${member.slug}`)
     : undefined;

@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium, devices, webkit } from 'playwright';
 import { teamMembers } from '../content/leadership.ts';
+import { verifyYamMobileGallery } from './yam-portfolio-check.mjs';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.MOBILE_QA_PORT || 4175);
@@ -386,6 +387,7 @@ try {
   console.log(
     `Verified ${checked} route/viewports in ${engine}, 44px controls, menu restoration, touch inquiry, focused fields, 200% content text, safe areas, user zoom and reduced/light motion.`,
   );
+  await verifyYamMobileGallery(page, base, output);
   if (failures.length) console.error([...new Set(failures)].join('\n'));
   assert.deepEqual(failures, [], 'Unclipped mobile text and 44px primary touch targets');
   assert.deepEqual(runtimeErrors, [], 'Mobile runtime errors');

@@ -221,6 +221,9 @@ export function Header() {
           {(site.isParent
             ? [{ label: 'Our team', href: '/leadership' }]
             : [
+                ...(site.edition === 'construction'
+                  ? [{ label: 'Portfolio', href: '/portfolio' }]
+                  : []),
                 {
                   label: site.edition === 'healthcare' ? 'Roadmap' : 'Our approach',
                   href: '/approach',

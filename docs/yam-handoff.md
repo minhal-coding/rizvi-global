@@ -36,6 +36,8 @@ The owner has the Google Form editor and linked response sheet in their browser.
 
 ## Verification before transfer
 
-Open `/`, `/services/`, `/approach/`, `/contact/`, `/request-quote/`, `/privacy/` and `/terms/` on the staged host. Verify every logo and sample image, the mobile menu, drawing replay, scroll reveals, the one-time business counters, reduced motion and the email link. Submit a clearly labeled test contact and quote and verify the entries in Google Forms and its response sheet. CI uses intercepted test POSTs so routine builds never create fake client records.
+Open `/`, `/portfolio/`, `/services/`, `/approach/`, `/contact/`, `/request-quote/`, `/privacy/` and `/terms/` on the staged host. Verify all eight brand logos, automatic sliding, hover/focus pause and reduced motion. Test every project filter and all 22 drawings, next/previous controls, thumbnails, Escape, focus restoration and full-size links. Also check the mobile menu, drawing replay, scroll reveals, one-time business counters and email link. Submit a clearly labeled test contact and quote and verify the entries in Google Forms and its response sheet. CI uses intercepted test POSTs so routine builds never create fake client records.
+
+Portfolio and logo assets are included locally in the export, so they continue to work after the old hosting is replaced. `content/yam-portfolio.ts` controls the six galleries and brand order. Original PNG drawings are preserved in `public/images/portfolio/`, with smaller WebP previews for cards and thumbnails. The eight source logos are PNGs in `public/images/clients/`.
 
 The GitHub Actions workflow also verifies standalone root exports, repository-path and commercial aggregate builds, accessibility, mobile layouts and iPhone WebKit interactions before deployment.

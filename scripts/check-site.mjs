@@ -32,6 +32,7 @@ if (sites?.length === 4) {
       ),
     ]),
     'construction/request-quote',
+    'construction/portfolio',
   ];
   assert.deepEqual(
     [...routes].sort(),

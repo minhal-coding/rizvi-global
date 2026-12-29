@@ -15,6 +15,7 @@ import './team-network.css';
 import './division-brand.css';
 import './healthcare.css';
 import './yam.css';
+import './yam-portfolio.css';
 
 const iconPrefix = getDivisionBranding(site.edition)?.iconPrefix || '/images/brand/rgc';
 

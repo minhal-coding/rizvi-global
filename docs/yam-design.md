@@ -25,15 +25,15 @@ Service and starting-price links retain validated inquiry prefills. Pricing rema
 
 The coordinated hero, capabilities, work/process and pricing concepts define the palette, typography hierarchy, section rhythm and open layout. Review rendered desktop and mobile pages against these concrete points:
 
-| Comparison                           | Implementation                                                                               |
-| ------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Dark first viewport and gold accents | Black navigation, charcoal hero, gold second headline and action                             |
-| Distinct condensed typography        | Bebas Neue display headings with Manrope supporting text                                     |
-| Asymmetric hero and paper drawing    | Large left headline, framed takeoff on the right; vertical mobile continuation               |
-| Numbered editorial capabilities      | Three open service rows, fine rules, directional links and restrained spotlight interaction  |
-| Work and process proof               | Two approved sample images followed by the existing six-step workflow                        |
-| Pricing and closing rhythm           | Three open price columns, clear minimum-price notice, gold quote band                        |
-| Responsive continuity                | Stacked narrow layouts, stable media ratios, touch-sized controls and dark mobile navigation |
+| Comparison                           | Implementation                                                                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| Dark first viewport and gold accents | Black navigation, charcoal hero, gold second headline and action                                   |
+| Distinct condensed typography        | Bebas Neue display headings with Manrope supporting text                                           |
+| Asymmetric hero and paper drawing    | Large left headline, framed takeoff on the right; vertical mobile continuation                     |
+| Numbered editorial capabilities      | Three open service rows, fine rules, directional links and restrained spotlight interaction        |
+| Work and process proof               | Three featured project galleries, complete portfolio navigation and the existing six-step workflow |
+| Pricing and closing rhythm           | Three open price columns, clear minimum-price notice, gold quote band                              |
+| Responsive continuity                | Stacked narrow layouts, stable media ratios, touch-sized controls and dark mobile navigation       |
 
 Intentional differences from the concept illustrations preserve factual accuracy: real approved takeoff drawings replace illustrative plans; the owner's exact gold logo replaces mock-up marks; the real RGC footer link replaces illustrative group wording. No invented quantities, client metrics or project claims are introduced.
 

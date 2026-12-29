@@ -19,7 +19,26 @@ The sample images are WebP encodings of the existing public PNGs; the drawings a
 | `public/images/samples/project-5.webp` | `https://yamestimation.com/portfolio/PROJECT%205/1.png` |
 | `public/images/samples/project-6.webp` | `https://yamestimation.com/portfolio/PROJECT%206/1.png` |
 
-Company-specific ratings, accuracy statistics and client logos were not needed for the selected design. No authorization is implied for unrelated uses of third-party marks or source drawings.
+Company-specific ratings and accuracy percentages are not imported. The owner-approved business figures in `content/yam.ts` remain authoritative instead of the old site's conflicting project total.
+
+## YAM brand slider and complete portfolio
+
+The owner explicitly requested importing the existing brand slider and complete portfolio from yamestimation.com. All assets are local files; the production site does not hotlink the source domain. Original brand colors, drawing content and aspect ratios are preserved. PNG encoding removes metadata without changing content; the source Gorjana WebP is encoded as PNG to match the owner's logo-format preference.
+
+| Brand              | Public source                                     | Local PNG                               |
+| ------------------ | ------------------------------------------------- | --------------------------------------- |
+| Mavis Tyres        | `https://yamestimation.com/logos/mavis_Logo.png`  | `public/images/clients/mavis.png`       |
+| Shake Shack        | `https://yamestimation.com/logos/shake-shack.png` | `public/images/clients/shake-shack.png` |
+| Gorjana            | `https://yamestimation.com/logos/Gorjana.webp`    | `public/images/clients/gorjana.png`     |
+| 7 Eleven           | `https://yamestimation.com/logos/7-eleven.png`    | `public/images/clients/7-eleven.png`    |
+| Tim Hortons        | `https://yamestimation.com/logos/tim-horton.png`  | `public/images/clients/tim-hortons.png` |
+| Dunkin Donuts      | `https://yamestimation.com/logos/dunkin.png`      | `public/images/clients/dunkin.png`      |
+| Whole Foods Market | `https://yamestimation.com/logos/whole-foods.png` | `public/images/clients/whole-foods.png` |
+| Walmart            | `https://yamestimation.com/logos/walmart.png`     | `public/images/clients/walmart.png`     |
+
+The logos are presented as brand-related project experience, without inventing direct corporate contracts or endorsements. The six source gallery titles and categories are retained, with no inferred project addresses, completion dates, contract values or brand-to-project assignments. Each gallery contains all public drawings: residential `project%201/1.png` through `4.png`; commercial `project%202/1.png` through `4.png`; hospitality `project%203/1.png` through `4.png`; multi-family `PROJECT%204/1.png` through `4.png`; industrial `PROJECT%205/1.png` through `4.png`; retail `PROJECT%206/1.png` and `2.png`, under `https://yamestimation.com/portfolio/`. The 22 local PNGs use `public/images/portfolio/{category}-{number}.png`.
+
+The old source Calendly destination, upload form, rating and accuracy claims are not migrated. YAM retains the owner's approved starting prices, qualified turnaround, current Google Forms delivery and standalone navigation.
 
 ## Healthcare operations reference
 

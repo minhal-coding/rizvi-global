@@ -9,6 +9,7 @@ import { getNetworkStats } from '../content/network.ts';
 import { divisionBranding } from '../content/division-branding.ts';
 import { divisionNames } from '../content/division-names.ts';
 import { yamContact } from '../content/yam.ts';
+import { verifyYamPortfolio } from './yam-portfolio-check.mjs';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.QA_PORT || 4173);
@@ -262,6 +263,7 @@ try {
       }
     }
   }
+  audits += await verifyYamPortfolio(page, base, output);
   for (const edition of ['construction', 'technology', 'healthcare']) {
     await page.goto(`${base}/divisions/`);
     await page
