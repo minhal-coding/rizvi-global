@@ -19,6 +19,8 @@ Service and starting-price links retain validated inquiry prefills. Pricing rema
 
 `content/yam.ts` centralizes owner-supplied public business figures: over 35,000 projects completed across the U.S.; clients in the U.S., U.K., Australia and Canada; and over US$25 million in clients' combined 2026 revenue. The compact homepage track-record section identifies these as company-reported figures and labels revenue as client revenue. It does not attribute clients' revenue to YAM's work, imply offices in those markets, publish an uncertain client count, or include the unconfirmed 2025 range.
 
+`components/motion/CountUp.tsx` animates only the project and client-revenue figures, once per page visit when each number enters view. The 1.8-second ease-out uses IntersectionObserver and requestAnimationFrame, with DOM refs rather than frame-by-frame React renders. Reserved tabular-number space prevents layout shifts. Screen readers and visitors without JavaScript receive the final approved values; reduced motion shows final values immediately and cancels an active count. The four-markets figure remains static.
+
 ## Visual review criteria
 
 The coordinated hero, capabilities, work/process and pricing concepts define the palette, typography hierarchy, section rhythm and open layout. Review rendered desktop and mobile pages against these concrete points:

@@ -384,6 +384,22 @@
   margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
+.count-up {
+  position: relative;
+  display: inline-grid;
+  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+.count-up-sizer,
+.count-up-number {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.count-up-sizer {
+  visibility: hidden;
+}
 [data-site-edition='construction'] .yam-proof-item h3 {
   font:
     600 17px/1.5 'Manrope Variable',

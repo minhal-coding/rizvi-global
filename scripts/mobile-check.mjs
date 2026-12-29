@@ -335,6 +335,53 @@ try {
     0,
     'No WebGL context on touch devices',
   );
+  await motionPage.emulateMedia({ reducedMotion: 'no-preference' });
+  await motionPage.setViewportSize({ width: 390, height: 430 });
+  await motionPage.goto(`${base}/construction/`);
+  await motionPage.waitForFunction(() =>
+    [...document.querySelectorAll('.count-up')].every(
+      (counter) => counter.dataset.countState === 'waiting',
+    ),
+  );
+  const projectCounter = motionPage.locator('.count-up').first();
+  await projectCounter.scrollIntoViewIfNeeded();
+  await motionPage.waitForFunction(() => {
+    const counter = document.querySelector('.count-up');
+    const value = counter.querySelector('.count-up-number').textContent;
+    return counter.dataset.countState === 'running' && value !== '0+' && value !== '35,000+';
+  });
+  await motionPage.waitForFunction(
+    () => document.querySelector('.count-up').dataset.countState === 'complete',
+  );
+  assert.equal(await projectCounter.locator('.count-up-number').textContent(), '35,000+');
+  const revenueCounter = motionPage.locator('.count-up').last();
+  assert.equal(
+    await revenueCounter.getAttribute('data-count-state'),
+    'waiting',
+    'Offscreen mobile revenue waits for its own visibility',
+  );
+  await revenueCounter.scrollIntoViewIfNeeded();
+  await motionPage.waitForFunction(
+    () => [...document.querySelectorAll('.count-up')].at(-1).dataset.countState === 'running',
+  );
+  await motionPage.emulateMedia({ reducedMotion: 'reduce' });
+  await motionPage.waitForFunction(() =>
+    [...document.querySelectorAll('.count-up')].every(
+      (counter) => counter.dataset.countState === 'complete',
+    ),
+  );
+  assert.equal(
+    await revenueCounter.locator('.count-up-number').textContent(),
+    'US$25M+',
+    'Reduced motion finishes an active mobile count immediately',
+  );
+  await motionPage.setViewportSize({ width: 390, height: 844 });
+  assert.deepEqual(
+    await motionPage.evaluate(inspectLayout),
+    [],
+    'Animated figures remain within the mobile layout',
+  );
+  await motionPage.screenshot({ path: `${output}/yam-count-up-mobile.png` });
   await motionContext.close();
   console.log(
     `Verified ${checked} route/viewports in ${engine}, 44px controls, menu restoration, touch inquiry, focused fields, 200% content text, safe areas, user zoom and reduced/light motion.`,

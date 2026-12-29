@@ -11,6 +11,7 @@ import { yamTrackRecord } from '@/content/yam';
 import { SiteLink as Link } from './SiteLink';
 import { Arrow } from './Arrow';
 import { Reveal } from './motion/Reveal';
+import { CountUp } from './motion/CountUp';
 import { GlowFrame } from './motion/GlowFrame';
 import { YamHeroArt } from './YamHeroArt';
 import { YamCTA } from './YamCTA';
@@ -70,7 +71,12 @@ export function YamHome() {
           <h2 id="yam-track-record-heading">Experience across borders.</h2>
           <div className="yam-proof-grid">
             <Reveal className="yam-proof-item">
-              <p className="yam-proof-value">{yamTrackRecord.projects.value}</p>
+              <p className="yam-proof-value">
+                <CountUp
+                  amount={yamTrackRecord.projects.amount}
+                  label={yamTrackRecord.projects.value}
+                />
+              </p>
               <h3>{yamTrackRecord.projects.label}</h3>
             </Reveal>
             <Reveal className="yam-proof-item" delay={80}>
@@ -79,7 +85,15 @@ export function YamHome() {
               <p className="yam-proof-detail">{yamTrackRecord.markets.join(' · ')}</p>
             </Reveal>
             <Reveal className="yam-proof-item" delay={160}>
-              <p className="yam-proof-value">{yamTrackRecord.clientRevenue.value}</p>
+              <p className="yam-proof-value">
+                <CountUp
+                  amount={yamTrackRecord.clientRevenue.amount}
+                  label={yamTrackRecord.clientRevenue.value}
+                  prefix="US$"
+                  suffix="M+"
+                  decimals={1}
+                />
+              </p>
               <h3>{yamTrackRecord.clientRevenue.label}</h3>
               <p className="yam-proof-detail">{yamTrackRecord.clientRevenue.year}</p>
             </Reveal>

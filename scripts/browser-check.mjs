@@ -109,6 +109,11 @@ try {
         }
         await page.locator('.hero-image img').evaluate((image) => image.decode());
         if (route === 'construction') {
+          assert.deepEqual(
+            await page.locator('.count-up-number').allTextContents(),
+            ['35,000+', 'US$25M+'],
+            'Reduced motion displays approved final figures immediately',
+          );
           assert.ok(
             await page.locator('.yam-drawing-sheet').evaluate((frame) => {
               const sheet = frame.getBoundingClientRect();
@@ -654,6 +659,50 @@ try {
     /Manrope/,
     'YAM body typography is locally served Manrope',
   );
+  await motionPage.waitForFunction(() =>
+    [...document.querySelectorAll('.count-up')].every(
+      (counter) => counter.dataset.countState === 'waiting',
+    ),
+  );
+  const counterSizes = await motionPage
+    .locator('.count-up')
+    .evaluateAll((elements) =>
+      elements.map((element) => ({ width: element.offsetWidth, height: element.offsetHeight })),
+    );
+  await motionPage.locator('.count-up').first().scrollIntoViewIfNeeded();
+  await motionPage.waitForFunction(() => {
+    const counter = document.querySelector('.count-up');
+    const value = counter.querySelector('.count-up-number').textContent;
+    return counter.dataset.countState === 'running' && value !== '0+' && value !== '35,000+';
+  });
+  await motionPage.waitForFunction(() =>
+    [...document.querySelectorAll('.count-up')].every(
+      (counter) => counter.dataset.countState === 'complete',
+    ),
+  );
+  assert.deepEqual(await motionPage.locator('.count-up-number').allTextContents(), [
+    '35,000+',
+    'US$25M+',
+  ]);
+  assert.deepEqual(
+    await motionPage
+      .locator('.count-up')
+      .evaluateAll((elements) =>
+        elements.map((element) => ({ width: element.offsetWidth, height: element.offsetHeight })),
+      ),
+    counterSizes,
+    'Counter space stays stable throughout the animation',
+  );
+  await motionPage.screenshot({ path: `${output}/yam-count-up-desktop.png` });
+  await motionPage.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await motionPage.locator('.count-up').first().scrollIntoViewIfNeeded();
+  assert.deepEqual(
+    await motionPage
+      .locator('.count-up')
+      .evaluateAll((elements) => elements.map((element) => element.dataset.countState)),
+    ['complete', 'complete'],
+    'Scrolling back does not restart completed counts',
+  );
   await motionPage.getByRole('button', { name: 'Replay drawing animation' }).click();
   await motionPage.waitForFunction(() =>
     [...document.querySelectorAll('.yam-measure-path')].some((path) =>
@@ -685,6 +734,15 @@ try {
   await motionPage.screenshot({ path: `${output}/yam-home-1440.png`, fullPage: true });
   assert.deepEqual(motionErrors, [], 'YAM animation runtime errors');
   await motionContext.close();
+  const noScriptContext = await browser.newContext({ javaScriptEnabled: false });
+  const noScriptPage = await noScriptContext.newPage();
+  await noScriptPage.goto(`${base}/construction/`);
+  assert.deepEqual(
+    await noScriptPage.locator('.count-up-number').allTextContents(),
+    ['35,000+', 'US$25M+'],
+    'Final business figures remain visible without JavaScript',
+  );
+  await noScriptContext.close();
   await page.setViewportSize({ width: 1036, height: 1518 });
   await page.goto(`${base}/`);
   await page.locator('.hero-image img').evaluate((image) => image.decode());
