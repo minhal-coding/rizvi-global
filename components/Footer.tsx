@@ -4,6 +4,7 @@ import { divisions, divisionHref } from '@/content/divisions';
 import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
+  const standalone = site.edition === 'construction';
   return (
     <footer className="site-footer enterprise-footer">
       <div className="container footer-main">
@@ -18,20 +19,22 @@ export function Footer() {
             <BrandLogo footer />
           </Link>
           <p>{site.tagline}</p>
-          {!site.isParent && <a href={site.parentHref}>Visit our parent company</a>}
+          {!site.isParent && !standalone && <a href={site.parentHref}>Visit our parent company</a>}
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
           {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
         </div>
-        <nav aria-label="Divisions footer navigation">
-          <h2>Our divisions</h2>
-          {divisions.map((division) => (
-            <a key={division.id} href={divisionHref(division.id)}>
-              {division.title}
-            </a>
-          ))}
-        </nav>
+        {!standalone && (
+          <nav aria-label="Divisions footer navigation">
+            <h2>Our divisions</h2>
+            {divisions.map((division) => (
+              <a key={division.id} href={divisionHref(division.id)}>
+                {division.title}
+              </a>
+            ))}
+          </nav>
+        )}
         <nav aria-label="Website footer navigation">
-          <h2>{site.isParent ? 'Company' : 'This division'}</h2>
+          <h2>{standalone ? 'Explore' : site.isParent ? 'Company' : 'This division'}</h2>
           {nav
             .filter((item) => item.href !== '/contact')
             .map((item) => (

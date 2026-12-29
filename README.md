@@ -4,9 +4,10 @@ A parent-company website and three independently built division websites, with 4
 
 - **Repository:** [minhal-coding/rizvi-global](https://github.com/minhal-coding/rizvi-global)
 - **Development preview:** [GitHub Pages](https://minhal-coding.github.io/rizvi-global/)
-- **Commercial target:** static frontend plus a server-side inquiry function on Vercel, or the included single-instance Node server on a commercial host.
+- **YAM preview:** [YAM Estimation](https://minhal-coding.github.io/rizvi-global/construction/)
+- **YAM commercial target:** standalone static export with Google Forms inquiry delivery. Other editions support the optional server-side inquiry adapter.
 
-The Pages site is a noindexed development preview. The business inbox is not configured; inquiry and quote forms never report a successful delivery without an actual provider receipt. No paid service, commercial host or domain is activated by this repository.
+The Pages site is a noindexed development preview. YAM's Contact and Request an Estimate forms submit to the owner's published Google Form and linked private response sheet. Google displays the actual submission confirmation. The other editions' email delivery remains unconfigured. No paid service, commercial host or domain is activated by this repository.
 
 ## Requirements and setup
 
@@ -17,7 +18,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The development server renders the site; live inquiry delivery is disabled by default. Stop it before creating a production build because both use `.next`.
+Open `http://localhost:3000`. The development server renders the selected edition. YAM submits real Google Forms responses; use clearly labeled test data when testing manually. Other editions' email delivery is disabled by default. Stop development before creating a production build because both use `.next`.
 
 For local configuration, copy `.env.example` to `.env.local` for Next.js development/builds. The standalone Node server reads `.env`. Keep both untracked. Values prefixed `NEXT_PUBLIC_` are public and embedded at **build time**; changing them requires rebuilding. Server credentials must never use that prefix.
 
@@ -29,7 +30,8 @@ For local configuration, copy `.env.example` to `.env.local` for Next.js develop
 | `npm run check`        | ESLint, strict TypeScript and server/validation tests                           |
 | `npm run build`        | Build all four websites into `out/` for one commercial host                     |
 | `npm run build:site`   | Export one selected edition for its own domain/subdomain                        |
-| `npm run build:pages`  | Build all four at `/rizvi-global`; forms off, noindex on                        |
+| `npm run build:pages`  | Build all four at `/rizvi-global`; noindex on; YAM Google Forms enabled         |
+| `npm run build:yam`    | Export only standalone YAM at the domain root for static hosting                |
 | `npm start`            | Serve the existing export and inquiry API with Node                             |
 | `npm run start:mock`   | Serve the existing export with a clearly labeled local mock adapter             |
 | `npm run test:site`    | Check exported routes, metadata and local asset/navigation links                |
@@ -49,6 +51,8 @@ The mobile suite uses WebKit with an iPhone device profile and checks all 40 rou
 `app/mobile.css` owns the Safari safe-area tokens, fluid phone hero, content wrapping, touch targets and landscape adjustments. Keep `viewport-fit=cover` paired with the safe-area padding. User zoom remains enabled. The mobile menu locks and restores the background scroll position, while its own contents scroll independently. Reveals animate only transform/opacity after entering view and never depend on hidden content; touch devices use the light wireframe animation instead of creating a WebGL renderer. Pause and reduced-motion settings remain available.
 
 ## Site structure and content editing
+
+For YAM-only commercial hosting, use **`npm run build:yam`** and upload the contents of `out/`. See the [YAM developer handoff](docs/yam-handoff.md) for the domain-root export, Google Forms delivery, ownership and final transfer checks.
 
 Division logos and browser/Apple icons are mapped in `content/division-branding.ts`. See [brand maintenance](docs/brand.md) for the owner-supplied healthcare, construction and technology artwork and its responsive presentation.
 
@@ -90,7 +94,7 @@ Both hosting targets also run the WebKit mobile suite before deployment. Install
 
 A separate four-edition matrix verifies independent root exports for future subdomain hosting. It uses reserved example addresses for cross-site links and does not contact or configure a domain. Deployment waits for this matrix as well as both aggregate targets.
 
-The build script forces the correct base path, preview origin, noindex setting and disabled inquiry endpoint, even if a shell has commercial variables set. Use `SiteLink` for edition navigation, `asset()` for media, and native anchors with `divisionHref()` or `site.parentHref` to move between independently built editions. Never manually prefix `next/link` URLs. `out/404.html` also contains the repository-prefixed asset paths.
+The Pages build forces the correct base path, preview origin, noindex setting and disabled server inquiry endpoint, even if a shell has commercial variables set. YAM uses its public Google Forms POST mapping independently of that endpoint. Use `SiteLink` for edition navigation, `asset()` for media, and native anchors with `divisionHref()` or `site.parentHref` where cross-edition navigation is intended. YAM has no parent or other-division navigation. Never manually prefix `next/link` URLs. `out/404.html` also contains the repository-prefixed asset paths.
 
 For a different repository name, change the Pages base path/origin in `scripts/build-pages.mjs` and update repository/preview links. Rebuild after any base-path change.
 
@@ -107,7 +111,7 @@ The construction edition now trades as YAM Estimation, replacing RGC Constructio
 
 The YAM Estimation preview is ready for a later transfer to yamestimation.com; the owner will provide domain and hosting control separately. No DNS, registrar, current production website or paid service is changed by this rebrand. Each division has its own landing page, navigation, service catalog and inquiry flow. Construction includes authorized estimating samples. Technology and healthcare do not invent completed projects; add verified case studies when available.
 
-YAM's owner-approved starting prices are **Starting at $50** for basic takeoffs and **Starting at $120** for standard takeoffs. Premium estimates require a custom quotation. These are minimum prices, with final fees based on drawings, trade coverage, complexity and deadline. Inquiry delivery stays disabled until an authorized business inbox is configured; the rebrand does not activate previous third-party booking or contact details.
+YAM's owner-approved starting prices are **Starting at $50** for basic takeoffs and **Starting at $120** for standard takeoffs. Premium estimates require a custom quotation. These are minimum prices, with final fees based on drawings, trade coverage, complexity and deadline. Contact details and Google Forms delivery are centralized in `content/yam.ts`. The public email is `info@yamestimation.com`; no owner phone is published. Displaying the address does not configure the mailbox.
 
 YAM has its own charcoal, gold and ivory identity, Bebas Neue/Manrope typography, editorial service rows and real estimating samples. Its React drawing animation is finite, replayable and respects reduced-motion preferences. The original supplied gold logo remains intact. See [the YAM design system](docs/yam-design.md). Other editions keep their existing visual systems.
 
@@ -136,7 +140,9 @@ To develop a division, set `NEXT_PUBLIC_SITE_EDITION` before `npm run dev`; for 
 
 ### Current state
 
-The inbox is intentionally unconfigured. Visitors see an availability notice. A locally validated form with an empty endpoint does **not** transmit its contents and reports that nothing was sent. The server independently returns `503` when delivery or required production safeguards are missing. GitHub Pages serves static files and cannot execute `api/inquiry.ts`.
+**YAM:** see [developer handoff](docs/yam-handoff.md). Its forms validate entries and use a normal HTTPS POST to the owner's Google Form; responses enter the linked private Google Sheet. No server adapter, credentials or paid API is required. The Google confirmation page is the receipt; this implementation does not send custom email notifications. CI intercepts test POSTs and never sends test leads to Google.
+
+**Other editions:** the inbox is intentionally unconfigured. Visitors see an availability notice. A locally validated form with an empty endpoint does **not** transmit its contents and reports that nothing was sent. The server independently returns `503` when delivery or required production safeguards are missing. GitHub Pages serves static files and cannot execute `api/inquiry.ts`. The adapter configuration below applies to those editions, not YAM.
 
 ### Local mock verification
 
@@ -226,7 +232,7 @@ The YAM Estimation, RGC Healthcare Management and RGC Tech and AI catalogs use t
 
 ## Content security policy
 
-Each production build inserts a CSP meta tag at the beginning of every exported HTML head. `lib/content-security.mjs` hashes the exact trusted Next.js bootstrap scripts; other inline scripts and inline event handlers are blocked. Scripts, connections, fonts and assets are restricted to this origin (images may also use data URLs); plugins and frames are blocked. Inline styles remain allowed for React/CSS animation properties. Do not add third-party scripts or move the inquiry API to another origin without reviewing this policy and testing both build targets.
+Each production build inserts a CSP meta tag at the beginning of every exported HTML head. `lib/content-security.mjs` hashes the exact trusted Next.js bootstrap scripts; other inline scripts and inline event handlers are blocked. Scripts, connections, fonts and assets are restricted to this origin (images may also use data URLs); plugins and frames are blocked. Only YAM's `form-action` additionally permits `https://docs.google.com` for the native Google Forms submission. Inline styles remain allowed for React/CSS animation properties. Do not add third-party scripts or move the inquiry API to another origin without reviewing this policy and testing both build targets.
 
 The Node host serves the page-specific policy as an HTTP header and adds `frame-ancestors 'none'`. Vercel configuration supplies framing protection separately while the HTML meta policy handles page-specific script hashes. GitHub Pages does not provide configurable response headers, so its meta policy cannot enforce framing protection; commercial hosts should retain the supplied security headers and HTTPS. Static export tests validate bootstrap hashes, and browser tests verify that an unknown inline script cannot run while navigation and forms still work.
 

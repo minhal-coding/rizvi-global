@@ -3,6 +3,7 @@ import { InquiryForm } from './InquiryForm';
 import { TextLink } from './Sections';
 import { site } from '@/content/site';
 import { divisionNames } from '@/content/division-names';
+import { yamContact } from '@/content/yam';
 
 export function ContactPage({ quote = false }: { quote?: boolean }) {
   return (
@@ -44,6 +45,13 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
               ? 'For construction scope and pricing, request an estimate.'
               : 'Inquiry delivery will be available when our business inbox is ready.'}
         </p>
+        {site.edition === 'construction' && site.email && (
+          <address className="contact-channels" aria-label="YAM Estimation contact details">
+            <span>Email our team</span>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
+          </address>
+        )}
         <TextLink
           href={
             quote
@@ -66,8 +74,18 @@ export function ContactPage({ quote = false }: { quote?: boolean }) {
       </div>
       <Suspense
         fallback={
-          <div className="inquiry-form" role="status">
-            Loading inquiry form…
+          <div className="inquiry-form inquiry-fallback" role="status">
+            {site.edition === 'construction' ? (
+              <>
+                <p>Enable JavaScript to use this page’s form, or contact our team below.</p>
+                <p>
+                  <a href={yamContact.googleForm.viewUrl}>Open the inquiry form directly</a>
+                </p>
+                <a href={`mailto:${yamContact.email}`}>{yamContact.email}</a>
+              </>
+            ) : (
+              'Loading inquiry form…'
+            )}
           </div>
         }
       >

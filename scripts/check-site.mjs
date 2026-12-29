@@ -73,6 +73,15 @@ for (const route of routes) {
       (!website.prefix || route === website.prefix || route.startsWith(`${website.prefix}/`)),
   );
   if (construction) {
+    assert.ok(
+      policy.includes("form-action 'self' https://docs.google.com"),
+      `Google Forms allowed: ${route}`,
+    );
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] || '';
+    assert.ok(
+      !/parent company|RGC Tech|RGC Healthcare|Rizvi Global Consulting/.test(footer),
+      `Standalone YAM footer: ${route}`,
+    );
     assert.ok(title.includes('YAM Estimation'), `YAM page title: ${route}`);
     assert.ok(!html.includes('RGC Construction'), `Retired construction brand: ${route}`);
     if (route === 'services' || route === 'construction/services') {
@@ -80,7 +89,8 @@ for (const route of routes) {
       assert.ok(html.includes('Starting at $120'), 'Standard takeoff starting price');
       assert.ok(html.includes('not fixed project fees'), 'Starting prices are qualified');
     }
-  }
+  } else
+    assert.ok(!policy.includes('https://docs.google.com'), `Google Forms is YAM-only: ${route}`);
   assert.ok(html.includes('name="description"'), `Missing description: ${route}`);
   if (
     route === 'healthcare/services' ||

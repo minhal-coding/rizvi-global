@@ -8,6 +8,7 @@ import { teamMembers, memberLocation, profileHref } from '../content/leadership.
 import { getNetworkStats } from '../content/network.ts';
 import { divisionBranding } from '../content/division-branding.ts';
 import { divisionNames } from '../content/division-names.ts';
+import { yamContact } from '../content/yam.ts';
 
 const build = JSON.parse(readFileSync('out/build-config.json', 'utf8'));
 const port = Number(process.env.QA_PORT || 4173);
@@ -49,9 +50,23 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const errors = [];
 const externalRequests = new Set();
+const googlePosts = [];
+await page.route(yamContact.googleForm.action, async (route) => {
+  assert.equal(route.request().method(), 'POST', 'Google inquiry uses POST');
+  googlePosts.push(new URLSearchParams(route.request().postData()));
+  await route.fulfill({
+    status: 200,
+    contentType: 'text/html',
+    body: '<!doctype html><html lang="en"><head><title>Local Google Forms test</title></head><body><main><h1>Local test: no inquiry sent</h1><p>The test intercepted this POST. Nothing was sent to Google.</p></main></body></html>',
+  });
+});
 page.on('pageerror', (error) => errors.push(error.message));
 page.on('request', (request) => {
-  if (new URL(request.url()).origin !== origin) externalRequests.add(request.url());
+  if (
+    new URL(request.url()).origin !== origin &&
+    !(request.url() === yamContact.googleForm.action && request.method() === 'POST')
+  )
+    externalRequests.add(request.url());
 });
 const routes = build.routes;
 const landings = ['', 'construction', 'technology', 'healthcare'];
@@ -109,6 +124,22 @@ try {
         }
         await page.locator('.hero-image img').evaluate((image) => image.decode());
         if (route === 'construction') {
+          assert.equal(
+            await page
+              .locator('footer a')
+              .evaluateAll(
+                (links, prefix) =>
+                  links.every(
+                    (link) =>
+                      link.href.startsWith(prefix) ||
+                      link.href.startsWith('mailto:') ||
+                      link.href.startsWith('tel:'),
+                  ),
+                `${base}/construction/`,
+              ),
+            true,
+            'YAM footer is fully standalone',
+          );
           assert.deepEqual(
             await page.locator('.count-up-number').allTextContents(),
             ['35,000+', 'US$25M+'],
@@ -262,12 +293,22 @@ try {
       headerDestinations.every((href) => href.startsWith(`${build.basePath}/${edition}/`)),
       'All desktop and mobile header destinations stay within the division',
     );
-    await page
-      .locator('footer')
-      .getByRole('link', { name: 'Visit our parent company', exact: true })
-      .click();
-    await page.waitForURL(`${base}/`);
-    assert.equal(await page.locator('h1').innerText(), 'Three disciplines.\nOne shared vision.');
+    if (edition === 'construction') {
+      assert.equal(
+        await page
+          .locator('footer')
+          .getByRole('link', { name: /parent company/i })
+          .count(),
+        0,
+      );
+    } else {
+      await page
+        .locator('footer')
+        .getByRole('link', { name: 'Visit our parent company', exact: true })
+        .click();
+      await page.waitForURL(`${base}/`);
+      assert.equal(await page.locator('h1').innerText(), 'Three disciplines.\nOne shared vision.');
+    }
   }
   await page.goto(`${base}/`);
   await page.getByRole('button', { name: 'Open navigation menu' }).click();
@@ -312,11 +353,7 @@ try {
     .getByRole('link', { name: new RegExp(`^${divisionNames.construction}`) })
     .click();
   await page.waitForURL('**/construction/');
-  await page
-    .locator('footer')
-    .getByRole('link', { name: 'Visit our parent company', exact: true })
-    .click();
-  await page.waitForURL(`${base}/`);
+  await page.goto(`${base}/`);
   await page
     .getByRole('navigation', { name: 'Main navigation', exact: true })
     .getByRole('link', { name: 'Our team', exact: true })
@@ -525,6 +562,34 @@ try {
       .getByRole('alert')
       .filter({ hasText: 'Your information has not been sent.' })
       .waitFor();
+  await page.goto(`${base}/construction/contact/`);
+  assert.equal(
+    await page.locator('.contact-channels a').first().getAttribute('href'),
+    'mailto:info@yamestimation.com',
+  );
+  await page.getByLabel('Name *', { exact: true }).fill('Example Contact');
+  await page.getByLabel('Work email *', { exact: true }).fill('contact@example.com');
+  await page.getByLabel('Organization *', { exact: true }).fill('Example Company');
+  await page.getByLabel('Message *', { exact: true }).fill('Example Google contact inquiry.');
+  await page.locator('#consent').check();
+  await page.getByRole('button', { name: 'Send inquiry', exact: true }).click();
+  await page.getByRole('heading', { name: 'Local test: no inquiry sent', exact: true }).waitFor();
+  assert.equal(googlePosts.length, 1);
+  assert.equal(googlePosts[0].get(yamContact.googleForm.fields.kind), 'General inquiry');
+  assert.equal(googlePosts[0].get(yamContact.googleForm.fields.email), 'contact@example.com');
+  assert.equal(
+    googlePosts[0].get(yamContact.googleForm.fields.message),
+    'Example Google contact inquiry.',
+  );
+  await page.goBack();
+  await page.waitForURL('**/construction/contact/');
+  await page.getByRole('button', { name: 'Send inquiry', exact: true }).waitFor();
+  await page.waitForFunction(() => !document.querySelector('button.form-submit')?.disabled);
+  assert.equal(
+    await page.getByRole('button', { name: 'Send inquiry', exact: true }).isEnabled(),
+    true,
+    'Back navigation releases submission state',
+  );
   await page.goto(`${base}/construction/request-quote/`);
   // Verify service and package links reach a form with the correct planning inquiry.
   for (const service of [
@@ -565,14 +630,12 @@ try {
   await page.getByLabel('Message *', { exact: true }).fill('Example quotation inquiry.');
   await page.locator('#consent').check();
   await page.getByRole('button', { name: 'Request an estimate', exact: true }).click();
-  await page
-    .getByText(
-      build.inquiryEndpoint
-        ? 'Test complete. No email was sent.'
-        : 'Inquiry delivery is not available yet. Your information has not been sent. Please check back soon.',
-      { exact: true },
-    )
-    .waitFor();
+  await page.getByRole('heading', { name: 'Local test: no inquiry sent', exact: true }).waitFor();
+  assert.equal(googlePosts.length, 2);
+  assert.equal(googlePosts[1].get(yamContact.googleForm.fields.kind), 'Estimate request');
+  assert.ok(googlePosts[1].get(yamContact.googleForm.fields.project).includes('Example project'));
+  assert.ok(googlePosts[1].get(yamContact.googleForm.fields.project).includes('Flooring'));
+  assert.equal(googlePosts[1].get(yamContact.googleForm.fields.services), 'Quantity takeoffs');
   assert.equal((await page.goto(`${base}/missing-page/`)).status(), 404);
   await page.getByRole('heading', { name: 'Let’s get you back on track.' }).waitFor();
   assert.deepEqual(errors, [], 'Browser runtime errors');
@@ -741,6 +804,21 @@ try {
     await noScriptPage.locator('.count-up-number').allTextContents(),
     ['35,000+', 'US$25M+'],
     'Final business figures remain visible without JavaScript',
+  );
+  await noScriptPage.goto(`${base}/construction/contact/`);
+  assert.equal(
+    await noScriptPage.locator('.google-inquiry-form').isVisible(),
+    false,
+    'Without JavaScript the custom form cannot submit unmapped fields',
+  );
+  assert.equal(
+    await noScriptPage.locator('.inquiry-fallback a[href^="mailto:"]').getAttribute('href'),
+    'mailto:info@yamestimation.com',
+    'No-JavaScript contact fallback',
+  );
+  assert.equal(
+    await noScriptPage.locator('.inquiry-fallback a').first().getAttribute('href'),
+    yamContact.googleForm.viewUrl,
   );
   await noScriptContext.close();
   await page.setViewportSize({ width: 1036, height: 1518 });

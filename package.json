@@ -11,6 +11,7 @@
     "build": "node scripts/build-sites.mjs",
     "build:site": "node scripts/build-sites.mjs --single",
     "build:pages": "node scripts/build-pages.mjs",
+    "build:yam": "node scripts/build-yam.mjs",
     "start": "node --env-file-if-exists=.env server/index.ts",
     "start:mock": "node --env-file-if-exists=.env scripts/start-mock.mjs",
     "lint": "eslint . --max-warnings=0",

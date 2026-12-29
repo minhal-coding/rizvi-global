@@ -30,7 +30,9 @@ for (const name of readdirSync('out', { recursive: true }).map(String)) {
   const source = readFileSync(path, 'utf8')
     .replace(/<meta http-equiv="Content-Security-Policy" content="[^"]*"\s*\/?\s*>/gi, '')
     .replace(/<meta\s+charset=["']utf-8["']\s*\/?\s*>/gi, '');
-  const policy = contentSecurityPolicy(source);
+  const policy = contentSecurityPolicy(source, {
+    googleForms: process.env.NEXT_PUBLIC_SITE_EDITION === 'construction',
+  });
   writeFileSync(
     path,
     source.replace(

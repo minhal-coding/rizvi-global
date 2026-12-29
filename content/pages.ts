@@ -1,6 +1,7 @@
 import { healthcarePositioning, healthcareAvailability } from './healthcare';
 import { technologySections } from './technology';
 import { site } from './site';
+import { yamContact } from './yam';
 import { divisionHref } from './divisions';
 import { divisionNames } from './division-names';
 import { teamEditorial } from './team-editorial';
@@ -320,11 +321,50 @@ export const pages: Record<string, PageContent> = site.isParent
         ),
       },
       approach: divisionApproach,
-      privacy: catalog.privacy,
+      privacy:
+        site.edition === 'construction'
+          ? {
+              title: 'Privacy notice',
+              description:
+                'How YAM Estimation handles business inquiries submitted through Google Forms.',
+              label: 'Privacy',
+              kind: 'legal',
+              intro:
+                'YAM Estimation uses the business information you provide to review your inquiry, discuss your requirements and prepare a quotation where requested.',
+              sections: [
+                {
+                  title: 'Information you provide',
+                  body: 'The forms collect your name, work email, company, inquiry type, message and contact consent. Your phone number and project details are optional on the general contact form. Estimate requests also ask for the project scope, requested services and related estimating details.',
+                },
+                {
+                  title: 'Google Forms and Google Sheets',
+                  body: 'Submitting the website form sends your inquiry to Google Forms. Google displays the submission confirmation, and responses are stored in the company’s Google Form and linked Google Sheet. Responses are not published on this website. Google processes the submission under its own privacy policy.',
+                  link: {
+                    label: 'Google Privacy Policy',
+                    href: 'https://policies.google.com/privacy',
+                    global: true,
+                  },
+                },
+                {
+                  title: 'Business information only',
+                  body: 'Do not submit confidential drawings, passwords, payment details or other sensitive information. The public inquiry forms do not accept file uploads. Project documents can be shared through an agreed channel after initial contact.',
+                },
+                {
+                  title: 'Your choices and contact',
+                  body: `Submitting an inquiry does not enroll you in marketing. You may email ${yamContact.email} instead of using the form, or contact us there about your information, correction or deletion requests. No advertising or analytics trackers are added to this website.`,
+                },
+              ],
+            }
+          : catalog.privacy,
       terms:
         site.edition === 'construction'
           ? {
               ...catalog.terms,
+              description:
+                'Terms for using the YAM Estimation website and submitting estimating inquiries.',
+              label: 'Website terms',
+              intro:
+                'This website provides information about YAM Estimation. Project work, fees, schedules and deliverables are subject to a separate written agreement.',
               sections: catalog.terms.sections
                 .filter((section) => section.title !== 'Healthcare division')
                 .map((section) =>
@@ -333,7 +373,12 @@ export const pages: Record<string, PageContent> = site.isParent
                         ...section,
                         body: 'This website introduces YAM Estimation’s construction estimating services. Its content is general information and does not constitute a quotation, a project agreement or professional engineering advice.',
                       }
-                    : section,
+                    : section.title === 'Submitting inquiries'
+                      ? {
+                          ...section,
+                          body: 'An inquiry does not establish a client relationship or confirm a project booking. Submit business context only, without confidential documents or sensitive personal information. Inquiries are processed through Google Forms as described in our privacy notice.',
+                        }
+                      : section,
                 ),
             }
           : catalog.terms,

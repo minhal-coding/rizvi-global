@@ -1,5 +1,6 @@
 // Public content only. Private planning documents and approval notes belong outside Git.
 import { divisionNames } from './division-names';
+import { yamContact } from './yam';
 
 export const approvals = {
   publicBrand: true,
@@ -28,8 +29,8 @@ export const site = {
     edition === 'construction'
       ? 'Clear quantities. Confident bids.'
       : 'Global expertise. Integrated solutions.',
-  email: null as string | null,
-  phone: null as string | null,
+  email: edition === 'construction' ? yamContact.email : null,
+  phone: edition === 'construction' ? yamContact.phone : null,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
   origin: process.env.NEXT_PUBLIC_SITE_URL || '',
   inquiryEndpoint: process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || '',
