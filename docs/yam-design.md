@@ -17,6 +17,8 @@ The hero uses an authorized takeoff sample. Gold measurement paths draw in, a sc
 
 Service and starting-price links retain validated inquiry prefills. Pricing remains **Starting at $50**, **Starting at $120** and **Custom quotation**, with a scope-dependent minimum-price notice. The GitHub preview does not deliver inquiries until an authorized inbox is configured. Parent-company navigation remains in the footer. No domain or hosting transfer is performed.
 
+`content/yam.ts` centralizes owner-supplied public business figures: over 35,000 projects completed across the U.S.; clients in the U.S., U.K., Australia and Canada; and over US$25 million in clients' combined 2026 revenue. The compact homepage track-record section identifies these as company-reported figures and labels revenue as client revenue. It does not attribute clients' revenue to YAM's work, imply offices in those markets, publish an uncertain client count, or include the unconfirmed 2025 range.
+
 ## Visual review criteria
 
 The coordinated hero, capabilities, work/process and pricing concepts define the palette, typography hierarchy, section rhythm and open layout. Review rendered desktop and mobile pages against these concrete points:

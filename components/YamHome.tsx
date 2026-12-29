@@ -7,6 +7,7 @@ import {
   processSteps,
 } from '@/content/services';
 import { serviceInquiryHref } from '@/lib/service-inquiry';
+import { yamTrackRecord } from '@/content/yam';
 import { SiteLink as Link } from './SiteLink';
 import { Arrow } from './Arrow';
 import { Reveal } from './motion/Reveal';
@@ -62,6 +63,29 @@ export function YamHome() {
             <li key={trade}>{trade.replace(' / multiple trades', '')}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="yam-track-record" aria-labelledby="yam-track-record-heading">
+        <div className="container">
+          <h2 id="yam-track-record-heading">Experience across borders.</h2>
+          <div className="yam-proof-grid">
+            <Reveal className="yam-proof-item">
+              <p className="yam-proof-value">{yamTrackRecord.projects.value}</p>
+              <h3>{yamTrackRecord.projects.label}</h3>
+            </Reveal>
+            <Reveal className="yam-proof-item" delay={80}>
+              <p className="yam-proof-value">{yamTrackRecord.markets.length} markets</p>
+              <h3>Serving clients internationally</h3>
+              <p className="yam-proof-detail">{yamTrackRecord.markets.join(' · ')}</p>
+            </Reveal>
+            <Reveal className="yam-proof-item" delay={160}>
+              <p className="yam-proof-value">{yamTrackRecord.clientRevenue.value}</p>
+              <h3>{yamTrackRecord.clientRevenue.label}</h3>
+              <p className="yam-proof-detail">{yamTrackRecord.clientRevenue.year}</p>
+            </Reveal>
+          </div>
+          <p className="yam-proof-source">{yamTrackRecord.sourceNote}</p>
+        </div>
       </section>
 
       <section className="yam-capabilities section" aria-labelledby="yam-services-heading">
